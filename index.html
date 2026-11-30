@@ -147,6 +147,14 @@ details.addq summary::-webkit-details-marker{display:none}
 .qform{display:grid;gap:8px;margin-top:6px}
 .qform textarea{font:15px/1.55 Manrope,sans-serif;min-height:100px;padding:12px 14px;border-radius:4px 14px 14px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
 .qform .rowf{display:flex;gap:8px;flex-wrap:wrap}
+.qform input.field{width:100%;border-radius:999px}
+.qform .sel{font:15px Manrope,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1;min-width:150px}
+.qform .pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.qform .pick label{cursor:pointer}.qform .pick input{position:absolute;opacity:0;width:1px;height:1px}
+.qform .pick b{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-weight:500;color:var(--ink)}
+.qform .pick input:checked+b{border-color:var(--ink);background:var(--card)}
+.qform .pick input:focus-visible+b{outline:2px solid var(--ink)}
+.pep.sm svg{width:14px;height:14px}
 .qform input{font:16px Manrope,sans-serif;width:120px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .qform textarea:focus,.qform input:focus{outline:none;border-color:var(--ink)}
 .auth{max-width:460px;margin:0 auto;text-align:center}
@@ -446,7 +454,588 @@ const B = [
  ["Я подарю тебе солнце", "I'll Give You the Sun", "Дженди Нельсон", "Jandy Nelson", "teen", "cry butter", "forbidden", "m", 0, 1, "Близнецы, искусство и тайны, которые их разделили."],
  ["Один из нас лжёт", "One of Us Is Lying", "Карен Макманус", "Karen M. McManus", "teen", "thrill", "forbidden", "m", 0, 0, "Пятеро в кабинете для наказанных — и один из них умирает."],
  ["Дивергент", "Divergent", "Вероника Рот", "Veronica Roth", "teen", "thrill", "grumpy forbidden", "m", 0, 1, "Мир фракций и девушка, которая никуда не вписывается."],
- ["Будка поцелуев", "The Kissing Booth", "Бет Риклз", "Beth Reekles", "teen romcom", "laugh butter", "forbidden friends", "m", 0, 1, "Влюбилась в брата лучшего друга — главное правило нарушено."]
+ ["Будка поцелуев", "The Kissing Booth", "Бет Риклз", "Beth Reekles", "teen romcom", "laugh butter", "forbidden friends", "m", 0, 1, "Влюбилась в брата лучшего друга — главное правило нарушено."],
+ // — русские издания 2019–2026 (Эксмо, АСТ, Freedom): проверены по сайтам издательств —
+ ["Королева Ничего", "The Queen of Nothing", "Холли Блэк", "Holly Black", "romantasy teen", "magic thrill butter", "enemies forbidden", "m", 0, 1, "Финал трилогии «Воздушный народ»: Джуд в изгнании, а Кардан — король, которому она не может доверять."],
+ ["Как король Эльфхейма научился ненавидеть истории", "How the King of Elfhame Learned to Hate Stories", "Холли Блэк", "Holly Black", "romantasy teen", "magic butter", "enemies", "s", 0, 1, "Короткая иллюстрированная история Кардана — для тех, кто скучает по Эльфхейму."],
+ ["Рыцарь и мотылёк", "One Dark Window", "Рейчел Гиллиг", "Rachel Gillig", "romantasy", "magic thrill butter", "forbidden slow", "m", 0, 1, "Девушка с чудовищем внутри, магические карты и капитан стражи, у которого свои тайны."],
+ ["Шесть алых журавлей", "Six Crimson Cranes", "Элизабет Лим", "Elizabeth Lim", "romantasy teen", "magic butter", "slow grumpy", "m", 0, 0, "Проклятая принцесса без голоса, шестеро братьев-журавлей и сказочный Восток."],
+ ["Кровь звёзд. Сплетая рассвет", "Spin the Dawn", "Элизабет Лим", "Elizabeth Lim", "romantasy teen", "magic butter", "forbidden slow", "m", 0, 1, "Девушка выдаёт себя за юношу, чтобы стать императорским портным и сшить три невозможных платья."],
+ ["Эти лживые клятвы", "These Hollow Vows", "Лекси Райан", "Lexi Ryan", "romantasy", "magic spicy thrill", "triangle forbidden", "m", 1, 3, "Ради сестры она заключает сделку с фейри и оказывается между двумя принцами."],
+ ["Блеск", "Gild", "Рейвен Кеннеди", "Raven Kennedy", "romantasy dark", "magic spicy cry", "forbidden slow", "m", 1, 4, "Золотая фаворитка короля в золотой клетке — тёмная сказка о царе Мидасе."],
+ ["Железный король", "The Iron King", "Джули Кагава", "Julie Kagawa", "romantasy teen", "magic thrill butter", "triangle forbidden", "m", 0, 0, "Чтобы спасти брата, Меган отправляется в мир фейри — и узнаёт, что она его принцесса."],
+ ["Последний король драконов", "The Last Dragon King", "Лея Стоун", "Leia Stone", "romantasy", "magic laugh butter", "enemies grumpy", "m", 0, 2, "Король-дракон ищет невесту, а она пришла на отбор вовсе не за этим."],
+ ["Проклятие одиночества и тьмы", "A Curse So Dark and Lonely", "Бриджит Кеммерер", "Brigid Kemmerer", "romantasy teen", "magic butter", "slow forbidden", "m", 0, 0, "Девушку из нашего мира переносят в проклятое королевство — новая «Красавица и чудовище»."],
+ ["Королевство звёзд и теней", "A Kingdom of Stars and Shadows", "Холли Рене", "Holly Renee", "romantasy", "magic spicy", "forbidden enemies", "m", 1, 4, "Тёмное романтическое фэнтези о принцессе и опасном незнакомце."],
+ ["Святые грешники. Неистовый", "Vicious", "Л. Дж. Шэн", "L.J. Shen", "dark romance", "spicy thrill", "enemies forbidden", "m", 1, 4, "Самый жестокий парень школы снова в её жизни — спустя десять лет и с тем же секретом."],
+ ["Школа Всех Святых. Жестокий бог", "Angry God", "Л. Дж. Шэн", "L.J. Shen", "dark teen", "spicy cry", "enemies forbidden", "m", 1, 4, "Мрачный парень-скульптор и девушка, которая узнала его тайну."],
+ ["Красавицы Бостона. Злодей", "The Villain", "Л. Дж. Шэн", "L.J. Shen", "dark romance", "spicy thrill", "enemies fake", "m", 1, 4, "Брак по расчёту с самым холодным наследником Бостона."],
+ ["Дьявол носит чёрный", "The Devil Wears Black", "Л. Дж. Шэн", "L.J. Shen", "romcom romance", "laugh spicy", "fake enemies", "m", 1, 3, "Ей нужно изображать невесту парня, который когда-то разбил ей сердце."],
+ ["Бездушный принц", "Brutal Prince", "Софи Ларк", "Sophie Lark", "dark", "spicy thrill", "forbidden enemies", "m", 1, 5, "Брак по расчёту между двумя мафиозными кланами Чикаго."],
+ ["Безупречный", "Flawless", "Элси Сильвер", "Elsie Silver", "romance", "spicy butter", "grumpy forbidden", "m", 1, 4, "Ковбой-чемпион по родео и строгая ассистентка, которая должна держать его в узде."],
+ ["Дорогой враг", "Dear Enemy", "Кристен Каллихан", "Kristen Callihan", "romcom", "laugh butter spicy", "enemies friends", "m", 1, 3, "Враги с юности встречаются снова — и теперь им приходится работать вместе."],
+ ["Зависим от тебя", "Addicted to You", "Криста Ритчи, Бекка Ритчи", "Krista Ritchie", "dark romance", "spicy cry", "fake friends", "m", 1, 4, "Двое богатых наследников с зависимостями прикрывают друг друга фиктивными отношениями."],
+ ["Свет между нами", "The Light in Us", "Эмма Скотт", "Emma Scott", "romance", "cry butter", "grumpy slow", "m", 0, 2, "Ослепший после несчастного случая искатель приключений и девушка, которая учит его видеть мир иначе."],
+ ["Пока бьётся сердце", "Still Beating", "Дженнифер Хартманн", "Jennifer Hartmann", "dark romance", "cry thrill", "forbidden slow", "m", 1, 3, "Двое пленников в подвале — и то, что с ними будет после."],
+ ["В метре друг от друга", "Five Feet Apart", "Рейчел Липпинкотт", "Rachael Lippincott", "teen", "cry butter", "forbidden", "m", 0, 0, "Двое подростков с муковисцидозом не могут подходить ближе чем на шесть шагов."],
+ ["Бог злости", "God of Malice", "Рина Кент", "Rina Kent", "dark", "spicy thrill", "enemies forbidden", "l", 1, 5, "Элитный университет, тайные общества и парень, который выбрал её своей жертвой."],
+ ["Физика любви", "", "Юля Артеева", "", "teen", "butter laugh", "friends", "m", 0, 0, "Школьная история первой любви от популярного российского автора."],
+ ["Бей первая", "", "Юля Артеева", "", "teen romance", "butter cry", "enemies", "m", 1, 2, "История взросления и любви от популярного российского автора."],
+ ["Мой личный враг", "", "Анна Джейн", "", "teen romcom", "laugh butter", "enemies", "m", 0, 1, "Школьный ромком о девушке и парне, которые терпеть друг друга не могут."],
+ ["Академия проклятий. Урок первый", "", "Елена Звёздная", "", "romantasy romcom", "laugh magic", "grumpy forbidden", "m", 0, 1, "Студентка академии проклятий, строгий ректор и много магии с юмором."],
+ // — партия 2: полные карточки —
+ ["Ртуть", "Quicksilver", "Калли Харт", "Callie Hart", "romantasy", "magic spicy thrill", "enemies grumpy", "l", 1, 4, "Воровка из города, где запрещена магия, и загадочный воин Кингфишер."],
+ ["Чёрное сердце фейри", "", "Яна Вуд", "", "romantasy", "magic thrill butter", "enemies forbidden", "m", 0, 2, "Проклятый принц фейри и ведьма, которая ненавидит фейри, вынуждены снимать проклятие вместе."],
+ ["Безжалостные клятвы", "Ruthless Vows", "Ребекка Росс", "Rebecca Ross", "romantasy", "cry butter magic", "enemies slow", "m", 0, 1, "Продолжение «Божественных соперников»: война богов, потерянная память и волшебные письма."],
+ ["Искуситель", "", "Джек Тодд", "", "romantasy dark", "spicy magic", "enemies forbidden", "m", 1, 4, "Студентка заключает сделку с демоном — и он не собирается отпускать её просто так."],
+ ["Акцентор", "", "Вероника Десмонд", "", "dark", "spicy thrill", "forbidden", "m", 1, 5, "Слабослышащая скрипачка и одержимый ею наследник без тормозов."],
+ ["Отравительница", "", "И. В. Офелия", "", "romantasy dark", "thrill magic spicy", "forbidden", "m", 1, 3, "Готическое фэнтези о девушке, которая ядом наказывает жестоких мужчин."],
+ ["Моё тёмное желание", "My Dark Desire", "Паркер С. Хантингтон, Л. Дж. Шэн", "Parker S. Huntington", "dark romance", "spicy butter", "grumpy forbidden", "m", 1, 4, "История в духе Золушки: служанка в доме холодного миллиардера."],
+ ["Мой тёмный Ромео", "My Dark Romeo", "Паркер С. Хантингтон", "Parker S. Huntington", "dark romance", "spicy cry", "enemies fake", "m", 1, 4, "Брак с человеком, который поклялся её уничтожить."],
+ ["Парни из Манчестера. Всё под контролем", "", "Саммер Холланд", "", "dark romance", "spicy laugh thrill", "fake", "m", 1, 4, "Мафия, корпоративная сделка и отношения по договору — с английским юмором."],
+ ["На острие клинка", "", "Ли Стеффи, Аллен Дуэль", "", "romantasy", "magic thrill", "enemies forbidden", "m", 1, 3, "Ведьма и охотник на ведьм: магия против долга."],
+ ["Доля вероятности", "In the Likely Event", "Ребекка Яррос", "Rebecca Yarros", "romance", "cry butter", "slow forbidden", "m", 1, 3, "Они пережили авиакатастрофу подростками и встретились снова через двенадцать лет."],
+ ["Правило Диксон", "The Dixon Rule", "Эль Кеннеди", "Elle Kennedy", "romcom romance", "laugh spicy", "enemies forbidden", "m", 1, 4, "Хоккеист влюбляется в сводную сестру лучшего друга, которая его терпеть не может."],
+ ["Королевы и монстры. Яд", "", "Дж. Т. Гайсингер", "J.T. Geissinger", "dark", "spicy thrill", "forbidden enemies", "m", 1, 5, "Мафиозный дарк романс об опасном мужчине и девушке, которая не собирается сдаваться."],
+ ["Все твои совершенства", "All Your Perfects", "Колин Гувер", "Colleen Hoover", "romance", "cry", "slow", "m", 1, 2, "Брак, который трещит по швам, и коробка с письмами, которая может его спасти."],
+ ["Проект «Рози»", "The Rosie Project", "Грэм Симсион", "Graeme Simsion", "romcom", "laugh butter", "grumpy", "m", 0, 0, "Профессор генетики ищет жену по анкете, а находит девушку, которая не подходит ни по одному пункту."],
+ ["Ретроградная Венера", "", "Сара Джио", "Sarah Jio", "romance", "butter cry", "triangle", "m", 0, 1, "Героиня снова и снова попадает в другие версии жизни с мужчинами из своего прошлого."],
+ ["Три метра над небом", "Tre metri sopra il cielo", "Федерико Моччиа", "Federico Moccia", "teen romance", "cry butter", "forbidden", "m", 0, 1, "Хорошая девочка и бунтарь на мотоцикле — итальянская классика первой любви."],
+ ["Медведь и соловей", "The Bear and the Nightingale", "Кэтрин Арден", "Katherine Arden", "romantasy", "magic thrill", "forbidden slow", "m", 0, 0, "Русская зима, домовые и девушка, которая видит то, что скрыто от других."],
+ ["Гончие Лилит", "", "Кристина Старк", "", "romantasy dark", "thrill spicy magic", "forbidden", "m", 1, 3, "В дублинское кафе приходит загадочная Лилит и предлагает Скай странную работу."],
+ ["Цианид", "", "Кристина Старк", "", "dark romance", "cry thrill", "forbidden", "m", 1, 3, "Отношения с Дереком казались нормальными — пока она не поняла, во что ввязалась."],
+ ["Школа Всех Святых. Сломленный рыцарь", "Broken Knight", "Л. Дж. Шэн", "L.J. Shen", "dark teen", "cry spicy", "friends forbidden", "m", 1, 4, "Капитан школьной команды и девушка, которая притворяется идеальной."],
+ ["Святые грешники. Скандальный", "Scandalous", "Л. Дж. Шэн", "L.J. Shen", "dark romance", "spicy thrill", "forbidden", "m", 1, 4, "Ещё одна история из школы «Святых грешников» — запретная и скандальная."],
+ ["Красавицы Бостона. Охотник", "The Hunter", "Л. Дж. Шэн", "L.J. Shen", "dark romance", "spicy laugh", "enemies fake", "m", 1, 4, "Британский аристократ должен изображать жениха, а влюбляться не собирался."],
+ ["Играя с огнём", "Playing with Fire", "Л. Дж. Шэн", "L.J. Shen", "romance", "cry spicy", "enemies grumpy", "m", 1, 4, "Девушка со шрамами и самый неприятный парень в её жизни."],
+ ["Похититель поцелуев", "The Kiss Thief", "Л. Дж. Шэн", "L.J. Shen", "dark romance", "spicy cry", "enemies forbidden", "m", 1, 4, "Помолвка по договорённости семей и парень, который украл её первый поцелуй."],
+ ["Железная дочь", "The Iron Daughter", "Джули Кагава", "Julie Kagawa", "romantasy teen", "magic thrill butter", "triangle forbidden", "m", 0, 0, "Меган — пленница Зимнего двора, а принц Эш делает вид, что она ему чужая."],
+ ["Знак купидона", "Cupid's Match", "Рейвен Кеннеди", "Raven Kennedy", "romcom romantasy", "laugh spicy", "enemies", "m", 1, 3, "Купидон подбирает пары всем, но с собственной любовью всё сложнее."],
+ ["Эхо Севера", "Echo North", "Джоанна Мейер", "Joanna Ruth Meyer", "romantasy teen", "magic butter", "slow", "m", 0, 0, "Девушка уходит жить в зачарованный дом с волком — северная сказка о любви."],
+ ["Зимняя Чаща", "Winterwood", "Ши Эрншоу", "Shea Ernshaw", "teen romantasy", "magic thrill", "forbidden", "m", 0, 0, "Девушка из семьи ведьм находит в заснеженном лесу пропавшего мальчика."],
+ ["Буря времён года", "Seasons of the Storm", "Эль Косимано", "Elle Cosimano", "teen romantasy", "magic thrill", "forbidden triangle", "m", 0, 1, "Подростки становятся воплощениями времён года, а любить друг друга им запрещено."],
+ ["Кровь звёзд. Расплетая закат", "Unravel the Dusk", "Элизабет Лим", "Elizabeth Lim", "romantasy teen", "magic cry", "forbidden", "m", 0, 1, "Продолжение «Сплетая рассвет»: платья готовы, но цена магии оказалась высокой."],
+ ["Девушка, которая упала в море", "The Girl Who Fell Beneath the Sea", "Акси О", "Axie Oh", "romantasy teen", "magic butter", "slow", "m", 0, 0, "Девушка бросается в море вместо невесты бога и попадает в его царство."],
+ ["Королевство крыльев и руин", "A Court of Wings and Ruin", "Сара Дж. Маас", "Sarah J. Maas", "romantasy", "magic spicy thrill", "forbidden", "l", 1, 4, "Третья книга цикла: Фейра возвращается к Тамлину шпионкой, а война всё ближе."],
+ ["Королевство серебряного пламени", "A Court of Silver Flames", "Сара Дж. Маас", "Sarah J. Maas", "romantasy", "spicy magic cry", "enemies grumpy", "l", 1, 5, "История Несты и Кассиана — самая горячая книга цикла."],
+ ["Дом неба и дыхания", "House of Sky and Breath", "Сара Дж. Маас", "Sarah J. Maas", "romantasy", "magic spicy thrill", "slow", "l", 1, 4, "Брайс и Хант пытаются жить спокойно, но мир Мидгарда снова на краю."],
+ ["Королевство пепла", "Kingdom of Ash", "Сара Дж. Маас", "Sarah J. Maas", "romantasy", "magic cry thrill", "slow", "l", 1, 3, "Финал «Стеклянного трона» — огромная битва и все долги."],
+ ["Война двух королев", "The War of Two Queens", "Дженнифер Ли Арментроут", "Jennifer L. Armentrout", "romantasy", "magic spicy thrill", "enemies", "l", 1, 4, "Поппи и Кастил идут против Кровавой королевы."],
+ ["Штурм и буря", "Siege and Storm", "Ли Бардуго", "Leigh Bardugo", "romantasy teen", "magic thrill", "triangle", "m", 0, 1, "Алина в бегах, а Дарклинг вернулся сильнее прежнего."],
+ ["Король шрамов", "King of Scars", "Ли Бардуго", "Leigh Bardugo", "romantasy", "magic thrill", "slow forbidden", "l", 0, 1, "Молодой король Николай прячет тайну, которая может разрушить страну."],
+ ["Девятый дом", "Ninth House", "Ли Бардуго", "Leigh Bardugo", "dark", "thrill magic", "slow", "l", 1, 1, "Йель, тайные общества и девушка, которая видит призраков."],
+ ["Легендарный", "Legendary", "Стефани Гарбер", "Stephanie Garber", "romantasy teen", "magic thrill butter", "forbidden triangle", "m", 0, 1, "Продолжение «Караваля»: теперь в игру вступает Телла."],
+ ["Стеклянный меч", "Glass Sword", "Виктория Авеярд", "Victoria Aveyard", "romantasy teen", "thrill magic", "triangle", "m", 0, 0, "Мэра собирает таких, как она, и не знает, кому теперь можно верить."],
+ ["Город праха", "City of Ashes", "Кассандра Клэр", "Cassandra Clare", "romantasy teen", "magic thrill", "forbidden triangle", "m", 0, 1, "Клэри и Джейс узнают правду, которая делает их чувства запретными."],
+ ["Механический ангел", "Clockwork Angel", "Кассандра Клэр", "Cassandra Clare", "romantasy teen", "magic thrill butter", "triangle", "m", 0, 1, "Викторианский Лондон, Сумеречные охотники и девушка между двумя друзьями."],
+ ["Ледяной укус", "Frostbite", "Райчел Мид", "Richelle Mead", "romantasy teen", "thrill magic spicy", "forbidden", "m", 0, 2, "Роуз, лыжный курорт и запретные чувства к наставнику."],
+ ["Мечтатель Стрэндж", "Strange the Dreamer", "Лэйни Тейлор", "Laini Taylor", "romantasy", "magic butter cry", "forbidden slow", "l", 0, 1, "Библиотекарь мечтает о потерянном городе — и встречает во сне голубую богиню."],
+ ["Чаща", "Uprooted", "Наоми Новик", "Naomi Novik", "romantasy", "magic thrill", "grumpy slow", "m", 0, 2, "Деревенскую девушку забирает в башню ворчливый маг Дракон."],
+ ["Воронята", "The Raven Boys", "Мэгги Стивотер", "Maggie Stiefvater", "teen romantasy", "magic thrill", "forbidden friends", "m", 0, 0, "Девушке предсказали: если она поцелует свою любовь, он умрёт."],
+ ["Ночной цирк", "The Night Circus", "Эрин Моргенштерн", "Erin Morgenstern", "romantasy", "magic butter", "forbidden slow", "m", 0, 0, "Два юных волшебника соревнуются в цирке, который открыт только ночью."],
+ ["Дом в лазурном море", "The House in the Cerulean Sea", "Т. Дж. Клун", "TJ Klune", "romantasy romcom", "laugh butter magic", "grumpy slow", "m", 0, 0, "Чиновник едет проверять приют для волшебных детей — и всё меняется."],
+ ["Песнь Ахилла", "The Song of Achilles", "Мадлен Миллер", "Madeline Miller", "romance", "cry butter", "friends forbidden", "m", 0, 1, "История Ахилла и Патрокла — от детской дружбы до Трои."],
+ ["Цирцея", "Circe", "Мадлен Миллер", "Madeline Miller", "romantasy", "magic cry", "slow", "m", 0, 1, "Нимфа-ведьма в изгнании на острове пишет свою историю."],
+ ["Счастливое место", "Happy Place", "Эмили Генри", "Emily Henry", "romcom romance", "laugh cry butter", "fake friends", "m", 1, 2, "Бывшие изображают пару на ежегодном отдыхе с друзьями."],
+ ["Любовь, теоретически", "Love, Theoretically", "Али Хейзелвуд", "Ali Hazelwood", "romcom", "laugh spicy butter", "fake enemies grumpy", "m", 1, 3, "Физик-теоретик подрабатывает фиктивной девушкой и встречает своего научного врага."],
+ ["Дейзи Джонс и The Six", "Daisy Jones & The Six", "Тейлор Дженкинс Рейд", "Taylor Jenkins Reid", "romance", "cry thrill", "forbidden", "m", 0, 1, "Рок-группа семидесятых, звезда и песни, за которыми стоит запретная любовь."],
+ ["Слишком поздно", "Too Late", "Колин Гувер", "Colleen Hoover", "dark romance", "thrill spicy", "forbidden", "m", 1, 5, "Девушка в ловушке опасных отношений и полицейский под прикрытием."],
+ ["Любовь и другие слова", "Love and Other Words", "Кристина Лорен", "Christina Lauren", "romance", "butter cry", "friends slow", "m", 1, 2, "Подростковая любовь, разлука на десять лет и случайная встреча."],
+ ["С любовью, Лара Джин", "Always and Forever, Lara Jean", "Дженни Хан", "Jenny Han", "teen romcom", "butter laugh", "slow", "m", 0, 0, "Последний школьный год Лары Джин и Питера — и выбор колледжа."],
+ ["Удиви меня", "Surprise Me", "Софи Кинселла", "Sophie Kinsella", "romcom", "laugh butter", "slow", "m", 0, 1, "Пара узнаёт, что им предстоит прожить вместе ещё 68 лет, и решает удивлять друг друга."],
+ ["Девушка-призрак", "Twenties Girl", "Софи Кинселла", "Sophie Kinsella", "romcom", "laugh magic butter", "slow", "m", 0, 1, "К Ларе является призрак двоюродной бабушки — девушки из 1920-х."],
+ ["После тебя", "After You", "Джоджо Мойес", "Jojo Moyes", "romance", "cry butter", "slow", "m", 0, 1, "Продолжение «До встречи с тобой»: Лу учится жить дальше."],
+ ["Девушка, которую ты покинул", "The Girl You Left Behind", "Джоджо Мойес", "Jojo Moyes", "romance", "cry", "forbidden", "m", 0, 1, "Портрет, написанный в оккупированной Франции, связывает две истории любви."],
+ ["Последнее письмо", "The Last Letter", "Ребекка Яррос", "Rebecca Yarros", "romance", "cry butter", "slow", "m", 1, 2, "Солдат приезжает к сестре погибшего друга, которой тот писал письма."],
+ ["Ещё одна станция", "One Last Stop", "Кейси Макуистон", "Casey McQuiston", "romcom", "laugh butter magic", "forbidden", "m", 1, 2, "Девушка влюбляется в попутчицу из метро, которая застряла во времени с 1970-х."],
+ ["Разгадай меня", "Unravel Me", "Тахере Мафи", "Tahereh Mafi", "teen romantasy", "thrill spicy", "triangle", "m", 0, 2, "Джульетта на свободе, но Уорнер не собирается её отпускать."],
+ ["Зажги меня", "Ignite Me", "Тахере Мафи", "Tahereh Mafi", "teen romantasy", "thrill spicy butter", "enemies triangle", "m", 0, 2, "Финал трилогии: Джульетта решает, кому доверить своё сердце."],
+ ["Элита", "The Elite", "Кира Касс", "Kiera Cass", "teen", "butter thrill", "triangle", "m", 0, 0, "Отбор продолжается: Америка между принцем и первой любовью."],
+ ["Избранная", "The One", "Кира Касс", "Kiera Cass", "teen", "butter thrill", "triangle", "m", 0, 0, "Финал «Отбора»: кто станет принцессой."],
+ ["Инсургент", "Insurgent", "Вероника Рот", "Veronica Roth", "teen", "thrill cry", "forbidden", "m", 0, 1, "Трис и Четыре в бегах, а фракции начинают войну."],
+ ["Сойка-пересмешница", "Mockingjay", "Сьюзен Коллинз", "Suzanne Collins", "teen", "thrill cry", "triangle", "m", 0, 0, "Финал «Голодных игр»: Китнисс становится символом восстания."],
+ ["Затмение", "Eclipse", "Стефани Майер", "Stephenie Meyer", "teen romantasy", "butter thrill", "triangle forbidden", "l", 0, 1, "Белле нужно выбрать между Эдвардом и Джейкобом."],
+ ["Рассвет", "Breaking Dawn", "Стефани Майер", "Stephenie Meyer", "teen romantasy", "butter thrill", "forbidden", "l", 0, 2, "Свадьба, медовый месяц и то, чего никто не ожидал."],
+ ["Все яркие места", "All the Bright Places", "Дженнифер Нивен", "Jennifer Niven", "teen", "cry butter", "slow", "m", 0, 1, "Двое подростков встречаются на крыше школьной колокольни — и спасают друг друга."],
+ ["В конце они оба умрут", "They Both Die at the End", "Адам Сильвера", "Adam Silvera", "teen", "cry butter", "slow", "m", 0, 0, "Двум незнакомцам сообщили, что сегодня их последний день."],
+ ["Жена путешественника во времени", "The Time Traveler's Wife", "Одри Ниффенеггер", "Audrey Niffenegger", "romance", "cry butter magic", "slow", "m", 0, 2, "Он невольно путешествует во времени, она ждёт его всю жизнь."],
+ ["История любви", "Love Story", "Эрик Сигал", "Erich Segal", "romance", "cry butter", "forbidden", "s", 0, 0, "Студент Гарварда из богатой семьи и девушка из бедной — короткая история, после которой плачут."],
+ ["Унесённые ветром", "Gone with the Wind", "Маргарет Митчелл", "Margaret Mitchell", "romance", "cry thrill", "enemies triangle", "l", 0, 1, "Скарлетт О’Хара, Ретт Батлер и гражданская война на американском Юге."],
+ ["Герцог и я", "The Duke and I", "Джулия Куинн", "Julia Quinn", "romance romcom", "laugh spicy butter", "fake", "m", 1, 3, "Дафна и герцог изображают роман, чтобы отвадить поклонников. Первая книга «Бриджертонов»."],
+ ["Виконт, который меня любил", "The Viscount Who Loved Me", "Джулия Куинн", "Julia Quinn", "romance romcom", "laugh spicy", "enemies", "m", 1, 3, "Энтони Бриджертон выбирает невесту, но не может отвести глаз от её сестры."],
+ ["Чужестранка", "Outlander", "Диана Гэблдон", "Diana Gabaldon", "romance romantasy", "spicy thrill magic", "forbidden fake", "l", 1, 4, "Медсестра из 1945 года попадает в Шотландию XVIII века."],
+ ["Просто вместе", "Ensemble, c'est tout", "Анна Гавальда", "Anna Gavalda", "romance", "butter laugh", "grumpy slow", "m", 0, 1, "Четверо одиноких людей в парижской квартире становятся друг другу семьёй."],
+ ["Где заканчивается радуга", "Where Rainbows End", "Сесилия Ахерн", "Cecelia Ahern", "romance romcom", "laugh cry butter", "friends slow", "m", 0, 1, "Друзья с детства всю жизнь не могут признаться друг другу. История в письмах."],
+ ["Твоё сердце будет разбито", "", "Анна Джейн", "", "teen romance", "butter cry", "enemies", "m", 0, 1, "Новенькая девушка и самый популярный парень школы, который заключил на неё пари."],
+ ["По осколкам твоего сердца", "", "Анна Джейн", "", "teen romance", "cry butter", "forbidden", "m", 0, 1, "Драматичная история любви, по которой снимают фильм."],
+ ["Мне тебя обещали", "", "Эльчин Сафарли", "", "romance", "cry butter", "slow", "m", 0, 1, "Лиричная история любви и потери, написанная как разговор с близким человеком."],
+ ["Профессия: ведьма", "", "Ольга Громыко", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 0, "Ведьма Вольха Редная едет работать в Долгую Пущу — к вампирам."],
+ ["Внучка берендеева в чародейской академии", "", "Карина Демина", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 0, "Деревенская девушка поступает в столичную академию магии."],
+ ["Мой снежный князь", "", "Франциска Вудворт", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези о девушке и снежном князе."],
+ ["Академия магического права", "", "Наталья Жильцова", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Студентка академии магического права и задачки посложнее, чем экзамены."],
+ ["Академия невест. Последний отбор", "", "Мария Боталова", "", "romantasy", "magic butter laugh", "fake", "m", 0, 1, "Отбор невест в магической академии, в котором героиня не собиралась побеждать."],
+ ["Огонь в твоей крови", "", "Оксана Гринберг", "", "romantasy", "magic butter thrill", "forbidden", "m", 0, 1, "Романтическое фэнтези о магии огня и любви, которая сильнее запретов."],
+ // — партия 3 —
+ ["Прости меня, отец", "", "Катерина Сент-Клер", "", "dark", "spicy thrill", "forbidden", "m", 1, 5, "Тёмный роман о запретной и опасной страсти."],
+ ["Синие бабочки", "", "Джек Тодд", "", "dark", "thrill spicy", "forbidden", "m", 1, 4, "Мрачная история одержимости в духе психологического триллера."],
+ ["Мрачные ноты", "Dark Notes", "Пэм Гудвин", "Pam Godwin", "dark", "spicy cry", "forbidden", "m", 1, 5, "Талантливая пианистка и её жёсткий преподаватель музыки."],
+ ["Испорченный", "Corrupt", "Пенелопа Дуглас", "Penelope Douglas", "dark", "spicy thrill", "enemies forbidden", "m", 1, 5, "Ночь Дьявола, трое парней в масках и девушка, которой они решили отомстить."],
+ ["Поцелуй с тенью", "Lights Out", "Навесса Аллен", "Navessa Allen", "dark", "spicy thrill", "forbidden", "m", 1, 5, "За одинокой девушкой следит человек в маске — и это её заводит."],
+ ["Импринт", "", "Вероника Десмонд", "", "dark", "spicy thrill", "forbidden", "m", 1, 5, "Тёмный роман о болезненной одержимости от автора «Акцентора»."],
+ ["Безмолвный крик", "", "Саша Хеллмейстер", "", "dark", "thrill spicy", "forbidden", "m", 1, 4, "Мрачный триллер с запретной страстью."],
+ ["Ловушка для Крика", "", "Саша Хеллмейстер", "", "dark", "thrill spicy", "forbidden", "m", 1, 4, "Продолжение «Безмолвного крика»."],
+ ["Парни из Манчестера. Я за твоей спиной", "", "Саммер Холланд", "", "dark romance", "spicy thrill laugh", "grumpy forbidden", "m", 1, 4, "Бывший жулик нанимает неопытную помощницу — и она влюбляется в тёмного начальника."],
+ ["Когда тает лёд", "Icebreaker", "Ханна Грейс", "Hannah Grace", "romance romcom", "spicy laugh butter", "grumpy enemies", "l", 1, 4, "Фигуристка и капитан хоккейной команды вынуждены делить один каток."],
+ ["Испорченный король", "Deviant King", "Рина Кент", "Rina Kent", "dark teen", "spicy thrill", "enemies", "m", 1, 4, "Новенькая разозлила короля школы — и стала его одержимостью."],
+ ["Притворись моим", "", "Марика Макей", "", "teen romcom", "laugh butter", "fake enemies", "m", 0, 2, "Девушка изображает роман со школьным хулиганом."],
+ ["Опасная невинность", "", "Кора Рейли", "Cora Reilly", "dark", "spicy thrill", "forbidden", "m", 1, 4, "Ирландка ищет пропавшую сестру и рискует жизнью среди мафии."],
+ ["Исповедь", "Priest", "Сьерра Симоне", "Sierra Simone", "dark romance", "spicy cry", "forbidden", "m", 1, 5, "Священник влюбляется в прихожанку и нарушает обеты."],
+ ["Обещания и гранаты", "Promises and Pomegranates", "Сав Р. Миллер", "Sav R. Miller", "dark", "spicy thrill", "forbidden", "m", 1, 5, "Тёмная современная версия мифа об Аиде и Персефоне."],
+ ["Сумасшедшая одержимость", "", "Даниэль Лори", "Danielle Lori", "dark", "spicy thrill", "forbidden", "m", 1, 4, "Мафиозный дарк романс об опасной одержимости."],
+ ["Мой сталкер", "", "Лиза Лазаревская", "", "dark", "thrill spicy", "forbidden", "m", 1, 4, "Российский дарк романс о преследователе и его жертве."],
+ ["Бумажная принцесса", "Paper Princess", "Эрин Уатт", "Erin Watt", "teen dark", "spicy thrill", "enemies forbidden", "m", 1, 3, "Девушку забирает к себе богатая семья — с пятью сыновьями, которые её ненавидят."],
+ ["Одна маленькая вещь", "One Small Thing", "Эрин Уатт", "Erin Watt", "teen", "butter cry", "forbidden", "m", 0, 2, "Строгие родители и парень, к которому ей запрещено подходить."],
+ ["Твоя вина", "Culpa mía", "Мерседес Рон", "Mercedes Ron", "teen romance", "spicy thrill", "enemies forbidden", "m", 1, 3, "Ноа переезжает к новому отчиму — и влюбляется в его сына Ника."],
+ ["Код красный", "", "Хельга Петерсон", "", "teen", "butter thrill", "forbidden", "m", 0, 1, "Подростковая история любви из топа АСТ."],
+ ["Фол последней надежды", "", "Юля Артеева", "", "teen", "butter cry", "enemies", "m", 0, 1, "История школьной любви от автора «Физики любви»."],
+ ["Алекс & Элиза", "Alex and Eliza", "Мелисса де ла Круз", "Melissa de la Cruz", "teen romance", "butter", "slow", "m", 0, 0, "Юный Александр Гамильтон и Элиза Скайлер — история любви в эпоху революции."],
+ ["ХОХО. Целую. Обнимаю", "XOXO", "Акси О", "Axie Oh", "teen romcom", "laugh butter", "forbidden", "m", 0, 0, "Девушка из Лос-Анджелеса переезжает в Сеул и встречает айдола из K-pop-группы."],
+ ["Популярна и влюблена", "", "Ребекка Серл", "Rebecca Serle", "teen romcom", "laugh butter", "triangle", "m", 0, 0, "Школьная романтическая комедия о популярности и первой любви."],
+ ["Я захватываю замок", "I Capture the Castle", "Доди Смит", "Dodie Smith", "teen romance", "butter laugh", "triangle", "m", 0, 0, "Дневник девушки из обедневшей семьи, живущей в старом английском замке."],
+ ["Мой лучший враг", "", "Эли Фрей", "", "teen", "butter thrill cry", "enemies", "m", 0, 1, "Подростковая история о дружбе, вражде и любви."],
+ ["Музыкальный приворот", "", "Анна Джейн", "", "teen romcom", "laugh magic butter", "enemies", "m", 0, 0, "Девушка случайно привораживает рок-звезду — и сама не рада."],
+ ["Неночь", "Nevernight", "Джей Кристофф", "Jay Kristoff", "dark romantasy", "thrill magic spicy", "forbidden", "l", 1, 3, "Девушка учится в школе убийц, чтобы отомстить за семью."],
+ ["Невеста Ноября", "", "Лия Арден", "", "romantasy teen", "magic thrill", "forbidden slow", "m", 0, 1, "Девушку отдают в жёны воплощению месяца Ноября."],
+ ["Мара и Морок", "", "Лия Арден", "", "romantasy", "magic thrill", "enemies slow", "m", 0, 1, "Охотница на нечисть и проклятый Морок в мире славянских сказок."],
+ ["Северный свет", "A Northern Light", "Дженнифер Доннелли", "Jennifer Donnelly", "teen romance", "cry thrill", "forbidden", "m", 0, 0, "1906 год, отель у озера и письма утонувшей девушки."],
+ ["Ослепительный цвет будущего", "The Astonishing Color of After", "Эмили Пэн", "Emily X.R. Pan", "teen", "cry magic", "friends", "m", 0, 0, "После смерти мамы Ли уверена: та превратилась в птицу."],
+ ["Не спасай меня", "", "Ася Лавринович", "", "teen romance", "butter cry", "enemies", "m", 0, 1, "Молодёжный роман о любви от популярного российского автора."],
+ ["Загадай любовь", "", "Ася Лавринович", "", "teen romcom", "butter laugh", "friends", "m", 0, 0, "Лёгкая новогодняя история о желании, которое сбылось неожиданно."],
+ ["Королевство остывших морей", "", "Вероника Фокс", "", "romantasy teen", "magic thrill", "enemies", "m", 0, 1, "Морское романтическое фэнтези от российского автора."],
+ ["Братья Карилло. Обретая надежду", "", "Тилли Коул", "Tillie Cole", "dark romance", "spicy cry", "forbidden", "m", 1, 4, "Вторая книга о братьях Карилло — бойцах, которым есть что скрывать."],
+ ["Зависимость", "", "Айви Смоук", "Ivy Smoak", "romance", "spicy butter", "forbidden", "m", 1, 4, "История запретного романа студентки и того, от кого ей стоило держаться подальше."],
+ ["Самые яркие звёзды", "The Brightest Stars", "Анна Тодд", "Anna Todd", "romance", "cry butter", "forbidden", "m", 1, 3, "Карина знает о звёздах всё — и что самые яркие сгорают первыми."],
+ ["Влюблённые сердца. Дотянуться до звёзд", "Bring Down the Stars", "Эмма Скотт", "Emma Scott", "romance", "cry butter", "triangle", "m", 1, 2, "Лучшие друзья Уэстон и Коннор влюбляются в одну девушку."],
+ ["Сейчас и навечно", "", "Эмма Скотт", "Emma Scott", "romance", "cry butter", "slow", "m", 1, 2, "Трогательная история любви от автора «Света между нами»."],
+ ["Пепел", "", "Ники Сью", "", "teen romance", "cry butter", "enemies", "m", 0, 1, "Молодёжный роман о любви, популярный в аудиоверсии."],
+ ["Реннвинд. Поцелуй ночи", "", "Лея Стенберг", "", "romantasy teen", "magic thrill", "triangle", "m", 0, 1, "Элитная гимназия в мистическом городке, потусторонние силы и любовный треугольник."],
+ ["Больше жизни, Хлоя Браун!", "Get a Life, Chloe Brown", "Талия Хиббет", "Talia Hibbert", "romcom", "laugh spicy butter", "grumpy", "m", 1, 4, "Домоседка составляет список, как начать жить, и нанимает в помощники соседа-художника."],
+ ["Сладкая месть под Рождество", "", "Морган Элизабет", "Morgan Elizabeth", "romcom", "laugh butter spicy", "fake", "m", 1, 3, "Обиженная героиня решает отомстить бывшему к Рождеству."],
+ ["Оставь меня за кадром", "", "Тесса Бейли", "Tessa Bailey", "romcom", "laugh spicy", "grumpy", "m", 1, 4, "Скромная реставраторша и рок-звезда на съёмках шоу."],
+ ["Романтическая комедия", "Romantic Comedy", "Кертис Ситтенфилд", "Curtis Sittenfeld", "romcom", "laugh butter", "slow", "m", 0, 2, "Сценаристка юмористического шоу влюбляется в знаменитого музыканта."],
+ ["Как я влюбилась в королевского гвардейца", "", "Меган Клоусон", "Megan Clawson", "romcom", "laugh butter", "grumpy", "m", 0, 2, "Девушка живёт в лондонском Тауэре и флиртует с гвардейцем Фредди."],
+ ["Контракт на любовь", "", "Тесса Бейли", "Tessa Bailey", "romcom", "laugh spicy", "fake enemies", "m", 1, 4, "Фиктивный брак ради наследства с человеком, которого она терпеть не может."],
+ ["Химия любви", "", "Сарая Уилсон", "Sariah Wilson", "romcom", "laugh butter", "fake", "m", 0, 1, "Фальшивый роман с братом парня, который ей нравится."],
+ ["Контакт на случай ЧП", "", "Лорен Лэйн, Энтони ЛеДонн", "Lauren Layne", "romcom", "laugh butter", "friends", "m", 0, 2, "Бывшие снова сближаются в праздничной поездке."],
+ ["Тайная поклонница", "Secretly Yours", "Тесса Бейли", "Tessa Bailey", "romcom", "laugh spicy", "grumpy", "m", 1, 4, "Ворчливый профессор и девушка, которая давно по нему вздыхает, — в долине виноделов."],
+ ["Искренне Ваш, Картер", "", "Уитни Джи", "Whitney G.", "romance", "spicy butter", "enemies", "m", 1, 4, "Чувственный роман из подборки Эксмо о любви."],
+ ["Горячая штучка", "", "Люси Вайн", "Lucy Vine", "romcom", "laugh spicy", "friends", "m", 1, 3, "Лёгкая британская комедия о девушке, которая ищет любовь."],
+ ["Лагуна", "", "Ава Хоуп", "", "romance", "butter spicy", "forbidden", "m", 1, 3, "Роман из топа романтической прозы 2025 года."],
+ ["Одно небо на двоих", "", "Ана Шерри", "", "romance", "butter cry", "slow", "m", 0, 2, "Современный любовный роман российского автора."],
+ ["Обещание острова", "", "Софи Таль Мен", "", "romance", "butter", "slow", "m", 0, 1, "Тёплая история любви на острове."],
+ ["Больше, чем сделка", "", "Дж. Дж. Пантелли", "", "romance", "spicy butter", "fake", "m", 1, 3, "Отношения начинаются как сделка — и быстро выходят за её рамки."],
+ ["Горячий шоколад в зимнюю ночь", "", "Софи Анри", "", "romcom", "butter laugh", "slow", "m", 0, 1, "Уютная зимняя история любви."],
+ ["Принц Ардена", "", "Софи Анри", "", "romantasy", "magic spicy", "enemies", "m", 1, 3, "Романтическое фэнтези о принце и девушке, которой он не может доверять."],
+ ["Всё не то, чем кажется", "", "Алёна Филипенко", "", "romance", "thrill butter", "slow", "m", 0, 2, "Загадочный друг по переписке знает Есению лучше, чем она сама."],
+ ["Книга ангелов", "", "Мара Вульф", "Mara Wolf", "romantasy teen", "magic butter", "forbidden", "m", 0, 1, "Мир, где ангелы правят людьми, и девушка, влюблённая в одного из них."],
+ ["Кровавые Земли", "", "Стейси Браун", "Stacey Marie Brown", "romantasy", "spicy magic thrill", "enemies", "m", 1, 4, "Жёсткое романтическое фэнтези о мире, где фейри и люди воюют."],
+ ["Проклятие короля-оборотня", "", "Тессония Одетт", "Tessonja Odette", "romantasy", "magic spicy", "enemies", "m", 1, 3, "Сделка с королём-оборотнем, у которого свои мотивы."],
+ ["Проклятый поцелуй", "", "Дженни Хикман", "Jenny Hickman", "romantasy teen", "magic butter", "forbidden", "m", 0, 1, "Ирландский фольклор, проклятие и поцелуй, который может убить."],
+ ["Дом Затмений", "", "Кейси Бонд", "Casey L. Bond", "romantasy", "magic thrill", "forbidden", "m", 0, 2, "Мрачное романтическое фэнтези от издательства Freedom."],
+ ["Книга чая. Магия, пропитанная ядом", "A Magic Steeped in Poison", "Джуди Линн", "Judy I. Lin", "romantasy teen", "magic thrill", "slow", "m", 0, 0, "Девушка-мастер чая участвует в состязании при дворе, чтобы спасти семью."],
+ ["Плейлист двух сердец", "", "Бриттани Черри", "Brittainy Cherry", "romance", "cry butter", "slow", "m", 1, 2, "Музыка, потери и любовь, которая лечит."],
+ ["Лэндон и Шей. Разбитые сердца", "", "Бриттани Черри", "Brittainy Cherry", "romance", "cry butter", "enemies", "m", 1, 2, "Хорошая девочка и парень с тёмным прошлым."],
+ ["Непокорный рыцарь", "", "Софи Ларк", "Sophie Lark", "dark", "spicy thrill", "enemies", "m", 1, 5, "Мафиозный роман из цикла Софи Ларк."],
+ ["Пленённая принцесса", "", "Софи Ларк", "Sophie Lark", "dark", "spicy thrill", "forbidden", "m", 1, 5, "Ещё одна история из мира мафиозных семей Софи Ларк."],
+ ["180 секунд", "180 Seconds", "Джессика Парк", "Jessica Park", "romance", "butter cry", "slow", "m", 0, 1, "Три минуты зрительного контакта с незнакомцем меняют всё."],
+ ["Дорогая Лав, я тебя ненавижу", "", "Элия Гринвуд", "", "romcom", "laugh butter", "enemies", "m", 0, 2, "Ромком о вражде, которая превращается в любовь."],
+ ["Прекрасный незнакомец", "Beautiful Stranger", "Кристина Лорен", "Christina Lauren", "romance", "spicy laugh", "forbidden", "m", 1, 5, "Девушка решает пожить смелее — и встречает обаятельного незнакомца."],
+ ["Лучшее во мне", "The Best of Me", "Николас Спаркс", "Nicholas Sparks", "romance", "cry butter", "slow", "m", 0, 1, "Школьная любовь встречается снова через двадцать лет."],
+ ["Тихая гавань", "Safe Haven", "Николас Спаркс", "Nicholas Sparks", "romance", "thrill butter", "slow", "m", 0, 1, "Девушка прячется от прошлого в маленьком городке."],
+ ["Счастливчик", "The Lucky One", "Николас Спаркс", "Nicholas Sparks", "romance", "butter cry", "slow", "m", 0, 1, "Солдат ищет девушку с фотографии, которая спасла ему жизнь."],
+ ["Люблю твои воспоминания", "Thanks for the Memories", "Сесилия Ахерн", "Cecelia Ahern", "romance", "butter magic", "slow", "m", 0, 0, "После переливания крови у Джойс появляются чужие воспоминания."],
+ ["Всё ещё я", "Still Me", "Джоджо Мойес", "Jojo Moyes", "romance", "butter laugh", "triangle", "m", 0, 1, "Лу Кларк начинает новую жизнь в Нью-Йорке."],
+ ["Серебристая бухта", "Silver Bay", "Джоджо Мойес", "Jojo Moyes", "romance", "butter", "slow", "m", 0, 1, "Австралийская бухта, киты и незнакомец, который может всё разрушить."],
+ ["Финал", "Finale", "Стефани Гарбер", "Stephanie Garber", "romantasy teen", "magic thrill butter", "forbidden", "m", 0, 1, "Последняя книга «Караваля»: Легенда, Телла и цена игры."],
+ ["Город стекла", "City of Glass", "Кассандра Клэр", "Cassandra Clare", "romantasy teen", "magic thrill", "forbidden", "m", 0, 1, "Клэри отправляется в стеклянный город Аликанте."],
+ ["Механический принц", "Clockwork Prince", "Кассандра Клэр", "Cassandra Clare", "romantasy teen", "magic cry", "triangle", "m", 0, 1, "Тесса между Уиллом и Джемом — продолжение «Механического ангела»."],
+ ["Леди Полночь", "Lady Midnight", "Кассандра Клэр", "Cassandra Clare", "romantasy teen", "magic thrill", "forbidden friends", "l", 0, 2, "Эмма и её парабатай Джулиан — любовь, которая запрещена законом."],
+ ["Поцелуй тьмы", "Shadow Kiss", "Райчел Мид", "Richelle Mead", "romantasy teen", "thrill cry", "forbidden", "m", 0, 2, "Третья «Академия вампиров»: Роуз и Дмитрий на грани."],
+ ["Кровные обеты", "Blood Promise", "Райчел Мид", "Richelle Mead", "romantasy teen", "thrill cry", "forbidden", "m", 0, 2, "Роуз едет в Россию, чтобы найти Дмитрия."],
+ ["Наследница", "The Heir", "Кира Касс", "Kiera Cass", "teen romcom", "butter laugh", "triangle", "m", 0, 0, "Через двадцать лет после «Отбора» — новый отбор для принцессы."],
+ ["Эллигент", "Allegiant", "Вероника Рот", "Veronica Roth", "teen", "thrill cry", "forbidden", "m", 0, 1, "Финал «Дивергента»: что за стеной города."],
+ ["Обсидиан", "Obsidian", "Дженнифер Ли Арментроут", "Jennifer L. Armentrout", "teen romantasy", "laugh spicy magic", "enemies grumpy", "m", 0, 2, "Новый сосед — грубиян и, кажется, вообще не человек."],
+ ["Анна и французский поцелуй", "Anna and the French Kiss", "Стефани Перкинс", "Stephanie Perkins", "teen romcom", "laugh butter", "friends slow", "m", 0, 0, "Американку отправляют учиться в Париж, где живёт обаятельный Этьен."],
+ ["Дрожь", "Shiver", "Мэгги Стивотер", "Maggie Stiefvater", "teen romantasy", "butter cry", "forbidden", "m", 0, 1, "Девушка влюбляется в волка, который становится человеком только летом."],
+ ["Делириум", "Delirium", "Лорен Оливер", "Lauren Oliver", "teen", "butter thrill", "forbidden", "m", 0, 0, "В мире, где любовь считается болезнью, Лина влюбляется перед «лечением»."],
+ ["Обручённые", "Matched", "Элли Конди", "Ally Condie", "teen", "butter thrill", "triangle forbidden", "m", 0, 0, "Общество выбирает пару — но на экране мелькает другое лицо."],
+ ["Что-то взаймы", "Something Borrowed", "Эмили Гиффин", "Emily Giffin", "romance romcom", "laugh cry", "forbidden friends", "m", 0, 2, "Она влюблена в жениха своей лучшей подруги."],
+ ["Дневники принцессы", "The Princess Diaries", "Мэг Кэбот", "Meg Cabot", "teen romcom", "laugh butter", "friends", "m", 0, 0, "Обычная школьница узнаёт, что она принцесса Дженовии."],
+ ["Жизнь взаймы", "", "Эрих Мария Ремарк", "Erich Maria Remarque", "romance", "cry", "slow", "m", 0, 0, "Автогонщик и смертельно больная девушка решают прожить оставшееся ярко."],
+ ["Триумфальная арка", "", "Эрих Мария Ремарк", "Erich Maria Remarque", "romance", "cry", "forbidden", "l", 0, 1, "Париж накануне войны, хирург-эмигрант и актриса Жоан."],
+ ["Тёмные аллеи", "", "Иван Бунин", "", "romance", "cry", "forbidden", "s", 0, 1, "Рассказы о любви — мимолётной, страстной и обречённой."],
+ ["Гранатовый браслет", "", "Александр Куприн", "", "romance", "cry", "forbidden", "s", 0, 0, "Скромный чиновник годами безответно любит княгиню."],
+ ["Ася", "", "Иван Тургенев", "", "romance", "cry butter", "slow", "s", 0, 0, "Летняя встреча в Германии и любовь, которую упустили."],
+ ["Доктор Живаго", "", "Борис Пастернак", "", "romance", "cry", "triangle forbidden", "l", 0, 0, "Врач и поэт Юрий Живаго, Лара и революция."],
+ ["Великий Гэтсби", "The Great Gatsby", "Фрэнсис Скотт Фицджеральд", "F. Scott Fitzgerald", "romance", "cry thrill", "forbidden", "s", 0, 0, "Загадочный миллионер устраивает вечеринки ради одной женщины."],
+ ["Поющие в терновнике", "The Thorn Birds", "Колин Маккалоу", "Colleen McCullough", "romance", "cry", "forbidden slow", "l", 0, 2, "Мэгги и священник Ральф — запретная любовь длиною в жизнь."],
+ ["Любовь во время чумы", "El amor en los tiempos del cólera", "Габриэль Гарсиа Маркес", "Gabriel García Márquez", "romance", "cry butter", "slow", "l", 0, 2, "Он ждал её пятьдесят лет, девять месяцев и четыре дня."],
+ ["Искупление", "Atonement", "Иэн Макьюэн", "Ian McEwan", "romance", "cry", "forbidden", "m", 0, 2, "Одна ложь тринадцатилетней девочки ломает жизнь двоих влюблённых."],
+ ["Не отпускай меня", "Never Let Me Go", "Кадзуо Исигуро", "Kazuo Ishiguro", "romance", "cry", "triangle", "m", 0, 1, "Трое друзей из закрытой школы и правда о том, зачем их растили."],
+ ["Мертвые до темноты", "Dead Until Dark", "Шарлин Харрис", "Charlaine Harris", "romantasy", "spicy thrill laugh", "forbidden", "m", 1, 3, "Официантка, читающая мысли, и вампир Билл — основа сериала «Настоящая кровь»."],
+ ["Открытие ведьм", "A Discovery of Witches", "Дебора Харкнесс", "Deborah Harkness", "romantasy", "magic thrill", "forbidden slow", "l", 0, 2, "Ведьма-историк находит заколдованную рукопись и вампира, который её охраняет."],
+ ["Уголёк в пепле", "An Ember in the Ashes", "Сабаа Тахир", "Sabaa Tahir", "romantasy teen", "thrill magic", "triangle forbidden", "m", 0, 1, "Рабыня-шпионка и лучший солдат империи в жестокой военной академии."],
+ ["Верные враги", "", "Ольга Громыко", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Охотник на нечисть и оборотень вынуждены путешествовать вместе."],
+ ["Ведьма-хранительница", "", "Ольга Громыко", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 0, "Продолжение приключений ведьмы Вольхи Редной."],
+ ["Книгоходцы особого назначения", "", "Милена Завойчинская", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 0, "Кира Золотова учится путешествовать по мирам через книги."],
+ // — партия 4: отечественное романтическое фэнтези и новинки —
+ ["Голубка и ворон", "", "Кейтлин Дэвис", "", "romantasy teen", "magic butter", "forbidden", "m", 0, 1, "Голубка Лиана и ворон Рэйф влюбляются на брачном турнире кланов людей-птиц."],
+ ["Летящая против ветра", "", "Надежда Кузьмина", "", "romantasy", "magic butter", "slow", "m", 0, 0, "Сирота Мири спасает юношу Аскани и отправляется с ним в школу магии."],
+ ["Академия Стихий. Танец Огня", "", "Наталья Жильцова, Анна Гаврилова", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Студентка-экономистка из нашего мира попадает в магическую академию."],
+ ["Высшая школа библиотекарей. Магия книгоходцев", "", "Милена Завойчинская", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 0, "Кира находит книжный портал и учится путешествовать по мирам через книги."],
+ ["Соули. Девушка из грёз", "", "Анна Гаврилова", "", "romantasy", "butter magic laugh", "slow", "m", 0, 1, "Скромная барышня привлекает внимание главного мага города."],
+ ["Архимаг ищет невесту", "", "Анна Одувалова, Ольга Пашнина", "", "romantasy romcom", "laugh magic", "fake enemies", "m", 0, 1, "Ведьма участвует в отборе невест архимага только ради заклинания — и совсем не хочет победить."],
+ ["Личный секретарь младшего принца", "", "Вера Чиркова", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 0, "Сирота не хочет быть фавориткой принца и попадает во дворец его секретарём."],
+ ["Дикий вьюнок", "", "Юлия Шолох", "", "romantasy", "cry magic", "slow", "m", 0, 1, "Улана жертвует собой ради эгоистичного Януша — и проходит через тяжёлые испытания."],
+ ["Невеста", "", "Карина Демина", "", "romantasy", "magic thrill butter", "slow grumpy", "m", 0, 1, "Альва-полукровка помогает железному псу Одену пройти опасный путь."],
+ ["Паучья вдова", "", "Анастасия Медведева", "", "romantasy dark", "magic thrill", "triangle", "m", 0, 2, "Романтическое и тёмное фэнтези: магические интриги и решительная героиня."],
+ ["Трактир «Полярная лисица»", "", "Катя Водянова", "", "romantasy romcom", "laugh butter", "fake", "m", 0, 1, "Фиктивный брак, маленький трактир и непослушные питомцы."],
+ ["Фея и лорд кошмаров", "", "Анна Змеевская, Александра Гринберг", "", "romantasy dark", "laugh thrill magic", "enemies", "m", 0, 1, "Фея, опасный менталист и юмор пополам с мраком."],
+ ["Невест так много!", "", "Милена Завойчинская", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 0, "Бойкая помощница переворачивает жизнь уставшего маркиза, которого королева хочет женить."],
+ ["Тёмные сестры", "", "Ольга Пашнина", "", "romantasy dark", "thrill magic", "forbidden", "m", 0, 2, "Три сестры из древнего магического рода, и у каждой свой кошмар."],
+ ["Эксперименты в академии, или Мой подопытный некромант", "", "Екатерина Бриар", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Любопытная попаданка, преданный некромант и опасности магической академии."],
+ ["Блондинка в боевой академии. Не хочу жениться", "", "Анна Одувалова", "", "romantasy romcom", "laugh magic", "enemies fake", "m", 0, 1, "Героиня пытается разорвать помолвку, не бросая учёбу в боевой академии."],
+ ["Университет Специальных Чар. Пощады, маэстрина!", "", "Милена Завойчинская", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 0, "Попаданка преподаёт алхимию и покоряет студентов и ректора-трудоголика."],
+ ["Некромант в яблоках", "", "Ника Веймар", "", "romantasy romcom", "laugh butter magic", "grumpy", "m", 0, 1, "Ведьма земли получает метку некроманта и не знает, что с ней делать."],
+ ["Любовь, ведьма и котики", "", "Эля Рин", "", "romantasy romcom", "laugh butter magic", "slow", "m", 0, 0, "Летний Петербург, рыжая ведьма и кот, который за ней присматривает."],
+ ["Коты туманного города", "", "Ата Мёдик", "", "romantasy", "thrill magic", "grumpy", "m", 0, 1, "Детективный роман: героиня охраняет город и раскрывает семейные тайны."],
+ ["Попаданка я и моя драконья семья", "", "Лина Алфеева", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Попаданку отдают лорду бронзовых драконов по сделке, о которой она не знала."],
+ ["В шаге от зверя", "", "Лана Ежова", "", "romantasy", "thrill magic", "forbidden", "m", 0, 2, "Городское фэнтези: менталисты, вампиры и медведи-оборотни."],
+ ["Обручённые кровью. Отбор", "", "Наталья Жильцова", "", "romantasy", "magic thrill", "fake triangle", "m", 0, 1, "Гордая девушка из опального рода попадает на отбор невест будущего императора."],
+ ["Королевская кровь. Сорванный венец", "", "Ирина Котова", "", "romantasy", "magic thrill butter", "slow", "l", 0, 2, "Принцессы в изгнании, кровные договоры и боги, которые вмешиваются в судьбы."],
+ ["Университет драконологии. Зов крови", "", "Елена Малиновская", "", "romantasy", "magic laugh", "grumpy", "m", 0, 1, "Студентка университета драконологии и тайна её крови."],
+ ["Ты меня погубишь", "", "Катерина Полянская", "", "romantasy", "magic spicy", "enemies forbidden", "m", 1, 3, "Романтическое фэнтези о чувстве, которое может стать погибелью."],
+ ["Невеста для снежного волка", "", "Ольга Шерстобитова", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Девушку выдают за снежного волка-оборотня."],
+ ["Тёмный город. Тайное становится явным", "", "Наталья Косухина", "", "romantasy", "thrill magic", "grumpy", "m", 0, 1, "Мистический детектив и любовь в тёмном городе."],
+ ["Госпожа портниха", "", "Кира Стрельникова", "", "romantasy romcom", "laugh magic butter", "grumpy", "m", 0, 1, "Портниха шьёт для знати — и попадает в водоворот магии и чувств."],
+ ["Хозяйка драконьей таверны", "", "Ная Геярова", "", "romantasy romcom", "laugh butter magic", "grumpy", "m", 0, 1, "Попаданка получает в наследство таверну — и дракона в придачу."],
+ ["Дракон в её лавке", "", "Наталья Косухина", "", "romantasy romcom", "laugh butter magic", "grumpy", "m", 0, 1, "В маленькой лавке поселяется дракон, и спокойной жизни конец."],
+ ["Сердце василиска", "", "Франциска Вудворт", "", "romantasy", "magic thrill", "forbidden", "m", 0, 1, "Романтическое фэнтези о девушке и опасном василиске."],
+ ["Нимфа по вызову", "", "Кира Стрельникова", "", "romantasy romcom", "laugh spicy magic", "fake", "m", 1, 3, "Нимфа берётся за необычное поручение, которое быстро становится личным."],
+ ["Орк её мечты", "", "Наталья Косухина", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 1, "Юмористическое фэнтези о девушке и орке, который точно не принц."],
+ ["Академия божественных жён", "", "Мария Боталова", "", "romantasy", "magic thrill", "forbidden", "m", 0, 2, "Академия, где готовят жён для богов, и героиня, которая не хочет такой судьбы."],
+ ["Ведьминские истории. Попалась, ведьма!", "", "Елена Малиновская", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Ведьма и инквизитор, которым приходится работать вместе."],
+ ["Медведь по завещанию", "", "Катерина Полянская", "", "romantasy romcom", "laugh butter", "fake grumpy", "m", 0, 2, "Наследство с подвохом: медведь-оборотень прилагается."],
+ ["Волк для ведьмы", "", "Ольга Шерстобитова", "", "romantasy", "magic butter", "enemies", "m", 0, 1, "Ведьма и волк-оборотень, связанные против их воли."],
+ ["Повенчанные временем", "", "Ольга Куно", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Брак, заключённый сквозь время, и попытка в нём разобраться."],
+ ["Невеста туманного дракона. Предназначение", "", "Мария Боталова", "", "romantasy", "magic butter", "forbidden", "m", 0, 2, "Девушка становится предназначенной туманного дракона."],
+ ["Служебный отбор", "", "Кира Стрельникова", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Отбор невест, на который героиню отправили по службе."],
+ ["Заклятые супруги. Леди Смерть", "", "Марина Эльденберт", "", "romantasy", "magic thrill spicy", "enemies fake", "m", 1, 3, "Брак с заклятым врагом по воле магии."],
+ ["Магическая академия строгого режима", "", "Альмира Рай", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Академия, где порядки строже, чем в тюрьме, и строгий преподаватель в придачу."],
+ ["Ведьмы не любят инквизиторов", "", "Анна Бруша", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Ведьма и инквизитор — естественные враги. Были."],
+ ["Город над бездной", "", "Алина Борисова", "", "romantasy", "magic thrill", "forbidden slow", "m", 0, 1, "Город, где люди живут рядом с вампирами, и девушка, которая видит больше."],
+ ["Тихоня", "", "Карина Пьянкова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Тихая девушка оказывается сильнее, чем о ней думали."],
+ ["Моё проклятие", "", "Алиса Ардова", "", "romantasy", "magic butter", "enemies", "m", 0, 2, "Проклятие, которое связывает двоих, и выбор, который придётся сделать."],
+ ["Колдун моей мечты", "", "Валерия Чернованова", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 2, "Колдун, о котором она мечтала, оказался совсем не таким."],
+ ["Академия попаданцев. Избранница Тьмы", "", "Мария Боталова", "", "romantasy", "magic thrill", "forbidden", "m", 0, 2, "Попаданка в академии становится избранницей Тьмы."],
+ ["Слушаю и повинуюсь", "", "Мария Сакрытина", "", "romantasy", "magic laugh", "grumpy", "m", 0, 1, "Восточная сказка о джинне и его своенравной хозяйке."],
+ ["Урок первый: Не проклинай своего директора", "", "Елена Звёздная", "", "romantasy romcom", "laugh magic", "enemies forbidden", "m", 0, 1, "Студентка по глупости проклинает нового директора академии."],
+ ["Демон Рида", "", "Ирина Тис", "", "dark", "thrill", "forbidden", "m", 1, 3, "Рассказчик Рид затягивает в своё сознание, и в услышанном начинаешь сомневаться."],
+ ["Девонли. Ритмы ночи", "", "Мэри Влад", "", "dark", "thrill spicy", "forbidden", "m", 1, 4, "Закрытый остров, балет, смертельные игры и любовь как эксперимент."],
+ ["Пламя в цепях", "", "Джулия Вольмут", "", "dark romance", "spicy", "fake enemies", "m", 1, 5, "Двое рыжих соседей, фиктивные отношения и Нью-Йорк."],
+ ["Книга Паучихи", "", "Рика Иволка", "", "dark romantasy", "thrill magic", "forbidden", "m", 1, 3, "Госпожа и её строптивый раб в мире, где боги — безжалостные паразиты."],
+ ["Мгновенная карма", "Instant Karma", "Марисса Мейер", "Marissa Meyer", "teen romcom", "laugh magic butter", "enemies", "m", 0, 0, "Отличница получает силу вершить карму — но один одноклассник ей неподвластен."],
+ ["Эти ведьмы не горят", "These Witches Don't Burn", "Изабель Стерлинг", "Isabel Sterling", "teen romantasy", "magic thrill", "triangle", "m", 0, 0, "Ведьма объединяется с бывшей девушкой против Кровавой Ведьмы."],
+ ["Побег", "", "Анабелль Штель", "", "teen romance", "butter cry", "slow", "m", 0, 1, "Затравленная однокурсниками Лия уезжает в Берлин и встречает парня, который всё меняет."],
+ ["Что случилось с секретарём Ким?", "", "Чон Кён Юн", "", "romcom", "laugh butter", "grumpy", "m", 0, 1, "Идеальная секретарша решает уволиться — и самовлюблённый босс в панике."],
+ ["Токио. Долго и счастливо", "Tokyo Ever After", "Эмико Джин", "Emiko Jean", "teen romcom", "laugh butter", "forbidden", "m", 0, 0, "Американская школьница узнаёт, что её отец — японский принц."],
+ ["Коснуться твоего сердца", "", "Йего", "", "romcom", "laugh butter", "grumpy", "m", 0, 1, "Бывшая актриса устраивается секретаршей к адвокату, чтобы подготовиться к роли."],
+ // — партия 5: серии АСТ «Звёзды романтического фэнтези», «Руны любви» —
+ ["Ведьминские истории. Лови ведьму!", "", "Елена Малиновская", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Продолжение «Ведьминских историй»: ведьма снова в центре расследования."],
+ ["Правая рука князя Тьмы", "", "Ольга Куно", "", "romantasy", "magic thrill", "forbidden", "m", 0, 2, "Героиня становится правой рукой самого князя Тьмы."],
+ ["Я тебя найду", "", "Катерина Полянская", "", "romantasy", "magic butter thrill", "slow", "m", 0, 2, "Романтическое фэнтези о поиске, который становится любовью."],
+ ["Суженая для Кощеева", "", "Ольга Шерстобитова", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Славянская сказка наоборот: невеста для наследника Кощея."],
+ ["Тёмный отбор. Невеста дракона", "", "Мария Боталова", "", "romantasy", "magic thrill", "fake forbidden", "m", 0, 2, "Отбор невест для дракона, где выиграть опаснее, чем проиграть."],
+ ["Тёмный отбор. Невеста демона", "", "Мария Боталова", "", "romantasy", "magic thrill", "forbidden", "m", 0, 2, "Продолжение «Тёмного отбора»: теперь в игру вступает демон."],
+ ["Госпожа принцесса", "", "Кира Стрельникова", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Девушка вынуждена изображать принцессу."],
+ ["Вьюга в академии", "", "Анна Одувалова", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Зимняя история о магической академии и неожиданной любви."],
+ ["Академия адептов, колдунов и магов. Испытание для адептов", "", "Галина Гончарова", "", "romantasy romcom", "laugh magic", "friends", "m", 0, 0, "Первые испытания в академии магов."],
+ ["Академия адептов, колдунов и магов. Проверка для магистров", "", "Галина Гончарова", "", "romantasy romcom", "laugh magic", "friends", "m", 0, 0, "Продолжение истории об академии адептов."],
+ ["Суженая мрака", "", "Ольга Гусейнова", "", "romantasy", "magic spicy", "forbidden", "m", 1, 3, "Девушка оказывается суженой повелителя мрака."],
+ ["(Не) пара для короля", "", "Елена Малиновская", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Героиня точно не годится королю в пары — по крайней мере, так она думает."],
+ ["Тёмный поцелуй", "", "Наталья Косухина", "", "romantasy", "magic spicy", "forbidden", "m", 0, 2, "Поцелуй с тёмным магом меняет всё."],
+ ["Семь ключей от зазеркалья", "", "Ольга Куно", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Поиск семи ключей и путешествие в зазеркалье."],
+ ["Тайлисан. Во имя будущего", "", "Галина Долгова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Первая книга цикла «Тайлисан»."],
+ ["Мой любимый зверь!", "", "Ольга Гусейнова", "", "romantasy romcom", "laugh spicy magic", "grumpy", "m", 1, 3, "Любовь к оборотню, который ведёт себя как настоящий зверь."],
+ ["Госпожа повариха", "", "Кира Стрельникова", "", "romantasy romcom", "laugh butter magic", "grumpy", "m", 0, 1, "Повариха в замке и хозяин, которому не угодить."],
+ ["Ужасный выбор Гвендолин", "", "Наталья Косухина", "", "romantasy romcom", "laugh magic", "triangle", "m", 0, 1, "Гвендолин предстоит выбирать — и все варианты ужасны."],
+ ["Чудовище Карнохельма", "", "Марина Суржевская", "", "romantasy", "magic thrill butter", "grumpy forbidden", "m", 0, 2, "Девушка попадает в замок к чудовищу Карнохельма."],
+ ["Драконье серебро", "", "Марина Суржевская", "", "romantasy", "magic thrill", "forbidden", "m", 0, 2, "Мир драконов, серебро и опасная любовь."],
+ ["Проникновение", "", "Марина Суржевская", "", "romantasy", "thrill magic", "enemies", "m", 0, 2, "Мрачное фэнтези о девушке, проникшей туда, куда нельзя."],
+ ["Наша сила", "", "Франциска Вудворт", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Романтическое фэнтези о силе, которая рождается из любви."],
+ ["Академия Магических Талантов. Тайна янтарного дракона", "", "Ольга Шерстобитова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Студентка академии раскрывает тайну янтарного дракона."],
+ ["Провинциалка в высшем свете. Огонь без дыма", "", "Елена Малиновская", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Провинциальная девушка попадает в высший свет."],
+ ["Ой-ой-ой, домовой!", "", "Галина Гончарова", "", "romantasy romcom", "laugh magic", "friends", "m", 0, 0, "Уютная юмористическая история с домовым."],
+ ["(Не)идеальная работа", "", "Анна Одувалова", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 1, "Работа мечты оказывается не такой уж идеальной — как и начальник."],
+ ["Ведьма в белом халате", "", "Александра Лисина", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 1, "Ведьма работает врачом и лечит необычных пациентов."],
+ ["Счастье на снежных крыльях. Крылья для попаданки", "", "Ольга Гусейнова", "", "romantasy", "magic butter", "fake", "m", 0, 2, "Попаданка в мире крылатых."],
+ ["Академия мечты. Вопреки всему", "", "Кира Стрельникова", "", "romantasy", "magic butter", "enemies", "m", 0, 1, "Поступить в академию мечты вопреки всему."],
+ ["Сдаюсь на вашу милость", "", "Катерина Полянская", "", "romantasy", "magic spicy", "enemies", "m", 1, 3, "Противостояние, которое заканчивается капитуляцией сердца."],
+ ["Зелье 999", "", "Александра Лисина", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Одно неудачное зелье — и сплошные неприятности."],
+ ["Королева объявляет отбор", "", "Ольга Валентеева", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Отбор наоборот: женихов выбирает королева."],
+ ["Мой нежный и кусачий змей", "", "Галина Гончарова", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 1, "Юмористическая история о девушке и змее-оборотне."],
+ ["Уж замуж второй раз", "", "Елена Малиновская", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Второй брак героини — с сюрпризами."],
+ ["Одинокий властелин желает познакомиться", "", "Наталья Косухина", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 1, "Тёмный властелин ищет любовь по объявлению."],
+ ["Приручи, если сможешь", "", "Кира Стрельникова", "", "romantasy", "magic spicy", "enemies", "m", 1, 3, "Своенравный оборотень и девушка, которая решила его приручить."],
+ ["Отбор с сюрпризом", "", "Ольга Валентеева", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Отбор невест, на котором всё идёт не по плану."],
+ ["Свадьбе быть!", "", "Елена Малиновская", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Свадьба состоится — хотят этого жених и невеста или нет."],
+ ["Академия чёрного дракона. Ведьма тёмного пламени", "", "Наталья Жильцова", "", "romantasy", "magic thrill", "enemies", "m", 0, 2, "Ведьма тёмного пламени в академии чёрного дракона."],
+ ["Академия чёрного дракона. Ставка на ведьму", "", "Наталья Жильцова", "", "romantasy", "magic thrill", "enemies", "m", 0, 2, "Продолжение: ставки растут."],
+ ["Мумия в меду", "", "Татьяна Коростышевская", "", "romantasy romcom", "laugh thrill magic", "enemies", "m", 0, 1, "Иронический магический детектив."],
+ ["Академия монстров, или Вся правда о Мэри Сью", "", "Наталья Косухина", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Героиня попадает в академию монстров и пародирует штампы жанра."],
+ ["Королевский отбор", "", "Анна Одувалова", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Отбор невест для принца, на котором героиня — лишняя."],
+ ["Влюбиться в главного героя", "", "Наталья Косухина", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Попаданка оказывается в книге и влюбляется не в того персонажа."],
+ ["Ведьма в шоколаде", "", "Ольга Пашнина", "", "romantasy romcom", "laugh butter magic", "grumpy", "m", 0, 1, "Ведьма открывает кондитерскую — и всё идёт кувырком."],
+ ["Страж морского принца", "", "Дана Арнаутова", "", "romantasy", "magic butter", "forbidden", "m", 0, 1, "Морское фэнтези о стражнице принца."],
+ ["У волшебства запах корицы", "", "Надежда Мамаева", "", "romantasy romcom", "laugh butter magic", "grumpy", "m", 0, 1, "Уютное фэнтези с пряным ароматом и магией."],
+ ["Плюс на минус", "", "Ольга Громыко", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 0, "Двое противоположностей вынуждены действовать вместе."],
+ ["Его Тьма", "", "Екатерина Флат", "", "romantasy", "magic spicy", "forbidden", "m", 1, 3, "Девушка становится нужна повелителю Тьмы."],
+ ["Осторожно, ведьма!", "", "Ольга Пашнина", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Юмористическая история о ведьме, с которой лучше не связываться."],
+ ["Паук приглашает на танец", "", "Варя Медная", "", "romantasy", "thrill magic", "forbidden", "m", 0, 2, "Мрачная интрига и приглашение, от которого не отказаться."],
+ ["Пятьдесят оттенков синего", "", "Наталья Косухина", "", "romantasy romcom", "laugh spicy", "grumpy", "m", 0, 2, "Юмористическое фэнтези о синекожем красавце."],
+ ["Наследники магии. Шагая над бездной", "", "Татьяна Зинина", "", "romantasy", "magic thrill", "enemies", "m", 0, 1, "Наследники древней магии и опасность над бездной."],
+ ["Соль и пламя. Вестница", "", "Татьяна Зингер", "", "romantasy", "magic thrill", "forbidden", "m", 0, 2, "Вестница с опасным даром и мир соли и пламени."],
+ ["Свобода на троих", "", "Ева Никольская", "", "romantasy", "magic thrill", "triangle", "m", 0, 2, "Романтическое фэнтези с любовным треугольником."],
+ ["Заклятые супруги. Золотая мгла", "", "Марина Эльденберт", "", "romantasy", "magic spicy", "enemies fake", "m", 1, 3, "Продолжение «Заклятых супругов»."],
+ ["Пепел погасшей звезды", "", "Валерия Чернованова", "", "romantasy", "magic cry", "forbidden", "m", 0, 2, "Драматичное фэнтези о звезде, которая погасла."],
+ ["Немира. Колесо судьбы", "", "Катя Зазовка", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Девушка Немира и колесо судьбы, которое не остановить."],
+ ["Когда зацветёт абелия", "", "Ирина Лакина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Нежное романтическое фэнтези."],
+ ["Обречены и одиноки", "", "Александра Салиева", "", "romantasy dark", "magic cry", "forbidden", "m", 0, 2, "Мрачная история о двоих, обречённых на одиночество."],
+ ["Из моего окна", "A través de mi ventana", "Ариана Годой", "Ariana Godoy", "teen romance", "butter spicy", "forbidden", "m", 1, 3, "Девушка годами наблюдает за соседом из окна — пока он не замечает её."],
+ ["Химические сердца", "Our Chemical Hearts", "Кристал Сазерленд", "Krystal Sutherland", "teen", "cry butter", "slow", "m", 0, 1, "Первая любовь и девушка, которая несёт в себе чужое горе."],
+ // — партия 6: серии АСТ «Другие миры», «Волшебная академия», «Любовь внеземная», «Необыкновенная магия» и др. —
+ ["Случайная невеста главы тайного сыска", "", "Светлана Шёпот", "", "romantasy", "magic butter", "fake forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Хранитель для чужой жены", "", "Алина Углицкая", "", "romantasy", "magic butter", "forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Ангел со сковородкой", "", "Галина Гончарова", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Ведьма Алика. Пульс тёмной магии", "", "Александра Власова", "", "romantasy", "magic butter", "enemies", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Ключи к ледяному сердцу", "", "Алина Углицкая", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Радуга на запястье", "", "Юлия Фирсанова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Ещё раз уйти, чтобы вернуться", "", "Ольга Соврикова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Тень и моё я", "", "Татьяна Сергеева", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Хозяйка механической мастерской", "", "Ольга Хусаинова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Анна Нимф. Бюро магических расследований", "", "Вероника Мелан", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Защитник для чужой невесты", "", "Алина Углицкая", "", "romantasy", "magic butter", "fake forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Твоё величество. Право крови", "", "Галина Гончарова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Огня дракону! или Микстура от драконьей депрессии", "", "Ирина Котова", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Королевская Академия Магии. Неестественный отбор", "", "Наталья Самсонова", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Башня Вемовея. Душеспасательница", "", "Анна Невер", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Королевская кровь. Вороново сердце", "", "Ирина Котова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Как защитить диплом от хищников", "", "Надежда Мамаева", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["На пересдачу – с клыками!", "", "Надежда Мамаева", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Тёмные искры", "", "Диана Удовиченко", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Супруги по (не)счастью", "", "Соня Марей", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Тайна звёздной башни", "", "Наталья Владимирова", "", "romantasy", "magic butter", "forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Ненасыть", "", "Ирина Сон", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Последняя игра чернокнижника", "", "Тальяна Орлова", "", "romantasy", "magic thrill", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Танго с демоном. Танго эсценарида", "", "Галина Гончарова", "", "romantasy", "magic thrill", "grumpy", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Властитель ледяного сердца", "", "Марина Александрова", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Дорожные работы по наследству", "", "Юлия Фирсанова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Последняя из Пламенных", "", "Ольга Дмитриева", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Волчья воля, или Выбор наследника короны", "", "Светлана Шёпот", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["История Золушки", "", "Маргарита Максимова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Конфигурация некромантки. Ученица", "", "Люка Маре", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Метель, или Барыня-попаданка. В вихре времени", "", "Наталья Добровольская", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Крест и крыло", "", "Галина Гончарова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Зверь-из-Ущелья. Бастард и жрица", "", "Соня Марей", "", "romantasy", "magic butter", "forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Аська и Лихо", "", "Юлия Фирсанова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Королевская кровь. Чужие боги", "", "Ирина Котова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Ваш любимый доктор, или Дело всей жизни", "", "Соня Марей", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Конечно, свобода", "", "Елизавета Шумская", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Баронесса, которой не было", "", "Олеся Стаховская", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Академия нечисти", "", "Тальяна Орлова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Я вам не ведьма!", "", "Ксения Алексеенко", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Беги, а то заколдую!", "", "Ирина Котова", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Академия Тайн. Охота на куратора", "", "Виктория Каг", "", "romantasy", "magic butter", "forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Душа дракона", "", "Галина Гончарова", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Секрет чароита", "", "Ольга Хусаинова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Живые клинки", "", "Елизавета Соболянская", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Кобра клана Шенгай", "", "Марина Комарова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Оборотни клана Морруа", "", "Ольга Гусейнова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Властители льдов", "", "Марина Александрова", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Афанасьева, стой!", "", "Олеся Стаховская", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Киллит. Сбежавшая демоница", "", "Ольга Хусаинова", "", "romantasy", "magic thrill", "grumpy", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Участковый. От стажёра до ведьмы", "", "Галина Гончарова", "", "romantasy", "magic butter", "enemies", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Лекс Раут. Наследник огненной крови", "", "Марина Суржевская", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Трофей императора", "", "Алина Углицкая", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Королевская кровь. Стальные небеса", "", "Ирина Котова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Снежный король", "", "Ирина Котова", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Страшная сказка о сером волке", "", "Ольга Гусейнова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Королевская кровь. Горький пепел", "", "Ирина Котова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Клыкастые страсти", "", "Галина Гончарова", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 2, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Золушки при делах", "", "Лесса Каури", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Мой любимый некромант", "", "Татьяна Рыбакова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Ведьма на работе", "", "Анна Гринь", "", "romantasy", "magic butter", "enemies", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Сыщик и канарейка", "", "Алиса Дорн", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Стальной подснежник", "", "Дана Арнаутова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Безумный рейс", "", "Ольга Куно", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Венчанные огнём", "", "Ольга Гусейнова", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Соль. Время любить", "", "Марина Александрова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Королевская кровь. Расколотый мир", "", "Ирина Котова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Как довести прекрасного принца", "", "Лина Алфеева", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Осторожно, женское фэнтези!", "", "Ирина Шевченко", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Кукловод", "", "Ольга Готина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Железный регент. Голос Немого", "", "Дарья Кузнецова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Вдова мастера теней", "", "Валентина Савенко", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Другие миры»."],
+ ["Птичка в академии, или Магистры тоже плачут", "", "Катерина Цвик", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Дочь медведя, или Предсказанная перевёртышу", "", "Оксана Чекменёва", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Жена неверного ректора", "", "Матильда Аваланж", "", "romantasy", "magic butter", "fake grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Заклинательница драконов. Академия волшебства", "", "Маргарита Ардо", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Все ведьмы – стервы, или Демона мы (не) вызывали!", "", "Катерина Цвик", "", "romantasy romcom", "laugh magic", "enemies grumpy", "m", 0, 2, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Дрянь с историей", "", "Дарья Кузнецова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Зеленоглазое проклятие, или Тьма её побери!", "", "Елена Княжина", "", "romantasy romcom", "laugh magic", "forbidden", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Пособие для адептки, или Как влюбить ледяного дракона", "", "Алиса Жданова", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Любовь с первого ритуала", "", "Матильда Старр", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Укроти меня, или Грани возрождения", "", "Леси Филеберт", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Магитерра. Императорская Академия", "", "Лилия Бланш", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Факультет боевой кулинарии", "", "Джейд Дэвлин", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Сокровище Хайшары. Обретение", "", "Ольга Олие", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Фанатка драконов в академии вампиров", "", "Мария Боталова", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Снежинка в академии драконов", "", "Надежда Сакаева", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Всё равно будешь моей, выскочка!", "", "Юлия Зимина", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Покинутая. Академия Проклятых", "", "Дора Коуст", "", "romantasy", "magic thrill", "forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Любовь по науке, или На практику в другой мир", "", "Лидия Миленина", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Ключ от школы фей", "", "Анна Бахтиярова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Академия ХИЛТ. Светлый феникс", "", "Настя Любимка", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Факультет бытовой магии, или Проклятие истинной любви", "", "Мария Лунёва", "", "romantasy romcom", "laugh magic", "fake forbidden", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Имперская академия магии", "", "Оксана Недельская", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Адептка Эмили", "", "Алиса Жданова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Ошибка богов. Отбор для наследника", "", "Ольга Олие", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Поцелуй по-эльфийски", "", "Юлия Журавлева", "", "romantasy", "magic butter", "slow", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Волшебная академия»."],
+ ["Замуж второй раз, или Ещё посмотрим, кто из нас попал!", "", "Франциска Вудворт", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Продам кота", "", "Мария Сакрытина", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Первая невеста чернокнижника", "", "Марина Ефиминюк", "", "romantasy", "magic thrill", "fake grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Особое условие", "", "Франциска Вудворт", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Венец безбрачия", "", "Кристина Юраш", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Никаких принцесс!", "", "Мария Сакрытина", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Золотая утка. В погоне за сенсацией", "", "Ольга Валентеева", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Бывших принцесс не бывает! Няня для орка", "", "Наталья Миловицкая", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Особые обстоятельства", "", "Франциска Вудворт", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Семь кругов Яда", "", "Кристина Юраш", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Не хочу жениться!", "", "Мария Сакрытина", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Заказное влюбийство", "", "Кристина Юраш", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Великолепный тур, или Помолвка по контракту", "", "Ольга Пашнина", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Селфи на фоне дракона", "", "Кристина Юраш", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Разжигая страсть, не забудь огнетушитель", "", "Власта Бер", "", "romantasy", "magic butter", "slow", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Никаких принцев!", "", "Мария Сакрытина", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Моя свекровь и другие животные", "", "Карина Демина", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Принц и Лишний", "", "Кристина Юраш", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Проделки богини, или Невесту заказывали?", "", "Франциска Вудворт", "", "romantasy romcom", "laugh magic", "fake", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Королевство на грани нервного срыва", "", "Надежда Первухина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Ведьмочка и большие мухоморы", "", "Катерина Полянская", "", "romantasy romcom", "laugh magic", "enemies", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Единственная для оборотня и тёща в нагрузку", "", "Франциска Вудворт", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Денег нет, но ты держись!", "", "Кристина Юраш", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Принцесса с дурной репутацией", "", "Надежда Первухина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Девушка без права на ошибку»."],
+ ["Жена неверного маршала", "", "Матильда Аваланж", "", "romantasy", "magic butter", "fake grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Ненужная королева. Начать сначала", "", "Полина Верховцева", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Беглянка ночного короля", "", "Мария Лунёва", "", "romantasy", "magic butter", "enemies", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Хрустальная невеста", "", "Анна Шаенская", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Новый год и эльф в подарок", "", "Юлия Журавлева", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["30 золотых за истинную", "", "Наталья Дорофеева", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Отбор драконов для серой мышки", "", "Лидия Миленина", "", "romantasy", "magic butter", "fake grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["В поисках того самого", "", "Дарья Кузнецова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Путь Мёбиуса", "", "Нинель Нуар", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Синхронизация судеб", "", "Анастасия Волжская", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Генетика любви", "", "Катрин Селина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Переводчик с эльфийского языка", "", "Юлия Журавлева", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Имя демона, или Жених из преисподней", "", "Ная Геярова", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 2, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Реанимация солнца", "", "Анастасия Волжская", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Только не он! Или как выжить в академии?", "", "Диана Маш", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Кера. Землянка на десерт", "", "Анастасия Эрн", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Королевский тигр", "", "Ирина Смирнова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Иридий. Про них шептался Космос", "", "Маргарита Блинова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Невеста до рассвета", "", "Анна Шаенская", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Невеста проклятого василиска", "", "Оксана Северная", "", "romantasy", "magic thrill", "fake forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Соблазни меня, дракон!", "", "Диана Маш", "", "romantasy romcom", "laugh magic", "grumpy", "m", 0, 2, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Муассанитовая вдова", "", "Катрин Селина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Шпионка на отборе у дракона", "", "Лидия Миленина", "", "romantasy", "magic butter", "fake grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Моя рогатая практика", "", "Алекс Найт", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Заноза для драконьего военачальника", "", "Диана Маш", "", "romantasy", "magic butter", "enemies grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["В объятиях страха, или За котом на край Вселенной", "", "Мария Лунёва", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Операция «Украсть душу»", "", "Ольга Гусейнова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Её монстр", "", "Алёна Медведева", "", "romantasy", "magic thrill", "forbidden", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Сердце химеры", "", "Анна Платунова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Любовь внеземная»."],
+ ["Сердце повелителя тьмы", "", "Хэля Хармон", "", "romantasy", "magic thrill", "grumpy forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Хозяйка таверны «У Чёрных скал»", "", "Адриана Дари", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Хозяйка разорённого поместья Эшворт-холл", "", "Айлин Лин", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Сделка с особым условием", "", "Алиса Жданова", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Хозяйка старой купальни", "", "Полина Верховцева", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Хозяйка Солнечного поместья", "", "Адриана Дари", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Колдовской вереск", "", "Анна Лерн", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Попаданка плюс-сайз", "", "Юлия Журавлева", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Нервные клетки с запасом", "", "Рина Ских", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Стражница Сумеречного перевала", "", "Кира Стрельникова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Надежда феникса", "", "Марина Индиви", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Секретарь лорда Демона", "", "Мария Лунёва", "", "romantasy", "magic thrill", "grumpy", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Травница для чернокнижника", "", "Теона Рэй", "", "romantasy", "magic thrill", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Свадьбы не будет, светлый!", "", "Анна Солейн", "", "romantasy romcom", "laugh magic", "fake enemies", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Замуж на неделю", "", "Екатерина Флат", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Случайный отбор, или Как выйти замуж за императора", "", "Алиса Жданова", "", "romantasy romcom", "laugh magic", "fake grumpy", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Бунтарка и Хозяин Стужи", "", "Валерия Чернованова", "", "romantasy", "magic butter", "enemies grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Игра короля", "", "Ольга Валентеева", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Две птицы на снегу", "", "Дарья Кузнецова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Лорды гор. Любовь и корона", "", "Ирмата Арьяр", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Брачный капкан для ведьмы", "", "Алёна Медведева", "", "romantasy", "magic butter", "fake enemies", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Герцогиня в бегах. Право на эшафот", "", "Бронислава Вонсович", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Артур Рэйш. Слуги хаоса", "", "Александра Лисина", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Последнее желание ведьмы", "", "Александра Плен", "", "romantasy", "magic butter", "enemies", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Свадьба на Новый год", "", "Екатерина Флат", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Не ходи к гадалке, Лиззи!", "", "Галина Герасимова", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Поцелуй огня", "", "Ирмата Арьяр", "", "romantasy", "magic butter", "slow", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Как найти мужа на День всех влюблённых", "", "Варя Медная", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Гимназистка. Под тенью белой лисы", "", "Бронислава Вонсович", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Случайная жена", "", "Екатерина Флат", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Необыкновенная магия»."],
+ ["Синий вирус любви", "", "Наталья Косухина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Звёздная академия. Как соблазнить адмирала", "", "Наталья Косухина", "", "romantasy", "magic butter", "slow", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Институт рас. Некромантки предпочитают брюнетов", "", "Наталья Косухина", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Пепел на ветру", "", "Ольга Гусейнова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Тёмные Королевства. Полуночный замок", "", "Наталья Жильцова", "", "romantasy", "magic butter", "slow", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Марья-Царевна", "", "Наталья Жильцова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Чернокнижники выбирают блондинок", "", "Елена Малиновская", "", "romantasy", "magic thrill", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Отбор. Вне конкурса", "", "Елена Малиновская", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Счастье на снежных крыльях. Назначена истинной", "", "Ольга Гусейнова", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Тайлисан. Ради настоящего", "", "Галина Долгова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Герцогиня. Право крови", "", "Галина Долгова", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Игра с тенью", "", "Катерина Полянская", "", "romantasy", "magic thrill", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Призрак на задании", "", "Александра Лисина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Замок Кон Ронг", "", "Галина Гончарова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Бас. Любимица Иллари", "", "Александра Лисина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Скрижаль альтера", "", "Александра Лисина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Подарки от высших. Любимая для монстра", "", "Ольга Гусейнова", "", "romantasy", "magic thrill", "forbidden", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Аромат тьмы", "", "Ольга Гусейнова", "", "romantasy", "magic thrill", "forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Позволь мне согреться", "", "Ольга Гусейнова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Полёт алого дракона", "", "Галина Гончарова", "", "romantasy", "magic butter", "grumpy", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Во власти Дубовой Короны", "", "Галина Гончарова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Чёрное зеркало, белый алтарь", "", "Галина Гончарова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Академия божественных жён. Разрушение", "", "Мария Боталова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Академия Равновесия. Рождённая светом", "", "Мария Боталова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Во власти демонов", "", "Мария Боталова", "", "romantasy", "magic thrill", "grumpy", "m", 0, 2, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Огонь Изначальный", "", "Мария Боталова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Мое проклятие. Право на выбор", "", "Алиса Ардова", "", "romantasy", "magic thrill", "forbidden", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Корпорация Лемнискату. И замкнётся круг", "", "Наталья Косухина", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["В летописях не значится", "", "Евгения Петроченко", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["На неведомых тропинках. Шаг в пустоту", "", "Аня Сокол", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Невеста без места", "", "Наталья Сапункова", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Невеста принца и волшебные бабочки", "", "Любовь Черникова", "", "romantasy", "magic butter", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Школа истинного страха", "", "Елена Лисавчук", "", "romantasy", "magic thrill", "fake", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Заклятые любовники", "", "Марина Эльденберт", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["В оковах льда", "", "Мария Боталова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["У любви пушистый хвост, или В погоне за счастьем", "", "Ольга Гусейнова", "", "romantasy romcom", "laugh magic", "slow", "m", 0, 1, "Отечественное юмористическое романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Е.Н. Отт и Ехидна", "", "Галина Гончарова", "", "romantasy", "magic butter", "slow", "m", 0, 1, "Отечественное романтическое фэнтези из серии АСТ «Звёзды романтического фэнтези»."],
+ ["Двор ледяных сердец", "", "Элис Нокс", "", "romantasy", "magic thrill spicy", "enemies forbidden", "m", 1, 3, "Романтическое фэнтези-новинка Эксмо о ледяном дворе и опасных чувствах."],
+ ["Танцуй со мной в темноте", "", "Алекс Хилл", "", "dark romance", "spicy thrill", "forbidden", "m", 1, 4, "Новинка Эксмо: тёмный роман о страсти и тайнах."],
+ ["Наследник иллюзий", "", "Мэделин Тейлор", "", "romantasy", "magic thrill", "enemies", "m", 0, 2, "Первая книга цикла: магия иллюзий и наследник с опасной тайной."],
+ ["Сверхъестественно твой, кот", "", "Дженнифер Чипман", "", "romcom romantasy", "laugh magic butter", "grumpy", "m", 0, 1, "Уютный ромком с котом, который явно больше, чем просто кот."],
+ ["Любовь в конце времён", "", "Чухе Ким", "", "romance", "cry butter", "slow", "m", 0, 1, "Корейский роман о любви, когда кажется, что время на исходе."]
 ].map(([t,o,a,ea,g,m,tr,s,x,p,d],i)=>({id:String(i),t,o,a,ea,g:g.split(' '),m:m.split(' '),tr:tr.split(' '),s,x,p,d}));
 const EN_AUTHOR = Object.fromEntries(B.map(b=>[b.o,b.ea]));
 
@@ -486,7 +1075,7 @@ const EXT = {};   // найденные онлайн книги: id → книг
 const stripTags = t => String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const clip = (t,n) => t.length>n ? t.slice(0,n).replace(/\s+\S*$/,'')+'…' : t;
 const sizeOf = p => !p ? 'm' : p<250 ? 's' : p>500 ? 'l' : 'm';
-const extBook = (id,m) => ({id, t:m.t, a:m.a||'Автор неизвестен', o:m.o||'', ea:'', g:[], m:[], tr:[], s:sizeOf(m.pages), x:m.x?1:0, p:null, d:m.d||'', img:m.img||'', pages:m.pages||0, year:m.year||'', lang:m.lang||'', cats:m.cats||'', ext:1});
+const extBook = (id,m) => ({id, t:m.t, a:m.a||'Автор неизвестен', o:m.o||'', ea:'', g:m.g||[], m:[], tr:m.tr||[], s:sizeOf(m.pages), x:m.x?1:0, p:m.p==null?null:m.p, d:m.d||'', img:m.img||'', pages:m.pages||0, year:m.year||'', lang:m.lang||'', cats:m.cats||'', ext:1});
 const gbItem = it => { const v=it.volumeInfo||{}; const il=v.imageLinks||{};
   const m={t:v.title+(v.subtitle&&v.title.length<40?'. '+v.subtitle:''), a:(v.authors||[]).join(', '), img:(il.thumbnail||il.smallThumbnail||'').replace('http://','https://').replace('&edge=curl',''),
     pages:v.pageCount||0, d:clip(stripTags(v.description),260), full:stripTags(v.description).toLowerCase(), x:v.maturityRating==='MATURE', year:(v.publishedDate||'').slice(0,4), lang:v.language||'', cats:(v.categories||[]).join(' ').toLowerCase()};
@@ -505,7 +1094,7 @@ async function olSearch(q,{n=20}={}){
   return (j.docs||[]).filter(d=>d.title&&d.key).map(olItem);
 }
 const LANG_LABEL={ru:'на русском',en:'на английском'};
-const metaOf = b => ({t:b.t, a:b.a, img:b.img, pages:b.pages, d:b.d, x:b.x, year:b.year, lang:b.lang||'', cats:(b.cats||'').slice(0,120)});
+const metaOf = b => { const o={t:b.t, a:b.a, img:b.img, pages:b.pages, d:b.d, x:b.x, year:b.year, lang:b.lang||'', cats:(b.cats||'').slice(0,120)}; if(b.g&&b.g.length) o.g=b.g; if(b.tr&&b.tr.length) o.tr=b.tr; if(b.p!=null) o.p=b.p; return o; };
 const bookById = id => id==null ? null : /^\d+$/.test(id) ? B[+id] : (EXT[id] || (shelf[id]&&shelf[id].b ? (EXT[id]=extBook(id,shelf[id].b)) : null));
 
 /* === Связь с сервером (функция в Yandex Cloud) === */
@@ -610,7 +1199,8 @@ function renderQ(){
    <div class="nav"><button class="btn" id="back"${step?'':' hidden'}>← Назад</button></div></div>`;
 }
 
-function rank(){
+function rank(){ return rankScored().map(x=>x.b); }
+function rankScored(){
   const list = B.filter(b=>!read.has(b.id)).map(b=>{
     let sc=Math.random()*0.9;
     if(ans.genre!=='any') sc += b.g.includes(ans.genre) ? (b.g[0]===ans.genre?5:4) : -3;
@@ -618,10 +1208,11 @@ function rank(){
     if(ans.trope!=='any') sc += b.tr.includes(ans.trope) ? (b.tr[0]===ans.trope?3:2) : 0;
     if(ans.spice && ans.spice!=='any'){ const v=+ans.spice;
       sc += v===0 ? (b.p<=1?1.5:-8) : v===2 ? (b.p<=3?(b.p>=2?2:1):-8) : (b.p>=3?2.5:-5); }
+    if(/^Отечественное .*из серии/.test(b.d)) sc -= 1.2; // короткие карточки — после хитов с полным описанием
     if(ans.size!=='any') sc += b.s===ans.size ? 1.5 : (Math.abs('sml'.indexOf(b.s)-'sml'.indexOf(ans.size))>1 ? -1.5 : 0);
     return {b,sc};
   });
-  return list.sort((x,y)=>y.sc-x.sc).map(x=>x.b);
+  return list.sort((x,y)=>y.sc-x.sc);
 }
 
 /* Подборка в моменте: ищем в Google Books по ответам и ранжируем по описанию */
@@ -669,12 +1260,34 @@ async function liveRank(){
   }
   return [...seen.values()].sort((x,y)=>y.sc-x.sc).map(x=>x.b);
 }
+/* Каталог русских изданий (проверенные переводы) + живой поиск. На «русском» — только русские издания. */
+let CAT_BY_ORIG_M=null; const CAT_BY_ORIG = { get:k=>(CAT_BY_ORIG_M||(CAT_BY_ORIG_M=new Map(B.filter(b=>b.o).map(b=>[norm(b.o),b])))).get(k) };
+function catalogPicks(){
+  const g=ans.genre;
+  const all=rankScored().filter(x=> x.sc>1.5 && (g==='any'||!g||x.b.g.includes(g))).map(x=>x.b), per={}, first=[], rest=[];
+  for(const b of all){ const a=b.a; per[a]=(per[a]||0)+1; (per[a]<=2?first:rest).push(b); }
+  return [...first,...rest];
+}
+function mergeLists(cat,live,pat){
+  const out=[], seen=new Set(), key=b=>norm(b.t).split(' ').slice(0,4).join(' ');
+  const push=b=>{ const k=key(b); if(!k||seen.has(k)||(b.o&&seen.has(norm(b.o)))) return; seen.add(k); if(b.o) seen.add(norm(b.o)); out.push(b); };
+  let i=0,j=0;
+  while(i<cat.length||j<live.length){ for(const c of pat){ if(c==='c'&&i<cat.length) push(cat[i++]); if(c==='l'&&j<live.length) push(live[j++]); } }
+  return out;
+}
 async function finishQuiz(){
   quiz.innerHTML = `${stepsBar()}<div class="res anim"><h2>Ищу книги…</h2><p class="hint">Смотрю, что есть прямо сейчас, — это займёт пару секунд.</p></div>`;
   let live=null; liveNote=''; try{ live=await liveRank(); }catch(e){ live=null; }
-  if((!live||live.length<3) && ans.lang==='ru'){ const keep=ans.lang; ans.lang='any'; try{ const more=await liveRank(); if(more&&more.length>=3){ live=more; liveNote='На русском нашлось мало — добавила книги в оригинале.'; } }catch(e){} ans.lang=keep; }
-  if(live && live.length>=3){ ranked=live; liveMode=true; liveNote=liveNote||'Книги найдены прямо сейчас в Google Books и Open Library.'; }
+  const L=ans.lang||'ru';
+  if(live && L!=='en'){ // английская книга, у которой есть перевод в каталоге, → показываем русское издание
+    live=live.map(b=> b.lang==='en' ? (CAT_BY_ORIG.get(norm(b.t))||CAT_BY_ORIG.get(norm(b.t).split(' ').slice(0,4).join(' '))||b) : b).filter(b=>!read.has(b.id)); }
+  const cat = L==='en' ? [] : catalogPicks();
+  if(L==='ru'){ ranked=mergeLists(cat,live||[],'ccl'); liveMode=!!live;
+    liveNote = live ? 'Только русские издания: проверенные переводы (Эксмо, АСТ, Freedom и др.) и то, что нашлось прямо сейчас.' : 'Онлайн-поиск сейчас недоступен — показываю русские издания из каталога.'; }
+  else if(L==='any'){ ranked=mergeLists(cat,live||[],'cl'); liveMode=!!live; liveNote = live ? 'Русские издания и книги в оригинале — те, что нашлись прямо сейчас.' : 'Онлайн-поиск сейчас недоступен — показываю книги из каталога.'; }
+  else if(live && live.length>=3){ ranked=live; liveMode=true; liveNote='Книги в оригинале из Google Books и Open Library.'; }
   else { ranked=rank(); liveMode=false; liveNote='Онлайн-поиск сейчас недоступен — показываю книги из запасного каталога.'; }
+  if(!ranked.length){ ranked=rank(); }
   shown=3; renderRes();
 }
 
@@ -698,7 +1311,7 @@ async function findCover(b){
   const g = await tryJSON('https://www.googleapis.com/books/v1/volumes?maxResults=1&printType=books&q='+encodeURIComponent('intitle:'+b.t+' inauthor:'+b.a.split(' ').pop()));
   const il = g?.items?.[0]?.volumeInfo?.imageLinks;
   if(il) url = (il.thumbnail||il.smallThumbnail||'').replace('http://','https://').replace('&edge=curl','');
-  if(!url){
+  if(!url && b.o){
     const o = await tryJSON('https://openlibrary.org/search.json?limit=1&fields=cover_i&title='+encodeURIComponent(b.o)+'&author='+encodeURIComponent(EN_AUTHOR[b.o]||''));
     const id = o?.docs?.[0]?.cover_i;
     if(id) url = 'https://covers.openlibrary.org/b/id/'+id+'-M.jpg';
@@ -761,25 +1374,51 @@ const norm = t => String(t).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-�
 const STOP = new Set('the and of a to all in on with for и в на с по из не как от до за'.split(' '));
 const keyWords = t => norm(t).split(' ').filter(w=>w.length>=3 && !STOP.has(w));
 const has = (text,w) => text.includes(' '+w.slice(0,Math.min(w.length,6)));
+/* нечёткое совпадение: одна ошибка распознавания на слово допустима */
+function lev1(a,b){ if(a===b) return true; if(Math.abs(a.length-b.length)>1) return false;
+  let i=0,j=0,d=0; while(i<a.length&&j<b.length){ if(a[i]===b[j]){i++;j++;continue} if(++d>1) return false;
+    if(a.length>b.length) i++; else if(b.length>a.length) j++; else {i++;j++;} } return d+(a.length-i)+(b.length-j)<=1; }
+const tokSet = text => [...new Set(text.trim().split(' ').filter(w=>w.length>=3))];
+function fz(toks,text,w){ if(has(text,w)) return true; if(w.length<5) return false;
+  const p=w.slice(0,Math.min(w.length,7)); return toks.some(t=>t.length>=p.length-1 && lev1(t.slice(0,p.length),p)); }
 function matchBooks(raw){
-  const text=' '+norm(raw).replace(/\s+/g,' ')+' ';
+  const text=' '+norm(raw).replace(/\s+/g,' ')+' ', toks=tokSet(text);
   return B.map(b=>{
-    let best=0, len=1;
+    let best=0, len=1, cnt=0;
     for(const t of [b.t,b.o]){
       const ws=keyWords(t); if(!ws.length) continue;
-      const hit=ws.filter(w=>has(text,w)).length/ws.length;
-      if(hit>best){best=hit; len=ws.length;}
+      const n=ws.filter(w=>fz(toks,text,w)).length, hit=n/ws.length;
+      if(hit>best){best=hit; len=ws.length; cnt=n;}
     }
-    const sur=[b.a,EN_AUTHOR[b.o]||''].map(a=>keyWords(a).pop()).filter(Boolean);
-    const surHit=sur.some(w=>w.length>=4&&has(text,w));
+    const sur=[b.a,b.ea||''].flatMap(a=>a.split(',').map(x=>keyWords(x).pop())).filter(Boolean);
+    const surHit=sur.some(w=>w.length>=4&&fz(toks,text,w));
     const one=keyWords(b.t).length<2;
     const score = best + (surHit?0.5:0);
-    const ok = one ? (best===1 && (surHit || keyWords(b.t)[0].length>=6)) : (best>=0.99 || (best>=0.66 && (surHit || len>=3)) || (best>=0.5 && surHit && len>=3));
+    const ok = one ? (best===1 && (surHit || keyWords(b.t)[0].length>=8)) : (best>=0.99 || (best>=0.66 && (surHit || len>=3)) || (surHit && cnt>=1 && best>=0.34));
     return {b,score,ok};
   }).filter(x=>x.ok).sort((a,c)=>c.score-a.score).map(x=>x.b);
 }
+/* чистка распознанного текста: убираем неуверенные слова и «кашу» из латиницы и кириллицы */
+const LAT2CYR={A:'А',B:'В',C:'С',E:'Е',H:'Н',K:'К',M:'М',O:'О',P:'Р',T:'Т',X:'Х',Y:'У',a:'а',c:'с',e:'е',o:'о',p:'р',x:'х',y:'у'};
+function fixWord(w){
+  const cy=(w.match(/[А-Яа-яЁё]/g)||[]).length, la=(w.match(/[A-Za-z]/g)||[]).length;
+  if(!cy||!la) return w;
+  if(cy>=la){ const f=w.replace(/[A-Za-z]/g,ch=>LAT2CYR[ch]||ch); return /[A-Za-z]/.test(f)?'':f; }
+  return '';
+}
+function cleanLines(data){
+  const out=[];
+  for(const ln of (data.lines||[])){
+    if((ln.confidence||0)<45) continue;
+    const ws=(ln.words||[]).filter(w=>(w.confidence||0)>=55).map(w=>fixWord(String(w.text).replace(/[^A-Za-zА-Яа-яЁё0-9-]+/g,''))).filter(w=>w.length>=2 || /^[иaвс]$/i.test(w));
+    const letters=ws.join('').replace(/[^A-Za-zА-Яа-яЁё]/g,'').length;
+    if(letters>=4 && ws.some(w=>w.length>=4)) out.push(ws.join(' '));
+  }
+  if(!data.lines) return String(data.text||'').split('\n');
+  return out;
+}
 function canvasFrom(img,rot){
-  const k=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+  const k=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));
   const w=Math.round(img.naturalWidth*k), h=Math.round(img.naturalHeight*k);
   const c=document.createElement('canvas'); const r=rot%180!==0;
   c.width=r?h:w; c.height=r?w:h;
@@ -797,27 +1436,29 @@ async function scan(files,mode){
   const img=$('preview'); img.src=URL.createObjectURL(files[0]); img.hidden=false;
   await img.decode().catch(()=>{});
   scanFmt = mode==='shots' ? 'ebook' : 'paper';
-  let worker;
+  let sched;
   try{
     statusEl.textContent='Загружаю распознавание текста… (первый раз может занять минуту)';
     await loadTess();
-    let pass=0;
-    worker=await Tesseract.createWorker(['rus','eng'],1,{logger:m=>{if(m.status==='recognizing text') barFill.style.width=Math.round(((pass+m.progress)/total)*100)+'%'}});
-    let text='';
     const jobs=[];
-    if(mode==='shots'){ for(const f of files) jobs.push([f,0,'скриншот '+(jobs.length+1)+' из '+files.length]); }
-    else jobs.push([files[0],90,'корешки снизу вверх'],[files[0],-90,'корешки сверху вниз'],[files[0],0,'обложки']);
+    if(mode==='shots'){ for(const f of files) jobs.push([f,0,'скриншоты']); }
+    else jobs.push([files[0],0,'обложки и стопку'],[files[0],90,'корешки на полке'],[files[0],180,'перевёрнутые корешки'],[files[0],-90,'корешки на полке']);
     total=jobs.length;
-    for(const [f,rot,label] of jobs){
-      statusEl.textContent='Читаю '+label+'…';
-      const im=new Image(); im.src=URL.createObjectURL(f); await im.decode().catch(()=>{});
-      const {data}=await worker.recognize(canvasFrom(im,rot)); text+=' '+data.text; pass++;
-    }
+    const prog={}; const upd=()=>{ barFill.style.width=Math.max(5,Math.round(Object.values(prog).reduce((x,y)=>x+y,0)/total*100))+'%'; };
+    sched=Tesseract.createScheduler();
+    const nW=Math.min(jobs.length, (navigator.hardwareConcurrency||2)>=4?2:1);
+    for(let i=0;i<nW;i++){ const w=await Tesseract.createWorker(['rus','eng'],1,{logger:m=>{ if(m.status==='recognizing text'&&m.userJobId){ prog[m.userJobId]=m.progress; upd(); } }}); sched.addWorker(w); }
+    statusEl.textContent='Читаю '+[...new Set(jobs.map(j=>j[2]))].join(', ')+'…';
+    const imgs=new Map();
+    const getImg=async f=>{ if(!imgs.has(f)){ const im=new Image(); im.src=URL.createObjectURL(f); await im.decode().catch(()=>{}); imgs.set(f,im); } return imgs.get(f); };
+    const outs=await Promise.all(jobs.map(async([f,rot])=>{ const {data}=await sched.addJob('recognize',canvasFrom(await getImg(f),rot)); return cleanLines(data); }));
+    const allLines=outs.flat();
+    const text=allLines.join('\n');
     barFill.style.width='100%';
     statusEl.textContent='Ищу найденные названия…';
     let res=matchBooks(text).filter(b=>!read.has(b.id));
     const otext=' '+norm(text).replace(/\s+/g,' ')+' ';
-    const lines=[...new Set(text.split('\n').map(l=>l.replace(/[^A-Za-zА-Яа-яЁё0-9 ]+/g,' ').replace(/\s+/g,' ').trim()).filter(l=>l.length>=6 && /[A-Za-zА-Яа-яЁё]{3}/.test(l)))].slice(0,14);
+    const lines=[...new Set(allLines.map(l=>l.replace(/[^A-Za-zА-Яа-яЁё0-9 ]+/g,' ').replace(/\s+/g,' ').trim()).filter(l=>l.length>=6 && /[A-Za-zА-Яа-яЁё]{4}/.test(l)))].sort((x,y)=>y.length-x.length).slice(0,10);
     const online=(await Promise.all([...lines.map(l=>gbSearch(l,{n:3})),...lines.slice(0,8).map(l=>olSearch(l,{n:3}))])).flat().filter(Boolean);
     const titles=new Set(res.map(b=>norm(b.t)));
     for(const b of online){ const ws=keyWords(b.t); if(!ws.length||read.has(b.id)) continue;
@@ -835,7 +1476,7 @@ async function scan(files,mode){
   }catch(e){
     statusEl.textContent='Распознавание фото здесь недоступно — оно работает на сайте (GitHub Pages). Пока можно найти книги поиском.';
     bar.hidden=true;
-  }finally{ if(worker) worker.terminate(); }
+  }finally{ if(sched) sched.terminate(); }
 }
 
 const STAR='<path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5 6 20.8l1.3-6.7-5-4.6 6.8-.8z"/>';
@@ -847,8 +1488,12 @@ const viewShelf=$('viewShelf'), libGrid=$('libGrid');
 let confirmDel=null;
 
 const manualForm = t => `<details class="addq manual"><summary>Не нашла книгу? Добавь вручную</summary>
-  <form class="qform" id="manualAdd"><input class="field" name="t" required maxlength="120" placeholder="Название" value="${esc(t)}" aria-label="Название">
-   <input class="field" name="a" maxlength="80" placeholder="Автор" aria-label="Автор">
+  <form class="qform" id="manualAdd"><input class="field" name="t" required maxlength="120" placeholder="Название *" value="${esc(t)}" aria-label="Название (обязательно)">
+   <input class="field" name="a" required maxlength="80" placeholder="Автор *" aria-label="Автор (обязательно)">
+   <p class="status" style="margin:4px 0 0">Остальное — по желанию:</p>
+   <div class="rowf"><select class="sel" name="g" aria-label="Жанр"><option value="">Жанр</option>${Object.entries(GENRES).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select>
+    <select class="sel" name="tr" aria-label="Троп"><option value="">Троп</option>${Object.entries(TROPES).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
+   <div class="pick" role="radiogroup" aria-label="Перчинки"><span>Перчинки:</span>${[0,1,2,3,4,5].map(n=>`<label><input type="radio" name="p" value="${n}"><b>${n?`<span class="pep sm" aria-label="${n} из 5">${'<svg viewBox="0 0 24 24" class="on">'.concat(PEP,'</svg>').repeat(n)}</span>`:'без'}</b></label>`).join('')}</div>
    <div class="rowf"><input name="pg" type="number" min="1" inputmode="numeric" placeholder="Страниц" aria-label="Число страниц"><button class="btn main" type="submit">Добавить на полку</button></div></form></details>`;
 const addRow = b => `<div class="row">${b.img?`<img class="thumb" src="${esc(b.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<span><b>${esc(b.t)}</b><br><small>${esc(b.a)}${b.year?' · '+esc(b.year):''}${LANG_LABEL[b.lang]?' · '+LANG_LABEL[b.lang]:''}${b.own?' · из базы читателей':''}</small></span><button class="mini" data-add="${b.id}">+ На полку</button></div>`;
 let searchT, searchSeq=0, lastQ=null;
@@ -947,9 +1592,9 @@ viewShelf.addEventListener('change',e=>{
   saveRead(); setTimeout(renderShelf,0);
 });
 viewShelf.addEventListener('submit',e=>{
-  if(e.target.id==='manualAdd'){ e.preventDefault(); const f=e.target, t=f.t.value.trim(); if(!t) return;
+  if(e.target.id==='manualAdd'){ e.preventDefault(); const f=e.target, t=f.t.value.trim(), au=f.a.value.trim(); if(!t||!au){ snack('Нужны название и автор'); return; }
     const id='m:'+Date.now().toString(36); const pages=parseInt(f.pg.value)||0;
-    EXT[id]=extBook(id,{t,a:f.a.value.trim(),pages}); if(!addBook(id)) return; shareBook(shelf[id].b); $('search').value=''; libChanged(); renderAdd(true);
+    const pv=f.querySelector('[name=p]:checked'); EXT[id]=extBook(id,{t,a:au,pages,g:f.g.value?[f.g.value]:[],tr:f.tr.value?[f.tr.value]:[],p:pv?+pv.value:null}); if(!addBook(id)) return; shareBook(shelf[id].b); $('search').value=''; libChanged(); renderAdd(true);
     snack(user?'Книга добавлена на полку и в общую базу':'Книга добавлена на полку'); return; }
   const f=e.target.closest('[data-form]'); if(!f) return; e.preventDefault();
   const t=f.t.value.trim(); if(!t) return;
