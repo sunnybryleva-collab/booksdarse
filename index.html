@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что почитать?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, minimal, editorial — a stylish reader's notebook
+   IDEA: a stationery desk: kraft folders, a postage-stamp quote, powder-blue striped paper
+   PICTURE: a quiet shelf of muted spines beside the title; folder-tab cards; scalloped stamp quotes
+   COLOUR and TYPE: warm off-white ground, chocolate ink, powder blue + sand supports; Cormorant Garamond italic + Manrope
+   LAYOUT: thin blue top bar with nav, split hero with still-life collage, centred content column */
+:root{color-scheme:light dark;
+ --bg:light-dark(#faf7f2,#1d1510);--paper:light-dark(#f3ece3,#261c16);--ink:light-dark(#4a2c1a,#f1e7dc);--mute:light-dark(#8a7262,#b9a796);
+ --blue:light-dark(#cddff3,#33475f);--blue2:light-dark(#a9c6e6,#4b6688);--sand:light-dark(#e8dccb,#3a2c22);--tan:light-dark(#d6c2a6,#5a4433);
+ --card:light-dark(#ffffff,#2a2019);--line:light-dark(#e6dccf,#433429);--acc:light-dark(#4a2c1a,#f1e7dc);--butter:light-dark(#faf3cf,#4a4128)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+h1 i,h2 i,h1 span{font-style:italic;color:inherit}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:var(--blue)}
+.logo{font:italic 500 24px/1 "Cormorant Garamond",serif;color:var(--ink);text-decoration:none}
+.tabs{display:flex;gap:4px}
+.tabs a{font:600 13px Manrope,sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;gap:6px}
+.tabs a.on{background:var(--ink);color:var(--bg)}
+.tabs a b{font-weight:600;opacity:.7}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end;max-width:1100px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,16px) 0}
+.hero>div:first-child{padding-bottom:28px}
+.kick{font-size:12px;color:var(--mute);margin:0 0 14px}
+.hero h1{font-size:clamp(44px,7vw,72px)}
+.hero p#heroSub{margin:16px 0 0;max-width:30em;color:var(--mute)}
+.userbar{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.heroimg{display:block;width:100%;height:auto;max-width:620px;margin:0 0 0 auto;align-self:center;-webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 74% 72% at 50% 50%,#000 70%,transparent 100%)}
+.still{position:relative;height:330px;align-self:stretch;min-height:300px;margin-bottom:28px}
+header{border-bottom:1px solid var(--line)}
+.env{position:absolute;left:-3%;top:120px;width:200px;height:130px;background:var(--paper);border:1px solid var(--line);transform:rotate(-11deg);box-shadow:0 10px 24px rgba(74,44,26,.1)}
+.env::before{content:"";position:absolute;inset:0;background:var(--sand);clip-path:polygon(0 0,100% 0,50% 58%)}
+.env i{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-22px 0 0 -19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9dcf2,#8fb0d8 70%);box-shadow:0 2px 0 rgba(74,44,26,.15),inset 0 0 0 5px rgba(255,255,255,.25)}
+.photo{position:absolute;right:8%;top:8px;width:min(330px,74%);height:290px;background:var(--card);padding:16px 16px 40px;transform:rotate(3deg);box-shadow:0 22px 44px rgba(74,44,26,.16);z-index:1}
+.inner{height:100%;background:var(--blue);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:14px 12px 0;overflow:hidden;border-bottom:8px solid var(--tan)}
+.hb{height:31px;flex:none;border-radius:3px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;font:italic 500 15px "Cormorant Garamond",serif;color:#4a2c1a;white-space:nowrap;overflow:hidden;box-shadow:inset 0 -3px 0 rgba(74,44,26,.1),0 1px 0 rgba(74,44,26,.12);animation:drop .5s ease both}
+.hb span{overflow:hidden;text-overflow:ellipsis}
+.hb small{font:600 9px Manrope,sans-serif;opacity:.6;flex:none}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+.stamp{position:absolute;right:0;bottom:4px;width:92px;height:112px;background:var(--card);transform:rotate(-6deg);z-index:2;box-shadow:0 8px 18px rgba(74,44,26,.14);display:grid;place-items:center;text-align:center;outline:1.5px dashed var(--tan);outline-offset:-7px}
+.stamp svg{width:46px;height:46px;color:var(--tan)}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(28px,5vw,56px) max(4vw,16px) 64px}
+.quiz,.card{background:var(--card);border:1px solid var(--line);border-radius:6px 22px 22px 22px;padding:clamp(22px,4vw,40px);position:relative}
+.quiz::before,.card::before{content:"";position:absolute;left:-1px;top:-18px;width:120px;height:18px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:10px 14px 0 0}
+.steps{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+.steps i{width:28px;height:3px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--ink)}
+.q{font-size:clamp(30px,4.4vw,42px);text-align:center;margin-bottom:6px}
+.q,.res h2,.card h2,.libhead h2{font-style:italic}
+.hint{color:var(--mute);margin:0 0 24px;text-align:center;font-size:14px}
+.res .hint,.card .hint{text-align:left}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.opt{font:inherit;color:inherit;text-align:left;min-height:62px;padding:14px 18px;border-radius:4px 14px 14px 14px;border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:background .2s,border-color .2s}
+.opt b{display:block;font:500 21px/1.1 "Cormorant Garamond",serif}
+.opt small{color:var(--mute);font-size:13px}
+.opt:hover{background:var(--sand)}
+.opt.sel{border-color:var(--ink)}
+.opt:focus-visible,.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{font:600 14px Manrope,sans-serif;min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--paper)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.blue{background:var(--blue);border-color:var(--blue)}
+.anim{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.anim,.hb{animation:none}}
+.card h2{font-size:clamp(28px,4vw,36px)}
+.res h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:4px}
+.books{display:grid;gap:16px;margin-top:20px}
+.book,.entry{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;padding:20px;border-radius:4px 18px 18px 18px;background:var(--paper);border:1px solid var(--line)}
+.book:nth-child(even),.entry:nth-child(even){background:light-dark(#eef4fb,#232a33)}
+.cover{position:relative;overflow:hidden;aspect-ratio:2/3;border-radius:2px 6px 6px 2px;padding:12px 10px;color:#4a2c1a;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 5px 0 0 rgba(74,44,26,.1),0 8px 18px rgba(74,44,26,.14)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.cover img.ok{opacity:1}
+.cover strong{font:italic 500 15px/1.1 "Cormorant Garamond",serif;overflow-wrap:anywhere}
+.cover em{font-style:normal;font-size:10px;opacity:.75}
+.book h3,.entry h3{font-size:26px}
+.au{color:var(--mute);margin:4px 0 8px;font-size:14px}
+.au i{font-family:"Cormorant Garamond",serif;font-size:15px}
+.adult{font:600 11px Manrope,sans-serif;vertical-align:middle;padding:2px 8px;border-radius:999px;border:1px solid var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tags .tr{background:var(--blue);border-color:var(--blue)}
+.shops-unused{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.shops a{font:600 13px Manrope,sans-serif;text-decoration:none;color:var(--ink);border:1px solid var(--ink);padding:8px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.shops a:hover{background:var(--ink);color:var(--bg)}
+.read,.link{font:600 13px Manrope,sans-serif;background:none;border:0;color:var(--ink);cursor:pointer;padding:8px 4px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.link.danger{color:var(--mute)}
+.empty,.emptyshelf{padding:28px 20px;border-radius:4px 18px 18px 18px;background:var(--paper);color:var(--mute);text-align:center}
+.toast{font-weight:600;min-height:1.5em;margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:22px 16px;border-radius:4px 16px 16px 16px;cursor:pointer;font:italic 500 21px "Cormorant Garamond",serif;background:var(--sand)}
+.drop.blue{background:repeating-linear-gradient(90deg,var(--blue) 0 14px,light-dark(#dde9f6,#3b506a) 14px 28px);margin-top:10px}
+.drop small{font:400 13px Manrope,sans-serif;color:var(--mute)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.preview{display:block;max-width:100%;max-height:200px;border-radius:8px;margin:12px auto 0}
+.bar{height:3px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.status{color:var(--mute);margin:8px 0 0;min-height:1.4em;font-size:14px}
+.found{display:grid;gap:8px;margin-top:10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:4px 12px 12px 12px;background:var(--paper);min-height:52px}
+.row span{flex:1}.row b{font:500 18px/1.1 "Cormorant Garamond",serif}
+.thumb{width:34px;height:50px;object-fit:cover;border-radius:2px 4px 4px 2px;flex:none;box-shadow:0 2px 6px rgba(74,44,26,.15)}
+.row small{color:var(--mute);font-size:12px}
+.row input[type=checkbox]{width:20px;height:20px;accent-color:#4a2c1a}
+.mini{font:600 13px Manrope,sans-serif;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;flex:none}
+.mini:hover{background:var(--ink);color:var(--bg)}
+.search,.field{width:100%;font:16px Manrope,sans-serif;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.search:focus,.field:focus{outline:none;border-color:var(--ink)}
+.list{display:grid;gap:8px;max-height:280px;overflow:auto;margin-top:10px}
+.fmt{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line);margin-bottom:10px;flex-wrap:wrap}
+.fmt button{flex:1;font:600 13px Manrope,sans-serif;min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;padding:6px 10px}
+.fmt button.on{background:var(--ink);color:var(--bg)}
+.fchip{font:600 11px Manrope,sans-serif;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;background:var(--card);color:var(--mute);cursor:pointer;min-height:26px}
+.libhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:48px 0 4px}
+.libhead h2{font-size:clamp(34px,4.6vw,46px)}
+.stats{color:var(--mute);margin:6px 0 0;font-size:14px}
+.sel{font:600 13px Manrope,sans-serif;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.entry{margin-top:16px}
+.stars{display:flex;gap:0;margin:6px 0 4px;align-items:center}
+.stars button{background:none;border:0;padding:3px;cursor:pointer;min-width:34px;min-height:38px;display:grid;place-items:center}
+.stars svg{width:20px;height:20px;fill:none;stroke:var(--tan);stroke-width:1.5}
+.stars button.on svg,.stars svg.on{fill:var(--ink);stroke:var(--ink)}
+.stars small{color:var(--mute);margin-left:6px;font-size:13px}
+.quotes,.notes{display:grid;gap:12px;margin-top:12px}
+.quote{margin:0;padding:22px 24px 12px;background:var(--card);position:relative;border-radius:2px;outline:1.5px dashed var(--tan);outline-offset:-7px;box-shadow:0 4px 14px rgba(74,44,26,.06)}
+.quote p{margin:0;font:italic 500 20px/1.35 "Cormorant Garamond",serif;white-space:pre-wrap}
+.note{padding:14px 16px 8px;border-radius:4px 14px 14px 14px;background:var(--card);border-left:3px solid var(--blue2)}
+.note.review{border-left-color:var(--tan)}
+.note .nk{font:600 11px Manrope,sans-serif;color:var(--mute)}
+.note p{margin:4px 0 0;white-space:pre-wrap}
+.qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;color:var(--mute);font-size:13px}
+.qmeta span{flex:1;white-space:nowrap}
+details.addq{margin-top:10px}
+details.addq summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center;list-style:none}
+details.addq summary::-webkit-details-marker{display:none}
+.qform{display:grid;gap:8px;margin-top:6px}
+.qform textarea{font:15px/1.55 Manrope,sans-serif;min-height:100px;padding:12px 14px;border-radius:4px 14px 14px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.qform .rowf{display:flex;gap:8px;flex-wrap:wrap}
+.qform input{font:16px Manrope,sans-serif;width:120px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.qform textarea:focus,.qform input:focus{outline:none;border-color:var(--ink)}
+.auth{max-width:460px;margin:0 auto;text-align:center}
+.auth .hint{text-align:center}
+.auth form{display:grid;gap:10px;margin-top:14px;text-align:left}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:18px 0 4px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.authmsg{min-height:1.4em;font-size:14px;margin:8px 0 0;color:var(--mute)}
+#authCard{margin-bottom:40px}
+.guest{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:4px 18px 18px 18px;background:var(--blue);margin-bottom:34px}
+.guest p{margin:0;font-size:14px;flex:1;min-width:220px}
+.guest .pbar{display:block;margin-top:8px;max-width:260px;background:rgba(74,44,26,.15)}
+.unk{margin-top:16px}
+.unk .row{flex-wrap:wrap}
+.unk .field{flex:1;min-width:140px;padding:8px 14px}
+.snack{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:9;max-width:calc(100vw - 32px);text-align:center}
+.snack{visibility:hidden}.snack.show{transform:translate(-50%,0);visibility:visible}
+.pep{display:inline-flex;gap:1px;vertical-align:middle;margin:2px 0}
+.pep svg{width:15px;height:15px;fill:none;stroke:var(--tan);stroke-width:1.4}
+.pep svg.on{fill:#c8553d;stroke:#c8553d}
+.twobtn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px}
+.stsel{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;margin:8px 0 2px}
+.stsel button{font:600 12px Manrope,sans-serif;min-height:34px;padding:4px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.stsel button.on{background:var(--ink);color:var(--bg)}
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;font-size:13px;color:var(--mute)}
+.prog input{width:76px;font:16px Manrope,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.pbar{flex:1;min-width:80px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--ink)}
+.prog b{color:var(--ink);font-weight:600}
+.share{margin-top:40px}
+.share .rowf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.share .field{flex:1;min-width:200px}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;margin-top:14px}
+.switch input{width:22px;height:22px;accent-color:#4a2c1a}
+dialog.story{border:0;padding:0;background:transparent;max-width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto}
+dialog.story::backdrop{background:rgba(29,21,16,.6)}
+.storybox{background:var(--card);border-radius:20px;padding:16px;text-align:center}
+.storybox img{width:100%;border-radius:10px;display:block}
+.storybox .rowf{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.storybox p{font-size:13px;color:var(--mute);margin:10px 0 0}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font:600 22px Manrope,sans-serif;cursor:pointer}
+dialog.sim{border:0;padding:0;background:transparent;width:min(620px,calc(100vw - 20px));max-height:calc(100vh - 24px)}
+dialog.sim::backdrop{background:rgba(29,21,16,.55)}
+.simbox{position:relative;background:var(--card);border-radius:6px 22px 22px 22px;padding:clamp(20px,4vw,32px);max-height:calc(100vh - 24px);overflow:auto}
+.simbox h2{font-size:clamp(26px,4vw,34px);font-style:italic;padding-right:44px}
+.simbox h3{font:600 13px Manrope,sans-serif;color:var(--mute);margin:22px 0 8px}
+.simbox .row{margin-top:8px}
+.simbox .row p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.doc h2{font-size:clamp(28px,4vw,38px);font-style:italic;margin-bottom:6px}
+.doc h3{font:600 15px Manrope,sans-serif;margin:24px 0 6px}
+.doc p,.doc li{font-size:15px;line-height:1.7;max-width:68ch}
+.doc ul{padding-left:20px}
+.doc .meta{color:var(--mute);font-size:13px}
+.doc mark{background:var(--butter);color:inherit;padding:0 3px;border-radius:3px}
+footer p{line-height:2}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);text-align:left;line-height:1.5}
+.consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#4a2c1a}
+.consent a{color:var(--ink)}
+.pubnote{color:var(--mute);text-align:center;margin:18px 0 0}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:28px 16px 40px;background:repeating-linear-gradient(90deg,var(--blue) 0 14px,light-dark(#dde9f6,#2c3d52) 14px 28px)}
+footer p{display:inline-block;margin:0;background:var(--bg);padding:12px 20px;border-radius:999px}
+footer a{color:var(--ink);font-weight:600}
+@media(max-width:760px){.heroimg{margin:0 auto 12px}.hero{grid-template-columns:minmax(0,1fr)}.still{height:270px;min-height:0;max-width:440px;width:100%;margin:0 auto}.photo{height:240px}.env{width:150px;height:100px;left:-5%;top:130px}.inner .hb:nth-child(-n+2){display:none}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stsel{display:flex;width:100%}.stsel button{flex:1;padding:4px 6px;font-size:11px}.entry{grid-template-columns:64px minmax(0,1fr)!important}.book,.entry{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:14px}.cover strong{font-size:12px}.book h3,.entry h3{font-size:22px}.logo{font-size:18px}.tabs a{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topbar"><a class="logo" href="#">nastasia_darse</a>
+  <nav class="tabs" aria-label="Разделы"><a href="#" id="tabQuiz" class="on">Подборка</a><a href="#shelf" id="tabShelf">Моя полка <b id="shelfCount"></b></a></nav></div>
+ <div class="hero">
+  <div><p class="kick" id="kick"></p>
+   <h1 id="heroTitle">Что <i>почитать?</i></h1>
+   <p id="heroSub">Ромкомы, ромэнтези, дарк романс и тинлит. Шесть вопросов — и я найду книги, в которые хочется влюбиться.</p>
+   <p class="userbar" id="userbar" hidden></p></div>
+  <img class="heroimg" id="heroImg" src="hero-podborka.jpg" srcset="hero-podborka-960.jpg 960w, hero-podborka.jpg 1536w" sizes="(max-width:760px) 94vw, 560px" width="1536" height="1024" alt="Стопка книг, конверт с сургучной печатью, полароид и сухоцветы" decoding="async" hidden>
+  <div class="still" id="still" aria-hidden="true">
+   <div class="env"><i></i></div>
+   <div class="photo"><div class="inner" id="shelf"></div></div>
+   <div class="stamp"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14c-4-3-10-4-16-3v24c6-1 12 0 16 3 4-3 10-4 16-3V11c-6-1-12 0-16 3z"/><path d="M24 14v24"/><path d="M12 17c3 0 6 .5 8 1.6M12 22c3 0 6 .5 8 1.6M28 18.6c2-1.1 5-1.6 8-1.6M28 23.6c2-1.1 5-1.6 8-1.6"/></svg></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap" id="viewQuiz">
+  <section class="quiz" id="quiz" aria-live="polite"></section>
+</main>
+
+<main class="wrap" id="viewShelf" hidden>
+  <section class="card" id="authCard" hidden></section>
+  <div id="shelfApp">
+  <div class="guest" id="guestBar" hidden></div>
+  <section class="card">
+   <h2>Добавить книги</h2>
+   <div class="two">
+    <div>
+     <label class="drop" for="photo">Сфотографировать полку
+      <small>или выбрать фото из галереи · корешки должны быть хорошо видны</small>
+      <input type="file" id="photo" accept="image/*" capture="environment">
+     </label>
+     <label class="drop blue" for="shots">Загрузить скриншоты
+      <small>электронные книги и аудио: библиотека в ЛитРес, Kindle, Букмейт… можно несколько сразу</small>
+      <input type="file" id="shots" accept="image/*" multiple>
+     </label>
+     <img class="preview" id="preview" alt="Фото полки" hidden>
+     <div class="bar" id="bar" hidden><i id="barFill"></i></div>
+     <p class="status" id="status"></p>
+     <div class="found" id="found"></div>
+    </div>
+    <div>
+     <div class="fmt" role="radiogroup" aria-label="Формат книги">
+      <button class="on" data-fmt="paper" role="radio" aria-checked="true">Бумажная</button><button data-fmt="ebook" role="radio" aria-checked="false">Электронная</button><button data-fmt="audio" role="radio" aria-checked="false">Аудио</button>
+     </div>
+     <div class="fmt st" role="radiogroup" aria-label="Статус книги">
+      <button class="on" data-st="read" role="radio" aria-checked="true">Прочитано</button><button data-st="reading" role="radio" aria-checked="false">Читаю</button><button data-st="want" role="radio" aria-checked="false">Хочу</button>
+     </div>
+     <input class="search" id="search" type="search" placeholder="Найти книгу: название или автор…" autocomplete="off" aria-label="Поиск книги">
+     <div class="list" id="addList"></div>
+    </div>
+   </div>
+  </section>
+  <div class="libhead">
+   <div><h2>Мои книги</h2><p class="stats" id="stats"></p></div>
+   <span style="display:flex;gap:8px;flex-wrap:wrap">
+   <select class="sel" id="stf" aria-label="Статус">
+    <option value="">Все книги</option><option value="reading">Читаю</option><option value="want">Хочу прочитать</option><option value="read">Прочитано</option>
+   </select>
+   <select class="sel" id="filt" aria-label="Формат">
+    <option value="">Все форматы</option><option value="paper">Бумажные</option><option value="ebook">Электронные</option><option value="audio">Аудио</option>
+   </select>
+   <select class="sel" id="sort" aria-label="Сортировка">
+    <option value="new">Сначала новые</option><option value="rate">По оценке</option><option value="quotes">По записям</option><option value="abc">По названию</option>
+   </select></span>
+  </div>
+  <div id="libGrid"></div>
+  <section class="card share" id="shareCard"></section>
+  </div>
+</main>
+<main class="wrap" id="viewDoc" hidden><article class="card doc" id="docBody"></article></main>
+<main class="wrap" id="viewPublic" hidden><div id="pubGrid"></div><p class="pubnote"><a class="btn" href="#">Подобрать книгу себе</a></p></main>
+<dialog class="sim" id="simDlg" aria-labelledby="simTitle"><div class="simbox">
+ <button class="x" id="simClose" type="button" aria-label="Закрыть">×</button>
+ <h2 id="simTitle">Похожие книги</h2><div id="simBody"></div>
+</div></dialog>
+<dialog class="story" id="storyDlg" aria-label="Картинка для сторис"><div class="storybox">
+ <img id="storyImg" alt="Картинка для сторис">
+ <div class="rowf"><button class="btn main" id="storyShare" type="button">Поделиться</button><a class="btn" id="storySave" download="story.png">Сохранить</a><button class="btn" id="storyClose" type="button">Закрыть</button></div>
+ <p>На телефоне можно также зажать картинку и выбрать «Сохранить».</p>
+</div></dialog>
+<div class="snack" id="snack" role="status"></div>
+
+
+
+
+<footer><p>
+  <span id="docLinks" hidden><a href="#terms">Соглашение</a> · <a href="#privacy">Конфиденциальность</a> · <a href="#consent">Согласие на обработку данных</a><br></span>
+  Подборка из книжного блога <a id="blogLink" href="https://t.me/nastasia_darse" target="_blank" rel="noopener">@nastasia_darse</a>
+</p></footer>
+
+<script>
+{
+/* === НАСТРОЙКИ: впиши свой ник из Instagram === */
+const BLOG_HANDLE = 'nastasia_darse';
+
+/* === АДРЕС СЕРВЕРНОЙ ФУНКЦИИ В YANDEX CLOUD: вставь после настройки (пусто = только гостевой режим) === */
+const API_URL = 'https://functions.yandexcloud.net/d4ejujudgiprtjm6ivfk';   // например: https://functions.yandexcloud.net/d4e1abc2def3ghi4jkl5
+
+const MOODS = {laugh:'Посмеяться',butter:'Бабочки в животе',cry:'Поплакать',spicy:'Погорячее',thrill:'Напряжение и тайны',magic:'Магия и приключения'};
+const GENRES = {romcom:'Ромком',romantasy:'Романтическое фэнтези',romance:'Любовный роман',dark:'Дарк романс',teen:'Тинлит'};
+const TROPES = {enemies:'Враги → возлюбленные',fake:'Фейковые отношения',friends:'Друзья → возлюбленные',grumpy:'Ворчун × солнышко',forbidden:'Запретная любовь',triangle:'Любовный треугольник',slow:'Слоуберн'};
+const SIZES = {s:'Тонкая',m:'Средняя',l:'Толстая'};
+
+// [название, оригинал, автор, жанры, настроения, тропы, объём, 18+, коротко]
+const B = [
+ ["Гипотеза любви", "The Love Hypothesis", "Али Хейзелвуд", "Ali Hazelwood", "romcom", "laugh butter spicy", "fake grumpy", "m", 0, 3, "Аспирантка целует первого встречного, чтобы прикрыть ложь, — а это самый суровый профессор кафедры."],
+ ["Пляжное чтение", "Beach Read", "Эмили Генри", "Emily Henry", "romcom romance", "laugh cry butter", "enemies slow", "m", 0, 2, "Два писателя-соперника меняются жанрами на одно лето."],
+ ["Люди, которых мы встречаем в отпуске", "People We Meet on Vacation", "Эмили Генри", "Emily Henry", "romcom", "butter laugh cry", "friends slow", "m", 0, 2, "Лучшие друзья, десять лет отпусков и одна поездка, которая всё решит."],
+ ["Книжные любовники", "Book Lovers", "Эмили Генри", "Emily Henry", "romcom", "laugh butter", "grumpy enemies", "m", 0, 2, "Литагент из Нью-Йорка, маленький городок и редактор, с которым они вечно спорят."],
+ ["Красный, белый и королевский синий", "Red, White & Royal Blue", "Кейси Макуистон", "Casey McQuiston", "romcom", "laugh butter", "enemies forbidden fake", "m", 0, 2, "Сын президента США и британский принц терпеть друг друга не могут. Пока что."],
+ ["Мой любимый враг", "The Hating Game", "Салли Торн", "Sally Thorne", "romcom", "laugh butter spicy", "enemies", "m", 0, 3, "Двое ассистентов в одном офисе и война за повышение."],
+ ["Немолодожены", "The Unhoneymooners", "Кристина Лорен", "Christina Lauren", "romcom", "laugh butter", "enemies fake", "m", 0, 1, "Свадебный путь на Мауи вдвоём с главным врагом — и надо изображать пару."],
+ ["Дневник Бриджит Джонс", "Bridget Jones’s Diary", "Хелен Филдинг", "Helen Fielding", "romcom", "laugh", "triangle", "m", 0, 1, "Классика ромкома: калории, сигареты, неловкость и мистер Дарси."],
+ ["Четвёртое крыло", "Fourth Wing", "Ребекка Яррос", "Rebecca Yarros", "romantasy", "thrill magic spicy butter", "enemies forbidden", "l", 1, 4, "Военная академия наездников на драконах, где выживает не каждый."],
+ ["Королевство шипов и роз", "A Court of Thorns and Roses", "Сара Дж. Маас", "Sarah J. Maas", "romantasy", "magic butter spicy", "enemies forbidden slow", "l", 1, 3, "Охотница попадает в мир фейри — с этой книги начался бум ромэнтези."],
+ ["Стеклянный трон", "Throne of Glass", "Сара Дж. Маас", "Sarah J. Maas", "romantasy teen", "magic thrill", "slow triangle", "m", 0, 1, "Юная убийца сражается за свободу на турнире короля."],
+ ["Жестокий принц", "The Cruel Prince", "Холли Блэк", "Holly Black", "romantasy teen", "magic thrill butter", "enemies forbidden", "m", 0, 1, "Смертная девушка при дворе фейри и самый невыносимый принц."],
+ ["Из крови и пепла", "From Blood and Ash", "Дженнифер Ли Арментроут", "Jennifer L. Armentrout", "romantasy", "magic spicy butter", "forbidden enemies", "l", 1, 4, "Избранная Дева, которой запрещено всё, и её загадочный страж."],
+ ["Змейка и крылья ночи", "The Serpent and the Wings of Night", "Карисса Бродбент", "Carissa Broadbent", "romantasy dark", "magic thrill spicy", "enemies forbidden slow", "l", 1, 4, "Человеческая дочь короля вампиров на смертельном турнире."],
+ ["Царство Греха", "Kingdom of the Wicked", "Керри Манискалко", "Kerri Maniscalco", "romantasy dark", "magic thrill spicy", "enemies forbidden", "m", 1, 3, "Ведьма ищет убийцу сестры и заключает сделку с принцем ада."],
+ ["Тень и кость", "Shadow and Bone", "Ли Бардуго", "Leigh Bardugo", "romantasy teen", "magic thrill", "triangle forbidden", "m", 0, 0, "Обычная картограф узнаёт, что может призывать свет."],
+ ["Шестёрка воронов", "Six of Crows", "Ли Бардуго", "Leigh Bardugo", "romantasy teen", "magic thrill butter", "slow enemies", "l", 0, 0, "Шестеро отщепенцев и невозможное ограбление. Слоуберн на каждой странице."],
+ ["Всё закончится на нас", "It Ends with Us", "Колин Гувер", "Colleen Hoover", "romance", "cry", "triangle", "m", 0, 2, "История любви, которая оказывается совсем не сказкой. Тяжёлые темы."],
+ ["Уродливая любовь", "Ugly Love", "Колин Гувер", "Colleen Hoover", "romance", "cry spicy", "forbidden slow", "m", 1, 4, "«Без прошлого и без будущего» — правила, которые невозможно соблюдать."],
+ ["До встречи с тобой", "Me Before You", "Джоджо Мойес", "Jojo Moyes", "romance", "cry butter", "grumpy", "m", 0, 1, "Сиделка-солнышко и мрачный подопечный. Готовь платочки."],
+ ["Семь мужей Эвелин Хьюго", "The Seven Husbands of Evelyn Hugo", "Тейлор Дженкинс Рейд", "Taylor Jenkins Reid", "romance", "cry thrill", "forbidden", "m", 0, 2, "Звезда старого Голливуда наконец рассказывает правду о главной любви жизни."],
+ ["Дневник памяти", "The Notebook", "Николас Спаркс", "Nicholas Sparks", "romance", "cry butter", "forbidden", "s", 0, 1, "Любовь, которая длится всю жизнь. Классика слёз."],
+ ["Нормальные люди", "Normal People", "Салли Руни", "Sally Rooney", "romance", "cry", "friends slow", "m", 0, 3, "Двое снова и снова находят и теряют друг друга."],
+ ["После", "After", "Анна Тодд", "Anna Todd", "romance teen", "butter spicy cry", "enemies forbidden", "l", 1, 4, "Отличница, первый курс и плохой парень с татуировками."],
+ ["Преследуя Аделин", "Haunting Adeline", "Х. Д. Карлтон", "H. D. Carlton", "dark", "spicy thrill", "forbidden", "l", 1, 5, "Писательница и сталкер. Одна из самых тёмных книг жанра — читай предупреждения."],
+ ["Разрушительная любовь", "Twisted Love", "Ана Хуан", "Ana Huang", "dark romance", "spicy butter", "grumpy forbidden", "m", 1, 4, "Холодный лучший друг брата обещает её защищать — и нарушает все правила."],
+ ["Разрушительная игра", "Twisted Games", "Ана Хуан", "Ana Huang", "dark romance", "spicy butter thrill", "forbidden grumpy", "m", 1, 4, "Принцесса и её молчаливый телохранитель."],
+ ["King of Wrath", "King of Wrath", "Ана Хуан", "Ana Huang", "dark romance", "spicy", "enemies fake", "m", 1, 4, "Брак по договорённости с безжалостным миллиардером."],
+ ["Верити", "Verity", "Колин Гувер", "Colleen Hoover", "dark", "thrill spicy", "forbidden", "m", 1, 4, "Писательница находит рукопись, после которой не спится. Психологический триллер."],
+ ["Пятьдесят оттенков серого", "Fifty Shades of Grey", "Э. Л. Джеймс", "E. L. James", "dark romance", "spicy", "forbidden", "m", 1, 5, "Студентка и миллиардер с особыми правилами."],
+ ["Всем парням, которых я любила раньше", "To All the Boys I’ve Loved Before", "Дженни Хан", "Jenny Han", "teen romcom", "butter laugh", "fake", "m", 0, 0, "Тайные любовные письма случайно отправлены адресатам."],
+ ["Этим летом я стала красивой", "The Summer I Turned Pretty", "Дженни Хан", "Jenny Han", "teen", "butter cry", "triangle friends", "s", 0, 0, "Каждое лето в пляжном доме — и два брата."],
+ ["Виноваты звёзды", "The Fault in Our Stars", "Джон Грин", "John Green", "teen romance", "cry butter", "slow", "m", 0, 1, "Двое подростков в группе поддержки и любовь вопреки всему."],
+ ["Голодные игры", "The Hunger Games", "Сьюзен Коллинз", "Suzanne Collins", "teen", "thrill", "triangle fake", "m", 0, 0, "Арена, где выживает один, и показная любовь, которая становится настоящей."],
+ ["Сумерки", "Twilight", "Стефани Майер", "Stephenie Meyer", "teen romantasy", "butter magic", "forbidden triangle", "m", 0, 0, "Новенькая в дождливом городке и загадочный бледный одноклассник."],
+ ["Хороших девочек не убивают", "A Good Girl’s Guide to Murder", "Холли Джексон", "Holly Jackson", "teen", "thrill", "slow", "m", 0, 0, "Школьный проект превращается в расследование старого убийства."],
+ ["Мы были лжецами", "We Were Liars", "Э. Локхарт", "E. Lockhart", "teen", "thrill cry", "forbidden", "s", 0, 0, "Остров, богатая семья и лето, которое героиня не может вспомнить."],
+ ["Аристотель и Данте открывают тайны вселенной", "Aristotle and Dante Discover the Secrets of the Universe", "Бенджамин Алире Саэнс", "Benjamin Alire Sáenz", "teen", "cry butter", "friends slow", "s", 0, 1, "Двое мальчиков, одно лето и дружба, которая становится чем-то большим."],
+ ["Heartstopper", "Heartstopper", "Элис Осман", "Alice Oseman", "teen", "butter laugh", "friends", "s", 0, 0, "Нежный графический роман о первой любви — чистый уют."],
+ ["Квартира на двоих", "The Flatshare", "Бет О’Лири", "Beth O'Leary", "romcom", "butter laugh", "slow friends", "m", 0, 1, "Делят одну квартиру и одну кровать посменно — и знакомятся через записки на холодильнике."],
+ ["Признания шопоголика", "Confessions of a Shopaholic", "Софи Кинселла", "Sophie Kinsella", "romcom", "laugh", "grumpy", "m", 0, 1, "Журналистка, пишущая о финансах, не может пройти мимо ни одной распродажи."],
+ ["Шопоголик на Манхэттене", "Shopaholic Abroad", "Софи Кинселла", "Sophie Kinsella", "romcom", "laugh butter", "grumpy", "m", 0, 1, "Бекки в Нью-Йорке: новые магазины, новые долги и проверка отношений."],
+ ["Помнишь меня?", "Remember Me?", "Софи Кинселла", "Sophie Kinsella", "romcom", "laugh butter", "triangle", "m", 0, 1, "Очнулась после аварии — у неё идеальная жизнь и муж, которых она не помнит."],
+ ["Богиня на кухне", "The Undomestic Goddess", "Софи Кинселла", "Sophie Kinsella", "romcom", "laugh butter", "grumpy", "m", 0, 1, "Юристка сбегает из Лондона и становится домработницей, не умея даже сварить яйцо."],
+ ["Бриджит Джонс: грани разумного", "Bridget Jones: The Edge of Reason", "Хелен Филдинг", "Helen Fielding", "romcom", "laugh", "triangle", "m", 0, 1, "Продолжение дневника: Марк Дарси, ревность и новые неловкости."],
+ ["Мои 99 процентов", "99 Percent Mine", "Салли Торн", "Sally Thorne", "romcom", "butter spicy", "forbidden slow", "m", 0, 3, "Влюблена в лучшего друга брата — и теперь им предстоит вместе ремонтировать дом."],
+ ["Второе первое впечатление", "Second First Impression", "Салли Торн", "Sally Thorne", "romcom", "laugh butter", "grumpy", "m", 0, 2, "Строгая управляющая и сын владельца с татуировками, которого она должна терпеть."],
+ ["Вы друг друга стоите", "You Deserve Each Other", "Сара Хогл", "Sarah Hogle", "romcom", "laugh", "enemies", "m", 0, 2, "Помолвленные терпеть друг друга не могут — и каждый ждёт, что свадьбу отменит другой."],
+ ["Прекрасный подонок", "Beautiful Bastard", "Кристина Лорен", "Christina Lauren", "romcom", "spicy laugh", "enemies grumpy", "m", 1, 5, "Стажёрка и невыносимый босс — служебный роман без тормозов."],
+ ["Дикая Уайлдер", "Something Wilder", "Кристина Лорен", "Christina Lauren", "romcom", "laugh thrill butter", "slow", "m", 0, 3, "Поход за сокровищами в пустыне Юты — и бывшая любовь в той же группе."],
+ ["Эмма", "Emma", "Джейн Остин", "Jane Austen", "romcom", "laugh", "friends", "l", 0, 0, "Самоуверенная сваха, которая не замечает собственных чувств."],
+ ["Гордость и предубеждение", "Pride and Prejudice", "Джейн Остин", "Jane Austen", "romance romcom", "laugh butter", "enemies slow", "m", 0, 0, "Элизабет Беннет и мистер Дарси — главный роман «от неприязни к любви»."],
+ ["Чувство и чувствительность", "Sense and Sensibility", "Джейн Остин", "Jane Austen", "romance", "cry butter", "slow triangle", "l", 0, 0, "Две сестры — рассудок и сердце — ищут любовь без денег и связей."],
+ ["Доводы рассудка", "Persuasion", "Джейн Остин", "Jane Austen", "romance", "cry butter", "slow", "m", 0, 0, "Новая встреча с мужчиной, которому она когда-то отказала."],
+ ["Джейн Эйр", "Jane Eyre", "Шарлотта Бронте", "Charlotte Brontë", "romance", "cry butter thrill", "forbidden grumpy slow", "l", 0, 0, "Гувернантка, мрачный мистер Рочестер и тайна запертой комнаты."],
+ ["Грозовой перевал", "Wuthering Heights", "Эмили Бронте", "Emily Brontë", "romance dark", "cry thrill", "forbidden enemies", "m", 0, 0, "Хитклифф и Кэтрин — разрушительная любовь на вересковых пустошах."],
+ ["Ребекка", "Rebecca", "Дафна дю Морье", "Daphne du Maurier", "romance", "thrill", "forbidden", "m", 0, 0, "Молодая жена в поместье, где всё напоминает о первой."],
+ ["Анна Каренина", "Anna Karenina", "Лев Толстой", "Leo Tolstoy", "romance", "cry", "forbidden triangle", "l", 0, 0, "Страсть, которая бросает вызов всему обществу."],
+ ["Евгений Онегин", "Eugene Onegin", "Александр Пушкин", "Alexander Pushkin", "romance", "cry butter", "slow", "s", 0, 0, "Письмо Татьяны и ответ, о котором Онегин пожалеет."],
+ ["Мастер и Маргарита", "The Master and Margarita", "Михаил Булгаков", "Mikhail Bulgakov", "romance romantasy", "magic laugh", "forbidden", "l", 0, 1, "Дьявол в Москве и любовь, ради которой Маргарита готова на всё."],
+ ["Три товарища", "Three Comrades", "Эрих Мария Ремарк", "Erich Maria Remarque", "romance", "cry", "slow", "m", 0, 0, "Дружба, любовь и горечь послевоенной Германии."],
+ ["Один день", "One Day", "Дэвид Николс", "David Nicholls", "romance", "cry butter", "friends slow", "l", 0, 2, "Двадцать лет одной дружбы — каждый год в один и тот же день."],
+ ["P.S. Я люблю тебя", "P.S. I Love You", "Сесилия Ахерн", "Cecelia Ahern", "romance", "cry", "slow", "m", 0, 1, "Письма от мужа, которого больше нет, учат её жить заново."],
+ ["Не верю. Не надеюсь. Люблю", "Where Rainbows End", "Сесилия Ахерн", "Cecelia Ahern", "romance", "cry laugh", "friends slow", "m", 0, 1, "Двадцать лет переписки двух лучших друзей, которые всё время разминываются."],
+ ["Один день в декабре", "One Day in December", "Джози Сильвер", "Josie Silver", "romance", "cry butter", "triangle slow", "m", 0, 1, "Увидела его в окно автобуса — а через год он парень лучшей подруги."],
+ ["Спеши любить", "A Walk to Remember", "Николас Спаркс", "Nicholas Sparks", "romance teen", "cry", "slow", "s", 0, 0, "Самый популярный парень школы и тихая дочь пастора."],
+ ["Дорогой Джон", "Dear John", "Николас Спаркс", "Nicholas Sparks", "romance", "cry", "slow", "m", 0, 1, "Солдат и девушка, которая обещала ждать."],
+ ["Последняя песня", "The Last Song", "Николас Спаркс", "Nicholas Sparks", "romance teen", "cry butter", "grumpy", "m", 0, 1, "Лето у отца на побережье, музыка и первая любовь."],
+ ["Где поют раки", "Where the Crawdads Sing", "Делия Оуэнс", "Delia Owens", "romance", "thrill cry", "triangle", "m", 0, 1, "Девочка с болот, расследование убийства и две любви."],
+ ["Завтра, завтра, завтра", "Tomorrow, and Tomorrow, and Tomorrow", "Габриэль Зевин", "Gabrielle Zevin", "romance", "cry", "friends slow", "l", 0, 1, "Тридцать лет дружбы двух создателей видеоигр."],
+ ["Разговоры с друзьями", "Conversations with Friends", "Салли Руни", "Sally Rooney", "romance", "cry", "forbidden triangle", "m", 0, 3, "Студентка-поэтесса и женатый актёр — очень запутанные отношения."],
+ ["Без надежды", "Hopeless", "Колин Гувер", "Colleen Hoover", "romance teen", "cry thrill", "slow", "m", 1, 3, "Встреча с загадочным парнем раскрывает тайну её прошлого. Тяжёлые темы."],
+ ["Напоминание о нём", "Reminders of Him", "Колин Гувер", "Colleen Hoover", "romance", "cry", "forbidden", "m", 0, 2, "Вышла из тюрьмы и хочет вернуть дочь — а против неё весь город."],
+ ["Сделка", "The Deal", "Эль Кеннеди", "Elle Kennedy", "romance", "spicy laugh butter", "fake grumpy", "m", 1, 4, "Отличница помогает хоккеисту с учёбой в обмен на фальшивое свидание."],
+ ["Ошибка", "The Mistake", "Эль Кеннеди", "Elle Kennedy", "romance", "spicy laugh", "enemies", "m", 1, 4, "Хоккеист-ловелас и первокурсница, которая видит его насквозь."],
+ ["Спаси меня", "Save Me", "Мона Кастен", "Mona Kasten", "teen romance", "butter thrill", "enemies forbidden", "m", 0, 2, "Стипендиатка элитной школы и наследник богатой семьи. По книге снят «Колледж Макстон Холл»."],
+ ["Начни сначала", "Begin Again", "Мона Кастен", "Mona Kasten", "romance", "butter cry", "grumpy slow", "m", 0, 3, "Новая квартира и сосед с единственным условием — никаких отношений."],
+ ["После ссоры", "After We Collided", "Анна Тодд", "Anna Todd", "romance teen", "spicy cry", "enemies", "l", 1, 4, "Продолжение «После»: Тесса и Хардин снова не могут ни вместе, ни врозь."],
+ ["Ты", "You", "Каролин Кепнес", "Caroline Kepnes", "dark", "thrill spicy", "forbidden", "m", 1, 3, "История одержимости глазами обаятельного продавца книг. Психологический триллер."],
+ ["Пятьдесят оттенков темнее", "Fifty Shades Darker", "Э. Л. Джеймс", "E. L. James", "dark romance", "spicy", "forbidden", "m", 1, 5, "Продолжение истории Аны и Кристиана."],
+ ["Охотясь на Аделин", "Hunting Adeline", "Х. Д. Карлтон", "H. D. Carlton", "dark", "spicy thrill", "forbidden", "l", 1, 5, "Финал дилогии о Зейде и Аделин. Очень тяжёлые темы — читай предупреждения."],
+ ["Разрушительная ненависть", "Twisted Hate", "Ана Хуан", "Ana Huang", "dark romance", "spicy laugh", "enemies", "m", 1, 4, "Джулс и Джош — враги, которые договорились о «просто сексе»."],
+ ["Разрушительная ложь", "Twisted Lies", "Ана Хуан", "Ana Huang", "dark romance", "spicy thrill", "fake forbidden", "m", 1, 4, "Фиктивные отношения с опасным и загадочным миллиардером."],
+ ["Призрак оперы", "The Phantom of the Opera", "Гастон Леру", "Gaston Leroux", "dark romance", "thrill", "forbidden triangle", "m", 0, 0, "Таинственный гений в подземельях парижской оперы."],
+ ["Интервью с вампиром", "Interview with the Vampire", "Энн Райс", "Anne Rice", "dark", "thrill magic", "forbidden", "m", 1, 2, "Вампир рассказывает журналисту историю своей вечности."],
+ ["Прикосновение тьмы", "A Touch of Darkness", "Скарлетт Сент-Клэр", "Scarlett St. Clair", "romantasy", "spicy magic butter", "enemies forbidden", "m", 1, 4, "Персефона проигрывает пари Аиду — греческие боги в современном мире."],
+ ["Царство проклятых", "Kingdom of the Cursed", "Керри Манискалко", "Kerri Maniscalco", "romantasy dark", "magic spicy", "enemies forbidden", "m", 1, 4, "Эмилия спускается в ад, ко двору принцев греха."],
+ ["Железное пламя", "Iron Flame", "Ребекка Яррос", "Rebecca Yarros", "romantasy", "thrill magic spicy", "forbidden slow", "l", 1, 4, "Продолжение «Четвёртого крыла»: второй год в академии наездников."],
+ ["Королевство гнева и тумана", "A Court of Mist and Fury", "Сара Дж. Маас", "Sarah J. Maas", "romantasy", "magic spicy butter", "slow forbidden", "l", 1, 5, "Вторая книга цикла — и, по мнению фанатов, лучшая."],
+ ["Дом земли и крови", "House of Earth and Blood", "Сара Дж. Маас", "Sarah J. Maas", "romantasy", "thrill magic spicy", "slow grumpy", "l", 1, 3, "Полуфейри расследует убийство подруги в городе ангелов и демонов."],
+ ["Корона полуночи", "Crown of Midnight", "Сара Дж. Маас", "Sarah J. Maas", "romantasy teen", "thrill magic", "triangle", "m", 0, 1, "Селена — королевская убийца, и у неё есть тайны."],
+ ["Наследница огня", "Heir of Fire", "Сара Дж. Маас", "Sarah J. Maas", "romantasy", "magic thrill", "slow", "l", 0, 2, "Селена учится принять свою силу и своё прошлое."],
+ ["Королевство плоти и огня", "A Kingdom of Flesh and Fire", "Дженнифер Ли Арментроут", "Jennifer L. Armentrout", "romantasy", "magic spicy", "enemies fake", "l", 1, 5, "Продолжение «Из крови и пепла»: Поппи и Кастил."],
+ ["Корона из золотых костей", "The Crown of Gilded Bones", "Дженнифер Ли Арментроут", "Jennifer L. Armentrout", "romantasy", "magic spicy thrill", "forbidden", "l", 1, 5, "Третья книга цикла: корона, война и правда о богах."],
+ ["Злой король", "The Wicked King", "Холли Блэк", "Holly Black", "romantasy teen", "magic thrill butter", "enemies forbidden", "m", 0, 1, "Джуд держит в руках корону — и Кардана."],
+ ["Продажное королевство", "Crooked Kingdom", "Ли Бардуго", "Leigh Bardugo", "romantasy teen", "thrill magic", "slow", "l", 0, 0, "Продолжение «Шестёрки воронов»."],
+ ["Алая королева", "Red Queen", "Виктория Авеярд", "Victoria Aveyard", "romantasy teen", "thrill magic", "triangle forbidden", "m", 0, 0, "Девушка с красной кровью и силой, которой у неё не должно быть."],
+ ["Божественные соперники", "Divine Rivals", "Ребекка Росс", "Rebecca Ross", "romantasy", "butter cry magic", "enemies slow", "m", 0, 1, "Два журналиста-соперника, волшебные письма и война богов."],
+ ["Караваль", "Caraval", "Стефани Гарбер", "Stephanie Garber", "romantasy teen", "magic thrill butter", "forbidden", "m", 0, 0, "Волшебная игра, в которой ничему нельзя верить."],
+ ["Однажды разбитое сердце", "Once Upon a Broken Heart", "Стефани Гарбер", "Stephanie Garber", "romantasy teen", "magic butter", "forbidden enemies", "m", 0, 1, "Сделка с Принцем Сердец, чей поцелуй смертелен."],
+ ["Незримая жизнь Адди Ларю", "The Invisible Life of Addie LaRue", "В. Э. Шваб", "V. E. Schwab", "romantasy", "cry magic", "forbidden slow", "l", 0, 1, "Девушка, которую все забывают, — пока кто-то её не запомнил."],
+ ["Город костей", "City of Bones", "Кассандра Клэр", "Cassandra Clare", "romantasy teen", "magic thrill", "forbidden triangle", "m", 0, 0, "Обычная девушка вдруг видит Сумеречных охотников."],
+ ["Академия вампиров", "Vampire Academy", "Райчел Мид", "Richelle Mead", "romantasy teen", "thrill butter", "forbidden", "m", 0, 1, "Стражница, подруга-принцесса и запретный наставник."],
+ ["Дочь дыма и костей", "Daughter of Smoke and Bone", "Лэйни Тейлор", "Laini Taylor", "romantasy teen", "magic cry", "forbidden", "m", 0, 1, "Художница из Праги и ангел, которому нельзя её любить."],
+ ["Разрушь меня", "Shatter Me", "Тахере Мафи", "Tahereh Mafi", "romantasy teen", "thrill butter", "triangle forbidden", "m", 0, 1, "Её прикосновение убивает — и все хотят использовать её как оружие."],
+ ["Падшие", "Fallen", "Лорен Кейт", "Lauren Kate", "romantasy teen", "butter magic", "forbidden", "m", 0, 0, "Исправительная школа и парень, которого она будто знала всегда."],
+ ["Отбор", "The Selection", "Кира Касс", "Kiera Cass", "teen", "butter", "triangle", "m", 0, 0, "Тридцать пять девушек борются за сердце принца."],
+ ["Дневники вампира. Пробуждение", "The Vampire Diaries: The Awakening", "Л. Дж. Смит", "L. J. Smith", "teen romantasy", "butter thrill", "triangle forbidden", "m", 0, 0, "Два брата-вампира и девушка между ними."],
+ ["Сумерки. Новолуние", "New Moon", "Стефани Майер", "Stephenie Meyer", "teen romantasy", "cry butter", "triangle forbidden", "m", 0, 0, "Эдвард уходит — и Белла находит друга в Джейкобе."],
+ ["Голодные игры. И вспыхнет пламя", "Catching Fire", "Сьюзен Коллинз", "Suzanne Collins", "teen", "thrill", "triangle fake", "m", 0, 0, "Китнисс снова на арене — и вся страна следит за её «романом»."],
+ ["Звёздная пыль", "Stardust", "Нил Гейман", "Neil Gaiman", "romantasy", "magic butter", "enemies", "s", 0, 1, "Юноша обещает принести возлюбленной упавшую звезду — а звезда оказывается девушкой."],
+ ["Принцесса-невеста", "The Princess Bride", "Уильям Голдман", "William Goldman", "romantasy romcom", "laugh magic", "forbidden", "m", 0, 0, "Сказка о настоящей любви, пиратах, великанах и мести."],
+ ["Ходячий замок", "Howl's Moving Castle", "Диана Уинн Джонс", "Diana Wynne Jones", "romantasy", "magic laugh", "grumpy enemies", "m", 0, 0, "Заколдованная в старушку Софи нанимается уборщицей к капризному чародею."],
+ ["P.S. Я всё ещё люблю тебя", "P.S. I Still Love You", "Дженни Хан", "Jenny Han", "teen romcom", "butter", "triangle", "m", 0, 0, "Лара Джин и Питер — теперь уже по-настоящему. Но появляется ещё один адресат."],
+ ["В поисках Аляски", "Looking for Alaska", "Джон Грин", "John Green", "teen", "cry", "forbidden", "m", 0, 1, "Пансион, загадочная Аляска и вопрос, как выбраться из лабиринта страданий."],
+ ["Бумажные города", "Paper Towns", "Джон Грин", "John Green", "teen", "thrill butter", "friends", "m", 0, 0, "Соседка исчезает, оставив подсказки, — и он отправляется её искать."],
+ ["Элеанор и Парк", "Eleanor & Park", "Рейнбоу Рауэлл", "Rainbow Rowell", "teen", "cry butter", "slow", "m", 0, 0, "Двое чужаков в школьном автобусе, комиксы и первая любовь."],
+ ["Фанатка", "Fangirl", "Рейнбоу Рауэлл", "Rainbow Rowell", "teen romcom", "laugh butter", "grumpy slow", "m", 0, 1, "Первокурсница пишет фанфики и боится всего на свете."],
+ ["Саймон и программа Homo sapiens", "Simon vs. the Homo Sapiens Agenda", "Бекки Альберталли", "Becky Albertalli", "teen romcom", "laugh butter", "slow", "m", 0, 0, "Тайная переписка с анонимным одноклассником."],
+ ["Весь этот мир", "Everything, Everything", "Никола Юн", "Nicola Yoon", "teen", "butter cry", "forbidden", "s", 0, 0, "Ей нельзя выходить из дома — но в доме напротив поселился он."],
+ ["Солнце тоже звезда", "The Sun Is Also a Star", "Никола Юн", "Nicola Yoon", "teen", "butter cry", "forbidden", "m", 0, 0, "Один день в Нью-Йорке, чтобы влюбиться до депортации."],
+ ["Хорошо быть тихоней", "The Perks of Being a Wallflower", "Стивен Чбоски", "Stephen Chbosky", "teen", "cry", "friends", "s", 0, 1, "Письма застенчивого подростка о дружбе, музыке и первой любви."],
+ ["Я подарю тебе солнце", "I'll Give You the Sun", "Дженди Нельсон", "Jandy Nelson", "teen", "cry butter", "forbidden", "m", 0, 1, "Близнецы, искусство и тайны, которые их разделили."],
+ ["Один из нас лжёт", "One of Us Is Lying", "Карен Макманус", "Karen M. McManus", "teen", "thrill", "forbidden", "m", 0, 0, "Пятеро в кабинете для наказанных — и один из них умирает."],
+ ["Дивергент", "Divergent", "Вероника Рот", "Veronica Roth", "teen", "thrill", "grumpy forbidden", "m", 0, 1, "Мир фракций и девушка, которая никуда не вписывается."],
+ ["Будка поцелуев", "The Kissing Booth", "Бет Риклз", "Beth Reekles", "teen romcom", "laugh butter", "forbidden friends", "m", 0, 1, "Влюбилась в брата лучшего друга — главное правило нарушено."]
+].map(([t,o,a,ea,g,m,tr,s,x,p,d],i)=>({id:String(i),t,o,a,ea,g:g.split(' '),m:m.split(' '),tr:tr.split(' '),s,x,p,d}));
+const EN_AUTHOR = Object.fromEntries(B.map(b=>[b.o,b.ea]));
+
+const QS = [
+ {k:'genre',q:'Что хочется почитать?',h:'Выбери жанр',o:[
+  ['romcom','Ромком','смешно и романтично'],['romantasy','Романтическое фэнтези','драконы, фейри и любовь'],
+  ['romance','Любовный роман','чувства и драма'],['dark','Дарк романс','тёмное и запретное, 18+'],
+  ['teen','Тинлит','подростки, первая любовь'],['any','Любой','удиви меня']]},
+ {k:'mood',q:'Какое настроение?',h:'Чего ждёшь от книги',o:[
+  ['laugh','Посмеяться','лёгкость и юмор'],['butter','Бабочки в животе','чтобы сердце замирало'],
+  ['cry','Поплакать','разбей мне сердце'],['spicy','Погорячее','с острыми сценами'],
+  ['thrill','Напряжение и тайны','не оторваться до утра'],['magic','Магия и приключения','другие миры'],['any','Неважно','любое']]},
+ {k:'trope',q:'Любимый троп?',h:'Тот самый сюжет, который не надоедает',o:[
+  ['enemies','Враги → возлюбленные','от ненависти до любви'],['fake','Фейковые отношения','притворяемся парой'],
+  ['friends','Друзья → возлюбленные','всегда были рядом'],['grumpy','Ворчун × солнышко','он хмурый, она сияет'],
+  ['forbidden','Запретная любовь','нельзя, но очень хочется'],['slow','Слоуберн','мучительно медленно'],['any','Любой','без разницы']]},
+ {k:'spice',q:'Насколько откровенно?',h:'Шкала перчиков — от нежных поцелуев до 18+',o:[
+  ['0','Нежно','только поцелуи · 0–1 перчик'],['2','Немного остроты','до 3 перчиков'],
+  ['4','Погорячее','3–5 перчиков, 18+'],['any','Неважно','любая']]},
+ {k:'lang',q:'На каком языке читаешь?',h:'Не все книги переведены — могу искать и в оригинале',o:[
+  ['ru','На русском','только переводы и русские книги'],['en','На английском','в оригинале'],['any','На любом','покажу всё']]},
+ {k:'size',q:'Сколько времени на чтение?',h:'Подберу подходящий объём',o:[
+  ['s','На пару вечеров','тонкая книга'],['m','Обычная книга','на неделю-другую'],
+  ['l','Толстый том','люблю погружаться надолго'],['any','Неважно','главное — интересно']]}
+];
+
+const $ = id => document.getElementById(id);
+const quiz = $('quiz');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hue = s => [...s].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
+const PASTEL=['#e8dccb','#cddff3','#d6c2a6','#f3ece3','#a9c6e6','#c9ae8c','#faf3cf','#eadbd2','#dfe8d8','#b9cfe9'];
+const coverBg = b => {const h=hue(b.t);return `linear-gradient(160deg,${PASTEL[h%PASTEL.length]},${PASTEL[(h+3)%PASTEL.length]})`};
+
+/* === Книги из Google Books (поиск в моменте) === */
+const tryJSON = url => fetch(url).then(r=>r.ok?r.json():null).catch(()=>null);
+const EXT = {};   // найденные онлайн книги: id → книга
+const stripTags = t => String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const clip = (t,n) => t.length>n ? t.slice(0,n).replace(/\s+\S*$/,'')+'…' : t;
+const sizeOf = p => !p ? 'm' : p<250 ? 's' : p>500 ? 'l' : 'm';
+const extBook = (id,m) => ({id, t:m.t, a:m.a||'Автор неизвестен', o:m.o||'', ea:'', g:[], m:[], tr:[], s:sizeOf(m.pages), x:m.x?1:0, p:null, d:m.d||'', img:m.img||'', pages:m.pages||0, year:m.year||'', lang:m.lang||'', cats:m.cats||'', ext:1});
+const gbItem = it => { const v=it.volumeInfo||{}; const il=v.imageLinks||{};
+  const m={t:v.title+(v.subtitle&&v.title.length<40?'. '+v.subtitle:''), a:(v.authors||[]).join(', '), img:(il.thumbnail||il.smallThumbnail||'').replace('http://','https://').replace('&edge=curl',''),
+    pages:v.pageCount||0, d:clip(stripTags(v.description),260), full:stripTags(v.description).toLowerCase(), x:v.maturityRating==='MATURE', year:(v.publishedDate||'').slice(0,4), lang:v.language||'', cats:(v.categories||[]).join(' ').toLowerCase()};
+  const b=extBook('g:'+it.id,m); b.full=m.full; b.lang=(m.lang||'').slice(0,2); b.cats=m.cats; EXT[b.id]=b; return b; };
+async function gbSearch(q,{n=20,ru=false,start=0}={}){
+  const j = await tryJSON('https://www.googleapis.com/books/v1/volumes?printType=books&maxResults='+n+'&startIndex='+start+(ru?'&langRestrict=ru':'')+'&q='+encodeURIComponent(q));
+  if(!j) return null;
+  return (j.items||[]).filter(it=>it.volumeInfo&&it.volumeInfo.title).map(gbItem);
+}
+const olItem = d => { const lg=d.language||[];
+  const m={t:d.title, a:(d.author_name||[]).slice(0,2).join(', '), img:d.cover_i?'https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg':'', pages:d.number_of_pages_median||0, d:'', x:false, year:d.first_publish_year?String(d.first_publish_year):'', lang:lg.includes('rus')&&!lg.includes('eng')?'ru':lg.includes('eng')?'en':(lg[0]||'').slice(0,2)};
+  const b=extBook('o:'+String(d.key||'').replace('/works/',''),m); b.full=(d.subject||[]).slice(0,60).join(' ').toLowerCase(); b.cats=''; EXT[b.id]=b; return b; };
+async function olSearch(q,{n=20}={}){
+  const j = await tryJSON('https://openlibrary.org/search.json?limit='+n+'&fields=key,title,author_name,cover_i,number_of_pages_median,first_publish_year,language,subject&q='+encodeURIComponent(q));
+  if(!j) return null;
+  return (j.docs||[]).filter(d=>d.title&&d.key).map(olItem);
+}
+const LANG_LABEL={ru:'на русском',en:'на английском'};
+const metaOf = b => ({t:b.t, a:b.a, img:b.img, pages:b.pages, d:b.d, x:b.x, year:b.year, lang:b.lang||'', cats:(b.cats||'').slice(0,120)});
+const bookById = id => id==null ? null : /^\d+$/.test(id) ? B[+id] : (EXT[id] || (shelf[id]&&shelf[id].b ? (EXT[id]=extBook(id,shelf[id].b)) : null));
+
+/* === Связь с сервером (функция в Yandex Cloud) === */
+let SESSION=''; try{ SESSION=localStorage.getItem('sess')||''; }catch(e){}
+const setSession = t => { SESSION=t||''; try{ t?localStorage.setItem('sess',t):localStorage.removeItem('sess'); }catch(e){} };
+async function api(action,p={}){
+  try{
+    const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token:SESSION||undefined,...p})});
+    return await r.json().catch(()=>({ok:false,error:'server'}));
+  }catch(e){ return {ok:false,error:'network'}; }
+}
+
+/* === Общая база книг читателей (таблица books в YDB) === */
+async function shareBook(m){
+  if(!user || !sb || !m || !norm(m.t)) return;
+  await api('addBook',{title:String(m.t).slice(0,160), author:String(m.a||'').slice(0,120), pages:m.pages||0});
+}
+async function searchOwn(q){
+  if(!sb) return [];
+  const r=await api('searchBooks',{q:String(q).slice(0,60)});
+  if(!r.ok) return [];
+  return (r.books||[]).map(x=>{ const b=extBook('b:'+x.id,{t:x.title,a:x.author,pages:x.pages||0}); b.own=1; EXT[b.id]=b; return b; });
+}
+
+/* Полка хранится в аккаунте: { id: { r: оценка, q: [цитаты], n: [рецензии/комментарии], f: формат, d: дата } } */
+let shelf = {}, user = null, sb = null, authState = 'loading', authMode = 'in';
+let profile = {pub:false, name:''}, noShareCols = false, sbResolve; const sbReady = new Promise(r=>sbResolve=r);
+let read = new Set();
+let saveT;
+/* === ДАННЫЕ ВЛАДЕЛЬЦА ДЛЯ ДОКУМЕНТОВ: заполни перед запуском регистрации === */
+const OWNER = {
+  name:  'Брылева Анастасия Вячеславовна',
+  nameDat: 'Брылевой Анастасии Вячеславовне',   // ФИО в дательном падеже (кому): для текста согласия          // например: Иванова Анастасия Сергеевна
+  inn:   '222311651720',                      // ИНН самозанятой
+  email: 'chtopochitat.blog@yandex.ru',      // куда писать по вопросам данных
+  storage: 'Yandex Cloud (ООО «Яндекс.Облако»), центры обработки данных в России', // где хранятся данные пользователей
+  date:  '29.11.2026'                  // дата редакции документов
+};
+const GUEST_LIMIT = 15;   // сколько книг можно добавить без регистрации
+let showAuth = false;
+const loadGuest = ()=>{ try{ return JSON.parse(localStorage.getItem('shelf')||'null')||{}; }catch(e){ return {}; } };
+const syncRead = ()=>{
+  read = new Set(Object.keys(shelf));
+  const c=document.getElementById('shelfCount'); if(c) c.textContent = read.size || '';
+};
+const saveRead = ()=>{
+  syncRead();
+  if(!user){ try{ localStorage.setItem('shelf',JSON.stringify(shelf)); }catch(e){} return; }
+  if(!sb) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(async ()=>{
+    const r = await api('saveShelf',{data:shelf, is_public:profile.pub, name:profile.name||''});
+    if(!r.ok){ if(r.error==='auth'){ snack('Сессия закончилась — войди снова'); signOutLocal(); } else snack(r.error==='too_big'?'Полка слишком большая для сохранения':'Не получилось сохранить — проверь интернет'); }
+  }, 500);
+};
+const FMT={paper:'Бумажная',ebook:'Электронная',audio:'Аудио'};
+let curFmt='paper';
+let curSt='read';
+function needAccount(){
+  showAuth=true; authMode='up';
+  if(location.hash!=='#shelf') location.hash='shelf'; else route();
+  setTimeout(()=>authCard.scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+const addBook = (id,f,st) => { id=String(id); if(shelf[id]) return true;
+  if(!user && Object.keys(shelf).length>=GUEST_LIMIT){ needAccount(); snack('Без регистрации можно добавить до '+GUEST_LIMIT+' книг'); return false; }
+  const b=bookById(id);
+  shelf[id]={r:0,q:[],n:[],d:Date.now(),f:f||curFmt,s:st||curSt};
+  if(b&&b.ext){ shelf[id].b=metaOf(b); if(b.pages) shelf[id].pt=b.pages; } return true; };
+
+let step=0, ans={}, ranked=[], shown=3;
+
+$('blogLink').href='https://t.me/'+BLOG_HANDLE;
+$('blogLink').textContent='@'+BLOG_HANDLE;
+$('kick').innerHTML='книжный блог <a href="https://t.me/'+BLOG_HANDLE+'" target="_blank" rel="noopener" style="color:inherit">@'+BLOG_HANDLE+'</a>';
+
+/* Иллюстрации в шапке: пустая строка — показывать нарисованный коллаж со стопкой книг */
+const HERO = { quiz:'hero-podborka.jpg', shelf:'hero-podborka.jpg' };
+function setHero(page){ const src=HERO[page], im=$('heroImg'); im.hidden=!src; $('still').hidden=!!src;
+  if(src && !im.getAttribute('src').endsWith(src)){ im.removeAttribute('srcset'); im.src=src; } }
+const PICKS=[0,9,24,17,30,3,22];
+const drawSpines = (list,cap) => {
+  let top = list.slice(0,7);
+  if(top.length<5){ const ids=new Set(top.map(b=>b.id)); top=[...top, ...PICKS.map(i=>B[i]).filter(b=>!ids.has(b.id)).slice(0,5-top.length).map(b=>({...b,ghost:1}))]; }
+  $('shelf').innerHTML = top.map((b,i)=>{
+    const h=hue(b.t), w=68+(hue(b.a)%28), off=((h%5)-2)*6;
+    return `<div class="hb" style="width:${w}%;margin-left:${off}px;background:${PASTEL[(h+i)%PASTEL.length]};${b.ghost?'opacity:.35;':''}animation-delay:${(top.length-i)*60}ms"><span>${esc(b.t)}</span><small>${esc(b.a.split(' ').pop())}</small></div>`;
+  }).join('');
+};
+drawSpines(PICKS.map(i=>B[i]));
+
+const PEP='<path d="M15.5 3.2c.4 1.3-.1 2.3-1.2 2.8 2.8.6 4.6 3 4.3 6.4-.4 4.6-4.6 8.4-10.4 8.4-1.6 0-2.9-.3-3.7-.8 4.4-.9 7.6-3.9 8.1-8.2.2-2-.4-3.4-1.4-4.3.8-.6 1.6-1.4 2.2-2.5.6-1.1 1.3-1.5 2.1-1.8z"/>';
+const peppers = p => `<span class="pep" title="Откровенность: ${p} из 5" aria-label="Откровенность ${p} из 5">${[1,2,3,4,5].map(n=>`<svg viewBox="0 0 24 24" class="${n<=p?'on':''}">${PEP}</svg>`).join('')}</span>`;
+const STATUS={want:'Хочу прочитать',reading:'Читаю',read:'Прочитано'};
+const stOf = e => e.s || 'read';
+const stepsBar = () => `<div class="steps" aria-hidden="true">${[...QS,0].map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+
+function renderQ(){
+  const Q=QS[step];
+  quiz.innerHTML = `${stepsBar()}<div class="anim">
+   <h2 class="q">${Q.q}</h2><p class="hint">Вопрос ${step+1} из ${QS.length} · ${Q.h}</p>
+   <div class="opts">${Q.o.map(([v,l,s])=>`<button class="opt${ans[Q.k]===v?' sel':''}" data-v="${v}"><b>${l}</b><small>${s}</small></button>`).join('')}</div>
+   <div class="nav"><button class="btn" id="back"${step?'':' hidden'}>← Назад</button></div></div>`;
+}
+
+function rank(){
+  const list = B.filter(b=>!read.has(b.id)).map(b=>{
+    let sc=Math.random()*0.9;
+    if(ans.genre!=='any') sc += b.g.includes(ans.genre) ? (b.g[0]===ans.genre?5:4) : -3;
+    if(ans.mood!=='any') sc += b.m.includes(ans.mood) ? (b.m[0]===ans.mood?3.5:2.5) : 0;
+    if(ans.trope!=='any') sc += b.tr.includes(ans.trope) ? (b.tr[0]===ans.trope?3:2) : 0;
+    if(ans.spice && ans.spice!=='any'){ const v=+ans.spice;
+      sc += v===0 ? (b.p<=1?1.5:-8) : v===2 ? (b.p<=3?(b.p>=2?2:1):-8) : (b.p>=3?2.5:-5); }
+    if(ans.size!=='any') sc += b.s===ans.size ? 1.5 : (Math.abs('sml'.indexOf(b.s)-'sml'.indexOf(ans.size))>1 ? -1.5 : 0);
+    return {b,sc};
+  });
+  return list.sort((x,y)=>y.sc-x.sc).map(x=>x.b);
+}
+
+/* Подборка в моменте: ищем в Google Books по ответам и ранжируем по описанию */
+const GQ={romcom:'романтическая комедия',romantasy:'любовное фэнтези',romance:'любовный роман',dark:'дарк романс',teen:'подростковый роман о любви',any:'любовный роман'};
+const TQ={enemies:'от ненависти до любви',fake:'фиктивные отношения',friends:'друзья детства любовь',grumpy:'',forbidden:'запретная любовь',slow:'',triangle:'любовный треугольник',any:''};
+const MQ={laugh:'юмор',butter:'',cry:'драма',spicy:'страсть',thrill:'тайна',magic:'магия',any:''};
+const MK={laugh:['смешн','юмор','комед','забавн','ирони'],butter:['любов','чувств','сердц','поцелу','влюб'],cry:['слез','трагед','боль','утрат','потер','горе'],spicy:['страст','желан','соблазн','искуш'],thrill:['тайн','убийств','опасн','загадк','секрет','расслед'],magic:['маги','дракон','фейри','фэйри','ведьм','королевств','вампир','колдов','бог']};
+const TK={enemies:['ненавист','враг','соперни','терпеть не'],fake:['фиктив','притвор','фальшив','контракт','сделк'],friends:['лучш друг','друг детства','друзья','дружб'],grumpy:['ворчлив','холодн','угрюм','высокомер'],forbidden:['запрет','нельзя','недопуст'],slow:['постепенн','медленн'],triangle:['треугольник','двое','между двумя']};
+const TROPE_LABEL={enemies:'враги → возлюбленные',fake:'фиктивные отношения',friends:'друзья → возлюбленные',grumpy:'ворчун × солнышко',forbidden:'запретная любовь',slow:'слоуберн',triangle:'любовный треугольник'};
+let liveMode=false, liveNote='';
+const GQ_EN={romcom:'romantic comedy',romantasy:'romantasy fantasy romance',romance:'contemporary romance',dark:'dark romance',teen:'young adult romance',any:'romance novel'};
+const TQ_EN={enemies:'enemies to lovers',fake:'fake dating',friends:'friends to lovers',grumpy:'grumpy sunshine',forbidden:'forbidden love',slow:'slow burn',triangle:'love triangle',any:''};
+const MQ_EN={laugh:'funny',butter:'',cry:'emotional',spicy:'steamy',thrill:'mystery',magic:'magic',any:''};
+const MK_EN={laugh:['funny','humor','humour','comedy','witty'],butter:['love','heart','romance','kiss'],cry:['heartbreak','grief','loss','tragic','tears'],spicy:['steamy','spicy','passion','desire','erotic'],thrill:['mystery','murder','secret','danger','thriller'],magic:['magic','dragon','fae','fairy','witch','vampire','kingdom','gods']};
+const TK_EN={enemies:['enemies to lovers','enemies','rival','hate'],fake:['fake dating','fake relationship','pretend','contract'],friends:['friends to lovers','best friend','childhood friend'],grumpy:['grumpy','sunshine','cold'],forbidden:['forbidden','off-limits'],slow:['slow burn','slow-burn'],triangle:['love triangle','triangle']};
+async function liveRank(){
+  const L=ans.lang||'ru', jobs=[];
+  if(L!=='en'){ const g=GQ[ans.genre]||GQ.any;
+    [[g,TQ[ans.trope]||''].join(' ').trim(), [g,MQ[ans.mood]||''].join(' ').trim(), g].forEach((q,i)=>jobs.push(gbSearch(q,{n:40,ru:true}).then(r=>({r,w:3-i,lg:'ru'})))); }
+  if(L!=='ru'){ const g=GQ_EN[ans.genre]||GQ_EN.any, t=TQ_EN[ans.trope]||'', m=MQ_EN[ans.mood]||'';
+    const q1=[g,t].join(' ').trim(), q2=[g,m].join(' ').trim();
+    jobs.push(gbSearch(q1,{n:40}).then(r=>({r,w:3,lg:'en'})), gbSearch(q2,{n:30}).then(r=>({r,w:2,lg:'en'})), olSearch(q1,{n:30}).then(r=>({r,w:3,lg:'en'})), olSearch(t||g,{n:30}).then(r=>({r,w:2,lg:'en'}))); }
+  const res = await Promise.all(jobs);
+  if(res.every(x=>x.r===null)) return null;
+  const shelfTitles=new Set(Object.keys(shelf).map(k=>{const b=bookById(k);return b?norm(b.t):''}));
+  const seen=new Map();
+  for(const {r,w,lg} of res) for(const b of (r||[])){
+    const key=norm(b.t).split(' ').slice(0,4).join(' ');
+    if(!key || shelfTitles.has(norm(b.t)) || read.has(b.id)) continue;
+    if(!b.full || b.full.length<30) continue;
+    if(!b.lang) b.lang=lg;
+    if(L==='ru' && b.lang!=='ru') continue;
+    if(L==='en' && b.lang!=='en') continue;
+    if(/учебн|пособ|сборник|журнал|хрестомат|словар|справочн|study guide|summary|analysis|criticism|anthology/i.test(b.t+' '+(b.cats||''))) continue;
+    const prev=seen.get(key); if(prev){ prev.sc+=w; if(!prev.b.img&&b.img) prev.b.img=b.img; if(!prev.b.d&&b.d) prev.b.d=b.d; continue; }
+    const en=b.lang==='en', mk=en?MK_EN:MK, tk=en?TK_EN:TK;
+    let sc=w + (b.img?2:0) + (b.d?1:0) + Math.random()*0.8; const hits=[];
+    if(ans.mood&&ans.mood!=='any'){ const n=mk[ans.mood].filter(k=>b.full.includes(k)).length; sc+=Math.min(n,3)*1.2; }
+    if(ans.trope&&ans.trope!=='any'){ const n=tk[ans.trope].filter(k=>b.full.includes(k)).length; if(n){ sc+=2+n; hits.push(TROPE_LABEL[ans.trope]); } }
+    const spicyN=mk.spicy.filter(k=>b.full.includes(k)).length;
+    if(ans.spice==='0'){ if(b.x) continue; sc-=spicyN*1.5; }
+    if(ans.spice==='4'){ sc+= (b.x?3:0)+spicyN; }
+    if(ans.size&&ans.size!=='any'&&b.pages){ sc+= b.s===ans.size?1.5:-1; }
+    b.hits=hits; seen.set(key,{b,sc});
+  }
+  return [...seen.values()].sort((x,y)=>y.sc-x.sc).map(x=>x.b);
+}
+async function finishQuiz(){
+  quiz.innerHTML = `${stepsBar()}<div class="res anim"><h2>Ищу книги…</h2><p class="hint">Смотрю, что есть прямо сейчас, — это займёт пару секунд.</p></div>`;
+  let live=null; liveNote=''; try{ live=await liveRank(); }catch(e){ live=null; }
+  if((!live||live.length<3) && ans.lang==='ru'){ const keep=ans.lang; ans.lang='any'; try{ const more=await liveRank(); if(more&&more.length>=3){ live=more; liveNote='На русском нашлось мало — добавила книги в оригинале.'; } }catch(e){} ans.lang=keep; }
+  if(live && live.length>=3){ ranked=live; liveMode=true; liveNote=liveNote||'Книги найдены прямо сейчас в Google Books и Open Library.'; }
+  else { ranked=rank(); liveMode=false; liveNote='Онлайн-поиск сейчас недоступен — показываю книги из запасного каталога.'; }
+  shown=3; renderRes();
+}
+
+function bookCard(b){
+  return `<article class="book anim">
+   <div class="cover" data-cover="${b.id}" style="background:${coverBg(b)}"><strong>${esc(b.t)}</strong><em>${esc(b.a)}</em></div>
+   <div><h3>${esc(b.t)}${b.x?' <span class="adult">18+</span>':''}</h3><p class="au">${esc(b.a)}${b.o?` · <i>${esc(b.o)}</i>`:''}${b.year?' · '+esc(b.year):''}</p>${b.p!=null?peppers(b.p):''}<p style="margin:6px 0 0">${esc(b.d||(b.ext?'':'Описания пока нет.'))}</p>
+   <div class="tags">${b.g.map(g=>`<span>${GENRES[g]}</span>`).join('')}${b.tr.map(t=>`<span class="tr">${TROPES[t]}</span>`).join('')}${b.ext&&LANG_LABEL[b.lang]?`<span>${LANG_LABEL[b.lang]}</span>`:''}${(b.hits||[]).map(t=>`<span class="tr">${esc(t)}</span>`).join('')}<span>${b.pages?b.pages+' стр.':SIZES[b.s]}</span></div>
+   <div class="twobtn"><button class="mini" data-want="${b.id}">+ Хочу прочитать</button><button class="read" data-read="${b.id}">Уже читала — покажи другую</button></div></div></article>`;
+}
+
+
+/* === Обложки: Google Books (русские издания) → Open Library (оригинал) → нарисованная обложка === */
+let coverCache = {};
+try{coverCache = JSON.parse(localStorage.getItem('covers')||'{}')}catch(e){}
+const saveCovers = ()=>{try{localStorage.setItem('covers',JSON.stringify(coverCache))}catch(e){}};
+async function findCover(b){
+  if(b.img) return b.img;
+  if(b.id in coverCache) return coverCache[b.id];
+  let url = '';
+  const g = await tryJSON('https://www.googleapis.com/books/v1/volumes?maxResults=1&printType=books&q='+encodeURIComponent('intitle:'+b.t+' inauthor:'+b.a.split(' ').pop()));
+  const il = g?.items?.[0]?.volumeInfo?.imageLinks;
+  if(il) url = (il.thumbnail||il.smallThumbnail||'').replace('http://','https://').replace('&edge=curl','');
+  if(!url){
+    const o = await tryJSON('https://openlibrary.org/search.json?limit=1&fields=cover_i&title='+encodeURIComponent(b.o)+'&author='+encodeURIComponent(EN_AUTHOR[b.o]||''));
+    const id = o?.docs?.[0]?.cover_i;
+    if(id) url = 'https://covers.openlibrary.org/b/id/'+id+'-M.jpg';
+  }
+  if(g!==null || url){coverCache[b.id]=url; saveCovers();}
+  return url;
+}
+function loadCovers(root=quiz){
+  root.querySelectorAll('[data-cover]').forEach(async el=>{
+    if(el.querySelector('img')) return;
+    const bk = bookById(el.dataset.cover); if(!bk) return; const url = await findCover(bk);
+    if(!url || !/^https:\/\//.test(url)) return;
+    const img = new Image();
+    img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+    img.onload = ()=>{ if(img.naturalWidth>10) img.classList.add('ok'); else img.remove(); };
+    img.onerror = ()=>img.remove();
+    img.src = url;
+    el.appendChild(img);
+  });
+}
+
+function renderRes(){
+  const list = ranked.slice(0,shown);
+  const pick = [ans.genre!=='any'&&GENRES[ans.genre],ans.mood!=='any'&&MOODS[ans.mood],ans.trope!=='any'&&TROPES[ans.trope],ans.spice&&ans.spice!=='any'&&({0:'нежно',2:'немного остроты',4:'погорячее'})[ans.spice],ans.lang&&ans.lang!=='any'&&LANG_LABEL[ans.lang]].filter(Boolean).join(' · ') || 'на любой вкус';
+  quiz.innerHTML = `${stepsBar()}<div class="res anim">
+   <h2>Твоя подборка</h2><p class="hint">${esc(pick)}</p><p class="hint" style="margin-top:-16px">${esc(liveNote)}</p>
+   ${list.some(b=>b.x)?'<p class="hint">Книги с меткой 18+ содержат откровенные сцены, а в дарк романсе бывают тяжёлые темы — перед чтением загляни в предупреждения о содержании.</p>':''}<div class="books">${list.length?list.map(bookCard).join(''):'<p class="empty">Похоже, всё подходящее уже стоит у тебя на полке! Попробуй другие ответы.</p>'}</div>
+   <div class="nav">
+    <button class="btn" id="restart">Пройти заново</button>
+    <span style="display:flex;gap:10px;flex-wrap:wrap">
+     <a class="btn" href="#shelf">${user?'Моя полка ('+read.size+')':'Моя полка'}</a>
+     <button class="btn" id="copy">Скопировать список</button>
+     ${shown<ranked.length?'<button class="btn main" id="more">Ещё варианты</button>':''}
+    </span>
+   </div><p class="toast" id="toast"></p></div>`;
+  loadCovers();
+}
+
+quiz.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o){ans[QS[step].k]=o.dataset.v;step++;
+    if(step>=QS.length){finishQuiz()}else renderQ();return}
+  const r=e.target.closest('[data-read],[data-want]');
+  if(r){ const want='want' in r.dataset; if(!addBook(r.dataset.read||r.dataset.want,'paper',want?'want':'read')) return;
+    saveRead();ranked=ranked.filter(x=>!read.has(x.id));renderRes();snack(want?'Добавлено в «Хочу прочитать»':'Отмечено как прочитанное');return}
+  const id=e.target.id;
+  if(id==='back'){step--;renderQ()}
+  if(id==='restart'){step=0;ans={};renderQ()}
+  if(id==='more'){shown+=3;renderRes();quiz.querySelectorAll('.book')[shown-3]?.scrollIntoView({behavior:'smooth',block:'start'})}
+  if(id==='copy'){
+    const txt='Что почитать — подборка от @'+BLOG_HANDLE+':\n'+ranked.slice(0,shown).map((b,i)=>`${i+1}. «${b.t}» — ${b.a}`).join('\n');
+    const t=$('toast');
+    navigator.clipboard.writeText(txt).then(()=>t.textContent='Скопировано! Можно вставить в сторис или пост.',()=>t.textContent='Не получилось скопировать — выдели текст вручную.');
+  }
+});
+
+/* === Моя полка: фото → распознавание корешков (Tesseract.js) → совпадения с каталогом === */
+const statusEl=$('status'), bar=$('bar'), barFill=$('barFill'), found=$('found');
+const norm = t => String(t).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+const STOP = new Set('the and of a to all in on with for и в на с по из не как от до за'.split(' '));
+const keyWords = t => norm(t).split(' ').filter(w=>w.length>=3 && !STOP.has(w));
+const has = (text,w) => text.includes(' '+w.slice(0,Math.min(w.length,6)));
+function matchBooks(raw){
+  const text=' '+norm(raw).replace(/\s+/g,' ')+' ';
+  return B.map(b=>{
+    let best=0, len=1;
+    for(const t of [b.t,b.o]){
+      const ws=keyWords(t); if(!ws.length) continue;
+      const hit=ws.filter(w=>has(text,w)).length/ws.length;
+      if(hit>best){best=hit; len=ws.length;}
+    }
+    const sur=[b.a,EN_AUTHOR[b.o]||''].map(a=>keyWords(a).pop()).filter(Boolean);
+    const surHit=sur.some(w=>w.length>=4&&has(text,w));
+    const one=keyWords(b.t).length<2;
+    const score = best + (surHit?0.5:0);
+    const ok = one ? (best===1 && (surHit || keyWords(b.t)[0].length>=6)) : (best>=0.99 || (best>=0.66 && (surHit || len>=3)) || (best>=0.5 && surHit && len>=3));
+    return {b,score,ok};
+  }).filter(x=>x.ok).sort((a,c)=>c.score-a.score).map(x=>x.b);
+}
+function canvasFrom(img,rot){
+  const k=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+  const w=Math.round(img.naturalWidth*k), h=Math.round(img.naturalHeight*k);
+  const c=document.createElement('canvas'); const r=rot%180!==0;
+  c.width=r?h:w; c.height=r?w:h;
+  const x=c.getContext('2d'); x.translate(c.width/2,c.height/2); x.rotate(rot*Math.PI/180);
+  x.filter='grayscale(1) contrast(1.4)'; x.drawImage(img,-w/2,-h/2,w,h); return c;
+}
+let tessP=null, total=3, scanFmt='paper';
+const loadTess=()=>tessP||(tessP=new Promise((ok,no)=>{
+  if(window.Tesseract) return ok();
+  const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  sc.onload=ok; sc.onerror=()=>{tessP=null;no(new Error('load'))}; document.head.appendChild(sc);
+}));
+async function scan(files,mode){
+  found.innerHTML=''; bar.hidden=false; barFill.style.width='3%';
+  const img=$('preview'); img.src=URL.createObjectURL(files[0]); img.hidden=false;
+  await img.decode().catch(()=>{});
+  scanFmt = mode==='shots' ? 'ebook' : 'paper';
+  let worker;
+  try{
+    statusEl.textContent='Загружаю распознавание текста… (первый раз может занять минуту)';
+    await loadTess();
+    let pass=0;
+    worker=await Tesseract.createWorker(['rus','eng'],1,{logger:m=>{if(m.status==='recognizing text') barFill.style.width=Math.round(((pass+m.progress)/total)*100)+'%'}});
+    let text='';
+    const jobs=[];
+    if(mode==='shots'){ for(const f of files) jobs.push([f,0,'скриншот '+(jobs.length+1)+' из '+files.length]); }
+    else jobs.push([files[0],90,'корешки снизу вверх'],[files[0],-90,'корешки сверху вниз'],[files[0],0,'обложки']);
+    total=jobs.length;
+    for(const [f,rot,label] of jobs){
+      statusEl.textContent='Читаю '+label+'…';
+      const im=new Image(); im.src=URL.createObjectURL(f); await im.decode().catch(()=>{});
+      const {data}=await worker.recognize(canvasFrom(im,rot)); text+=' '+data.text; pass++;
+    }
+    barFill.style.width='100%';
+    statusEl.textContent='Ищу найденные названия…';
+    let res=matchBooks(text).filter(b=>!read.has(b.id));
+    const otext=' '+norm(text).replace(/\s+/g,' ')+' ';
+    const lines=[...new Set(text.split('\n').map(l=>l.replace(/[^A-Za-zА-Яа-яЁё0-9 ]+/g,' ').replace(/\s+/g,' ').trim()).filter(l=>l.length>=6 && /[A-Za-zА-Яа-яЁё]{3}/.test(l)))].slice(0,14);
+    const online=(await Promise.all([...lines.map(l=>gbSearch(l,{n:3})),...lines.slice(0,8).map(l=>olSearch(l,{n:3}))])).flat().filter(Boolean);
+    const titles=new Set(res.map(b=>norm(b.t)));
+    for(const b of online){ const ws=keyWords(b.t); if(!ws.length||read.has(b.id)) continue;
+      const hit=ws.filter(w=>has(otext,w)).length/ws.length; const sur=keyWords(b.a).pop();
+      if((hit>=0.99 && (ws.length>=2||ws[0].length>=6)) || (hit>=0.6 && sur && has(otext,sur))){ const k=norm(b.t); if(!titles.has(k)){ titles.add(k); res.push(b); } } }
+    const foundN=res.map(b=>norm(b.t)), JUNK=/^(эксмо|аст|азбука|махаон|издательств|роман|серия|книга|том|isbn|www|http|penguin|bloom|harper|vintage)/i;
+    const left=lines.filter(l=>{ const n=norm(l); return n.length>=4 && n.split(' ').length<=9 && !JUNK.test(n) && !foundN.some(t=>n.includes(t)||t.includes(n)); }).slice(0,10);
+    if(!res.length && !left.length){statusEl.textContent='Ничего не получилось прочитать. Попробуй фото ближе, при хорошем свете, или скриншот покрупнее — или добавь книги вручную.';return}
+    statusEl.textContent = res.length ? 'Нашла книг: '+res.length+'. Сними галочки с ошибок и добавь.' : 'Знакомых книг не нашлось, но я прочитала надписи ниже.';
+    found.innerHTML=(res.length?res.map(b=>`<label class="row"><input type="checkbox" checked value="${b.id}"><span><b>${esc(b.t)}</b><br><small>${esc(b.a)}</small></span></label>`).join('')+
+      '<button class="btn main" id="addFound">Добавить на полку</button>':'')+
+      (left.length?`<div class="unk"><p class="status">Не узнала эти надписи. Если среди них есть книги — поправь название, отметь и добавь${user?' (они попадут и в общую базу, чтобы их находили другие)':''}:</p>
+       ${left.map((l,i)=>`<div class="row"><input type="checkbox" data-unk="${i}" aria-label="Это книга"><input class="field" data-unkt="${i}" value="${esc(l)}" aria-label="Название"><input class="field" data-unka="${i}" placeholder="Автор" aria-label="Автор"></div>`).join('')}
+       <button class="btn" id="addUnknown" type="button">Добавить отмеченные</button></div>`:'');
+  }catch(e){
+    statusEl.textContent='Распознавание фото здесь недоступно — оно работает на сайте (GitHub Pages). Пока можно найти книги поиском.';
+    bar.hidden=true;
+  }finally{ if(worker) worker.terminate(); }
+}
+
+const STAR='<path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.5 6 20.8l1.3-6.7-5-4.6 6.8-.8z"/>';
+const RATE=['','Не моё','Так себе','Неплохо','Очень понравилась','Любимая!'];
+let snackT;
+function snack(t){const n=$('snack'); n.textContent=t; n.classList.add('show'); clearTimeout(snackT); snackT=setTimeout(()=>n.classList.remove('show'),2200);}
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
+const viewShelf=$('viewShelf'), libGrid=$('libGrid');
+let confirmDel=null;
+
+const manualForm = t => `<details class="addq manual"><summary>Не нашла книгу? Добавь вручную</summary>
+  <form class="qform" id="manualAdd"><input class="field" name="t" required maxlength="120" placeholder="Название" value="${esc(t)}" aria-label="Название">
+   <input class="field" name="a" maxlength="80" placeholder="Автор" aria-label="Автор">
+   <div class="rowf"><input name="pg" type="number" min="1" inputmode="numeric" placeholder="Страниц" aria-label="Число страниц"><button class="btn main" type="submit">Добавить на полку</button></div></form></details>`;
+const addRow = b => `<div class="row">${b.img?`<img class="thumb" src="${esc(b.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<span><b>${esc(b.t)}</b><br><small>${esc(b.a)}${b.year?' · '+esc(b.year):''}${LANG_LABEL[b.lang]?' · '+LANG_LABEL[b.lang]:''}${b.own?' · из базы читателей':''}</small></span><button class="mini" data-add="${b.id}">+ На полку</button></div>`;
+let searchT, searchSeq=0, lastQ=null;
+function renderAdd(force){
+  const raw=$('search').value.trim(), q=norm(raw), list=$('addList');
+  if(!force && raw===lastQ) return; lastQ=raw;
+  clearTimeout(searchT);
+  if(q.length<2){ list.innerHTML='<p class="status">Начни вводить название или автора — ищу в Google Books и Open Library, на любом языке.</p>'+manualForm(''); return; }
+  list.innerHTML='<p class="status">Ищу…</p>';
+  const seq=++searchSeq;
+  searchT=setTimeout(async()=>{
+    const [r0,r1,r2] = await Promise.all([searchOwn(raw), gbSearch(raw,{n:12}), olSearch(raw,{n:10})]);
+    if(seq!==searchSeq) return;
+    const r = (r1||r2||r0.length) ? [...r0,...(r1||[]),...(r2||[])] : null; const seenT=new Set();
+    let pool = (r||[]).filter(b=>{ const k=norm(b.t)+'|'+norm(b.a).split(' ')[0]; if(read.has(b.id)||seenT.has(k)) return false; seenT.add(k); return true; }).slice(0,20);
+    if(!r){ pool=B.filter(b=>!read.has(b.id)&&norm(b.t+' '+b.a+' '+b.o).includes(q)).slice(0,15); }
+    list.innerHTML = (pool.length ? pool.map(addRow).join('') + (r?'':'<p class="status">Онлайн-поиск недоступен — показываю запасной каталог.</p>') : '<p class="status">Ничего не нашлось.</p>') + manualForm(raw);
+  },400);
+}
+function entryCard(b){
+  const e=shelf[b.id];
+  return `<article class="entry" id="e${b.id}">
+   <div class="cover" data-cover="${b.id}" style="background:${coverBg(b)}"><strong>${esc(b.t)}</strong><em>${esc(b.a)}</em></div>
+   <div>
+    <h3>${esc(b.t)}<button class="fchip" data-fc="${b.id}" title="Сменить формат">${FMT[e.f||'paper']}</button></h3><p class="au" style="margin-bottom:2px">${esc(b.a)}</p>${b.p!=null?peppers(b.p):''}
+    <div class="stsel" role="group" aria-label="Статус">${Object.entries(STATUS).map(([k,l])=>`<button class="${stOf(e)===k?'on':''}" data-setst="${b.id}" data-v="${k}" aria-pressed="${stOf(e)===k}">${l}</button>`).join('')}</div>
+    ${stOf(e)==='reading'?`<div class="prog"><label>Стр. <input type="number" min="0" inputmode="numeric" value="${e.pg||''}" data-pg="${b.id}" aria-label="Текущая страница"></label><label>из <input type="number" min="1" inputmode="numeric" value="${e.pt||''}" data-pt="${b.id}" aria-label="Всего страниц"></label><span class="pbar"><i style="width:${e.pt?Math.min(100,Math.round((e.pg||0)/e.pt*100)):0}%"></i></span><b>${e.pt?Math.min(100,Math.round((e.pg||0)/e.pt*100))+'%':''}</b></div>`:''}
+    <div class="stars" role="group" aria-label="Оценка">${[1,2,3,4,5].map(n=>`<button class="${n<=e.r?'on':''}" data-rate="${b.id}" data-n="${n}" aria-label="Оценка ${n} из 5" aria-pressed="${n===e.r}"><svg viewBox="0 0 24 24">${STAR}</svg></button>`).join('')}<small>${e.r?RATE[e.r]:'Поставь оценку'}</small></div>
+    <div class="quotes">${e.q.map((q,i)=>`<figure class="quote"><p>${esc(q.t)}</p><div class="qmeta"><span>${q.p?'с. '+esc(q.p):''}</span><button class="link" data-story="${b.id}" data-k="q" data-i="${i}">Сторис</button><button class="link" data-cq="${b.id}" data-i="${i}">Копировать</button><button class="link danger" data-dq="${b.id}" data-i="${i}">Удалить</button></div></figure>`).join('')}</div>
+    <div class="notes">${(e.n||[]).map((n,i)=>`<div class="note ${n.k}"><span class="nk">${n.k==='review'?'Рецензия':'Комментарий'} · ${new Date(n.d).toLocaleDateString('ru-RU')}</span><p>${esc(n.t)}</p><div class="qmeta"><span></span><button class="link" data-story="${b.id}" data-k="n" data-i="${i}">Сторис</button><button class="link" data-cn="${b.id}" data-i="${i}">Копировать</button><button class="link danger" data-dn="${b.id}" data-i="${i}">Удалить</button></div></div>`).join('')}</div>
+    <div class="twobtn" style="margin-top:4px"><button class="mini" data-sim="${b.id}" type="button">Похожие книги</button></div>
+    <details class="addq"><summary>+ Добавить запись</summary>
+     <form class="qform" data-form="${b.id}">
+      <div class="fmt kinds" role="radiogroup" aria-label="Тип записи"><button type="button" class="on" data-kind="quote">Цитата</button><button type="button" data-kind="review">Рецензия</button><button type="button" data-kind="comment">Комментарий</button></div>
+      <input type="hidden" name="k" value="quote">
+      <textarea name="t" required placeholder="Любимая цитата из книги…" aria-label="Текст записи"></textarea>
+      <div class="rowf"><input name="p" inputmode="numeric" placeholder="Страница" aria-label="Страница"><button class="btn main" type="submit">Сохранить</button></div>
+     </form>
+    </details>
+    <button class="link danger" data-del="${b.id}">${confirmDel===b.id?'Точно убрать? Оценка и записи удалятся — нажми ещё раз':'Убрать с полки'}</button>
+   </div></article>`;
+}
+function renderShelf(){
+  renderAdd();
+  const all=Object.keys(shelf).map(bookById).filter(Boolean), fl=$('filt').value;
+  const sf=$('stf').value;
+  const mine=all.filter(b=>(!fl||(shelf[b.id].f||'paper')===fl)&&(!sf||stOf(shelf[b.id])===sf));
+  const srt=$('sort').value;
+  mine.sort((a,c)=>srt==='rate'?shelf[c.id].r-shelf[a.id].r:srt==='quotes'?(shelf[c.id].q.length+(shelf[c.id].n||[]).length)-(shelf[a.id].q.length+(shelf[a.id].n||[]).length):srt==='abc'?a.t.localeCompare(c.t,'ru'):shelf[c.id].d-shelf[a.id].d);
+  const nq=mine.reduce((n,b)=>n+shelf[b.id].q.length,0), nr=mine.reduce((n,b)=>n+(shelf[b.id].n||[]).filter(x=>x.k==='review').length,0), rated=mine.filter(b=>shelf[b.id].r);
+  const avg=rated.length?(rated.reduce((n,b)=>n+shelf[b.id].r,0)/rated.length).toFixed(1).replace('.',','):'';
+  const cnt=k=>all.filter(b=>stOf(shelf[b.id])===k).length;
+  $('stats').textContent=mine.length?`${mine.length} ${plural(mine.length,'книга','книги','книг')} · читаю ${cnt('reading')} · хочу ${cnt('want')} · ${nq} ${plural(nq,'цитата','цитаты','цитат')}${nr?' · '+nr+' '+plural(nr,'рецензия','рецензии','рецензий'):''}${avg?' · средняя оценка '+avg:''}`:'';
+  libGrid.innerHTML=mine.length?mine.map(entryCard).join(''):all.length?'<div class="emptyshelf">Здесь пока нет книг — попробуй другой фильтр.</div>':'<div class="emptyshelf">Полка пока пустая. Сфотографируй свои книги, загрузи скриншоты электронной библиотеки или найди книги поиском — они появятся здесь, и ты сможешь ставить оценки, писать рецензии и сохранять цитаты.</div>';
+  drawSpines(all.length?[...all].sort((a,c)=>shelf[c.id].d-shelf[a.id].d):PICKS.map(i=>B[i]));
+  loadCovers(libGrid);
+  renderShare(); renderGuest();
+}
+function libChanged(){saveRead(); if(!viewShelf.hidden) renderShelf(); if(step>=QS.length){ranked=liveMode?ranked.filter(x=>!read.has(x.id)):rank();renderRes()}}
+
+viewShelf.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'); if(a){ if(!addBook(a.dataset.add)) return; a.closest('.row')?.remove(); libChanged(); snack('Добавлено на полку'); return}
+  const fc=e.target.closest('[data-fc]'); if(fc){const en=shelf[fc.dataset.fc], k=Object.keys(FMT); en.f=k[(k.indexOf(en.f||'paper')+1)%k.length]; saveRead(); renderShelf(); return}
+  const sm=e.target.closest('[data-sim]'); if(sm){ const bk=bookById(sm.dataset.sim); if(bk) showSimilar(bk); return; }
+  const ss=e.target.closest('[data-setst]'); if(ss){const en=shelf[ss.dataset.setst]; en.s=ss.dataset.v; if(en.s==='reading'&&!en.pt){const bk=bookById(ss.dataset.setst); if(bk&&bk.pages) en.pt=bk.pages;} saveRead(); renderShelf(); snack(STATUS[en.s]); return}
+  const st=e.target.closest('[data-story]'); if(st){const b=bookById(st.dataset.story), en=shelf[b.id]; const item=(st.dataset.k==='q'?en.q:en.n)[+st.dataset.i]; makeStory(b,en,st.dataset.k==='q'?'quote':item.k,item); return}
+  const r=e.target.closest('[data-rate]'); if(r){const en=shelf[r.dataset.rate], n=+r.dataset.n; en.r = en.r===n?0:n; saveRead(); renderShelf(); return}
+  const d=e.target.closest('[data-del]'); if(d){const id=d.dataset.del; if(confirmDel===id){delete shelf[id]; confirmDel=null; libChanged(); snack('Книга убрана с полки')} else {confirmDel=id; renderShelf()} return}
+  const dq=e.target.closest('[data-dq]'); if(dq){shelf[dq.dataset.dq].q.splice(+dq.dataset.i,1); saveRead(); renderShelf(); snack('Цитата удалена'); return}
+  const kd=e.target.closest('[data-kind]'); if(kd){const f=kd.closest('form'), k=kd.dataset.kind; f.k.value=k;
+    f.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('on',x===kd));
+    f.t.placeholder={quote:'Любимая цитата из книги…',review:'Твоя рецензия: что понравилось, что нет, кому советуешь…',comment:'Короткая заметка о книге…'}[k];
+    f.p.hidden = k!=='quote'; return}
+  const dn=e.target.closest('[data-dn]'); if(dn){shelf[dn.dataset.dn].n.splice(+dn.dataset.i,1); saveRead(); renderShelf(); snack('Запись удалена'); return}
+  const cn=e.target.closest('[data-cn]'); if(cn){const b=bookById(cn.dataset.cn), n=shelf[b.id].n[+cn.dataset.i];
+    const txt=`${n.k==='review'?'Моя рецензия на':'Заметка о'} «${b.t}», ${b.a}${shelf[b.id].r?' — '+'★'.repeat(shelf[b.id].r):''}
+
+${n.t}
+
+@${BLOG_HANDLE}`;
+    navigator.clipboard.writeText(txt).then(()=>snack('Скопировано — можно вставить в пост'),()=>snack('Не получилось скопировать'));return}
+  const cq=e.target.closest('[data-cq]'); if(cq){const b=bookById(cq.dataset.cq), q=shelf[b.id].q[+cq.dataset.i];
+    const txt=`«${q.t}»\n— ${b.t}, ${b.a}${q.p?', с. '+q.p:''}\n\n@${BLOG_HANDLE}`;
+    navigator.clipboard.writeText(txt).then(()=>snack('Цитата скопирована — вставляй в сторис'),()=>snack('Не получилось скопировать'));return}
+  if(e.target.id==='addUnknown'){ let n=0;
+    for(const c of found.querySelectorAll('[data-unk]:checked')){ const i=c.dataset.unk, t=found.querySelector(`[data-unkt="${i}"]`).value.trim(), au=found.querySelector(`[data-unka="${i}"]`).value.trim(); if(!t) continue;
+      const id='m:'+Date.now().toString(36)+i; EXT[id]=extBook(id,{t,a:au}); if(!addBook(id,scanFmt,curSt)) break; shareBook(shelf[id].b); n++; c.closest('.row').remove(); }
+    if(n){ libChanged(); snack('Добавлено книг: '+n); } else snack('Отметь хотя бы одну строку'); return; }
+  if(e.target.id==='addFound'){for(const c of found.querySelectorAll('label.row input:checked')){ if(!addBook(c.value,scanFmt,curSt)) break; c.closest('.row').remove(); } found.querySelector('#addFound')?.remove(); statusEl.textContent='Готово! Эти книги теперь на полке и не будут попадаться в подборках.'; bar.hidden=true; libChanged()}
+});
+viewShelf.addEventListener('change',e=>{
+  const t=e.target; const id=t.dataset.pg||t.dataset.pt; if(!id) return;
+  const en=shelf[id]; const v=Math.max(0,parseInt(t.value)||0);
+  if(t.dataset.pg) en.pg=v; else en.pt=v;
+  if(en.pt && en.pg>=en.pt){ en.s='read'; snack('Дочитала! Книга отмечена как прочитанная'); }
+  saveRead(); setTimeout(renderShelf,0);
+});
+viewShelf.addEventListener('submit',e=>{
+  if(e.target.id==='manualAdd'){ e.preventDefault(); const f=e.target, t=f.t.value.trim(); if(!t) return;
+    const id='m:'+Date.now().toString(36); const pages=parseInt(f.pg.value)||0;
+    EXT[id]=extBook(id,{t,a:f.a.value.trim(),pages}); if(!addBook(id)) return; shareBook(shelf[id].b); $('search').value=''; libChanged(); renderAdd(true);
+    snack(user?'Книга добавлена на полку и в общую базу':'Книга добавлена на полку'); return; }
+  const f=e.target.closest('[data-form]'); if(!f) return; e.preventDefault();
+  const t=f.t.value.trim(); if(!t) return;
+  const en=shelf[f.dataset.form], k=f.k.value;
+  if(k==='quote'){ en.q.push({t,p:f.p.value.trim()}); snack('Цитата сохранена'); }
+  else { (en.n=en.n||[]).push({k,t,d:Date.now()}); snack(k==='review'?'Рецензия сохранена':'Комментарий сохранён'); }
+  saveRead(); renderShelf();
+});
+$('search').addEventListener('input',()=>renderAdd(true));
+$('sort').addEventListener('change',renderShelf);
+$('photo').addEventListener('change',e=>{const f=[...e.target.files]; if(f.length) scan(f,'photo'); e.target.value='';});
+$('shots').addEventListener('change',e=>{const f=[...e.target.files].slice(0,10); if(f.length) scan(f,'shots'); e.target.value='';});
+document.querySelector('.fmt:not(.kinds):not(.st)').addEventListener('click',e=>{const b=e.target.closest('[data-fmt]'); if(!b) return; curFmt=b.dataset.fmt;
+  e.currentTarget.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b); x.setAttribute('aria-checked',x===b)});});
+document.querySelector('.fmt.st').addEventListener('click',e=>{const b=e.target.closest('[data-st]'); if(!b) return; curSt=b.dataset.st;
+  e.currentTarget.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b); x.setAttribute('aria-checked',x===b)});});
+$('filt').addEventListener('change',renderShelf);
+$('stf').addEventListener('change',renderShelf);
+
+/* === Картинка для сторис 1080×1920 === */
+const storyDlg=$('storyDlg'); let storyBlob=null;
+function wrapLines(ctx,text,maxW){
+  const out=[]; for(const para of String(text).split('\n')){ let line='';
+    for(const w of para.split(/\s+/)){ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW && line){out.push(line); line=w;} else line=t; }
+    out.push(line); } return out;
+}
+async function makeStory(b,en,kind,item){
+  try{ await Promise.all([document.fonts.load('italic 500 60px "Cormorant Garamond"'),document.fonts.load('600 30px Manrope')]); }catch(e){}
+  const W=1080,H=1920,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const INK='#4a2c1a', MUTE='#8a7262', TAN='#d6c2a6';
+  x.fillStyle='#faf7f2'; x.fillRect(0,0,W,H);
+  for(let i=0;i<W;i+=56){ x.fillStyle='#cddff3'; x.fillRect(i,0,28,150); x.fillRect(i,H-150,28,150); x.fillStyle='#dde9f6'; x.fillRect(i+28,0,28,150); x.fillRect(i+28,H-150,28,150); }
+  // карточка
+  const cx=90,cy=270,cw=900,ch=1310;
+  x.save(); x.shadowColor='rgba(74,44,26,.14)'; x.shadowBlur=40; x.shadowOffsetY=16; x.fillStyle='#fff'; x.fillRect(cx,cy,cw,ch); x.restore();
+  x.setLineDash([10,9]); x.strokeStyle=TAN; x.lineWidth=3; x.strokeRect(cx+24,cy+24,cw-48,ch-48); x.setLineDash([]);
+  // печать
+  const g=x.createRadialGradient(cx+cw-70,cy+10,8,cx+cw-60,cy+20,60); g.addColorStop(0,'#cddff3'); g.addColorStop(1,'#8fb0d8');
+  x.fillStyle=g; x.beginPath(); x.arc(cx+cw-60,cy+20,56,0,Math.PI*2); x.fill();
+  x.textAlign='center'; x.fillStyle=MUTE; x.font='600 30px Manrope, sans-serif';
+  x.fillText({quote:'цитата',review:'рецензия',comment:'заметка'}[kind],W/2,cy+120);
+  // текст
+  const quoteLike = kind==='quote';
+  let size = quoteLike?68:50, lines, lh, maxH=600;
+  for(;;){ x.font=(quoteLike?'italic 500 ':'400 ')+size+'px '+(quoteLike?'"Cormorant Garamond", serif':'Manrope, sans-serif');
+    lines=wrapLines(x,item.t,700); lh=size*(quoteLike?1.25:1.45); if(lines.length*lh<=maxH || size<=30) break; size-=4; }
+  const maxLines=Math.floor(maxH/lh); if(lines.length>maxLines){ lines=lines.slice(0,maxLines); lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…'; }
+  const top0=cy+300+(maxH-lines.length*lh)/2;
+  x.fillStyle=TAN; x.font='italic 500 220px "Cormorant Garamond", serif'; x.fillText('“',W/2,top0+110);
+  x.font=(quoteLike?'italic 500 ':'400 ')+size+'px '+(quoteLike?'"Cormorant Garamond", serif':'Manrope, sans-serif');
+  x.fillStyle=INK; let y=top0+60+size;
+  for(const l of lines){ x.fillText(l,W/2,y); y+=lh; }
+  // книга
+  x.strokeStyle=TAN; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-60,cy+1040); x.lineTo(W/2+60,cy+1040); x.stroke();
+  x.fillStyle=INK; x.font='italic 500 50px "Cormorant Garamond", serif';
+  const tl=wrapLines(x,b.t,760).slice(0,2); tl.forEach((l,i)=>x.fillText(l,W/2,cy+1100+i*54));
+  x.fillStyle=MUTE; x.font='400 30px Manrope, sans-serif'; x.fillText(b.a+(item.p?' · с. '+item.p:''),W/2,cy+1110+tl.length*54);
+  if(en.r){ x.fillStyle=INK; x.font='34px serif'; x.fillText('★'.repeat(en.r)+'☆'.repeat(5-en.r),W/2,cy+1165+tl.length*54); }
+  x.fillStyle=INK; x.font='600 34px Manrope, sans-serif'; x.fillText('@'+BLOG_HANDLE,W/2,H-215);
+  const url=c.toDataURL('image/png'); $('storyImg').src=url; $('storySave').href=url;
+  storyBlob = await new Promise(r=>c.toBlob(r,'image/png'));
+  $('storyShare').hidden = !(navigator.canShare && storyBlob && navigator.canShare({files:[new File([storyBlob],'story.png',{type:'image/png'})]}));
+  try{ storyDlg.showModal(); }catch(e){ storyDlg.setAttribute('open',''); }
+}
+$('storyClose').addEventListener('click',()=>storyDlg.close());
+storyDlg.addEventListener('click',e=>{ if(e.target===storyDlg) storyDlg.close(); });
+$('storyShare').addEventListener('click',async()=>{ try{ await navigator.share({files:[new File([storyBlob],'story.png',{type:'image/png'})]}); }catch(e){} });
+
+/* === Похожие книги === */
+const simDlg=$('simDlg'), simBody=$('simBody');
+const DARK_K=['одержим','мафи','жесток','тёмн','темн','преслед','похит'], TEEN_K=['школ','подрост','выпускн','колледж','старшеклас'];
+const DARK_KE=['obsess','mafia','dark romance','stalker','captive'], TEEN_KE=['high school','teen','young adult','prom'];
+function inferTaste(b){
+  if(!b.ext) return {g:b.g[0], tr:b.tr[0]||'any', m:b.m[0]||'any', en:false};
+  const en=b.lang==='en', t=((b.full||'')+' '+(b.d||'')+' '+(b.cats||'')).toLowerCase(), mk=en?MK_EN:MK, tk=en?TK_EN:TK;
+  const hit=a=>a.some(k=>t.includes(k));
+  const g = hit(en?DARK_KE:DARK_K)?'dark' : hit(mk.magic)?'romantasy' : hit(en?TEEN_KE:TEEN_K)?'teen' : hit(mk.laugh)?'romcom' : 'romance';
+  const tr = Object.keys(tk).find(k=>hit(tk[k])) || 'any';
+  const m = ['magic','laugh','cry','thrill','spicy'].find(k=>hit(mk[k])) || 'any';
+  return {g,tr,m,en};
+}
+function catalogSimilar(b){
+  return B.filter(x=>x.id!==b.id && !read.has(x.id)).map(x=>{
+    let sc=0; x.g.forEach(g=>{ if(b.g.includes(g)) sc+=2; }); x.tr.forEach(t=>{ if(b.tr.includes(t)) sc+=3; }); x.m.forEach(m=>{ if(b.m.includes(m)) sc+=1; });
+    if(b.p!=null) sc-=Math.abs(x.p-b.p)*0.6; if(x.a===b.a) sc-=10; return {x,sc:sc+Math.random()*0.5};
+  }).filter(o=>o.sc>2).sort((p,q)=>q.sc-p.sc).slice(0,4).map(o=>o.x);
+}
+function cleanList(list,src,limit){
+  const seen=new Set([norm(src.t).split(' ').slice(0,3).join(' ')]), out=[];
+  for(const x of list){ if(!x||!x.t) continue; const k=norm(x.t).split(' ').slice(0,3).join(' ');
+    if(!k||seen.has(k)||read.has(x.id)) continue;
+    if(/учебн|пособ|сборник|журнал|хрестомат|словар|справочн|study guide|summary|analysis|criticism|workbook/i.test(x.t+' '+(x.cats||''))) continue;
+    seen.add(k); out.push(x); if(out.length>=limit) break; }
+  return out;
+}
+const simRow = x => `<div class="row">${x.img?`<img class="thumb" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<i class="thumb" style="display:block;background:${coverBg(x)}"></i>`}
+  <span><b>${esc(x.t)}</b><br><small>${esc(x.a)}${x.year?' · '+esc(x.year):''}${x.ext&&LANG_LABEL[x.lang]?' · '+LANG_LABEL[x.lang]:''}</small>${x.d?`<p>${esc(clip(x.d,140))}</p>`:''}</span>
+  <button class="mini" data-simwant="${x.id}" type="button">+ Хочу</button></div>`;
+async function showSimilar(b){
+  $('simTitle').innerHTML='Похоже на <i>«'+esc(b.t)+'»</i>';
+  simBody.innerHTML='<p class="status">Ищу похожие книги…</p>';
+  try{ simDlg.showModal(); }catch(e){ simDlg.setAttribute('open',''); }
+  const author=(b.a||'').split(',')[0].trim(), hasAuthor=author && author!=='Автор неизвестен';
+  const T=inferTaste(b), ru=!T.en && b.lang!=='en';
+  const g=ru?(GQ[T.g]||GQ.any):(GQ_EN[T.g]||GQ_EN.any), tq=ru?(TQ[T.tr]||''):(TQ_EN[T.tr]||''), mq=ru?(MQ[T.m]||''):(MQ_EN[T.m]||'');
+  const authorQs = [author, (!b.ext&&b.ea)||''].filter(Boolean);
+  const [byA, th1, th2, ol] = await Promise.all([
+    hasAuthor ? Promise.all(authorQs.map(a=>gbSearch('inauthor:"'+a+'"',{n:20}))).then(r=>r.every(x=>x===null)?null:r.flat().filter(Boolean)) : Promise.resolve([]),
+    gbSearch([g,tq].join(' ').trim(),{n:30,ru}),
+    gbSearch([g,mq].join(' ').trim(),{n:20,ru}),
+    ru ? Promise.resolve([]) : olSearch([g,tq].join(' ').trim(),{n:20})
+  ]);
+  const surn = authorQs.map(a=>norm(a).split(' ').pop()).filter(w=>w&&w.length>=3);
+  const authorList = cleanList((byA||[]).filter(x=>surn.some(w=>norm(x.a).includes(w))), b, 5);
+  const fromCat = b.ext ? [] : catalogSimilar(b);
+  const live = [...(th1||[]),...(ol||[]),...(th2||[])].filter(x=>!x.lang || (ru ? x.lang==='ru' : true)).filter(x=>x.img||x.d);
+  const themeList = cleanList([...fromCat, ...live], b, 8).filter(x=>!authorList.some(y=>y.id===x.id));
+  if(!authorList.length && !themeList.length){
+    simBody.innerHTML = (byA===null && th1===null) ? '<p class="status">Не получилось связаться с базами книг. Проверь интернет и попробуй ещё раз.</p>' : '<p class="status">Похожих книг не нашлось. Попробуй у другой книги.</p>'; return; }
+  simBody.innerHTML = (authorList.length?`<h3>Ещё у автора: ${esc(author)}</h3>${authorList.map(simRow).join('')}`:'')
+    + (themeList.length?`<h3>Похожие по настроению${T.tr!=='any'?' · '+esc(TROPE_LABEL[T.tr]):''}</h3>${themeList.map(simRow).join('')}`:'');
+}
+$('simClose').addEventListener('click',()=>simDlg.close());
+simDlg.addEventListener('click',e=>{
+  if(e.target===simDlg){ simDlg.close(); return; }
+  const w=e.target.closest('[data-simwant]'); if(!w) return;
+  if(!addBook(w.dataset.simwant,'paper','want')){ simDlg.close(); return; }
+  w.closest('.row').remove(); libChanged(); snack('Добавлено в «Хочу прочитать»');
+});
+
+/* === Регистрация и вход (Supabase, почта + пароль) === */
+const authCard=$('authCard'), shelfApp=$('shelfApp');
+const AUTH_ERR = e => ({credentials:'Неверная почта или пароль', exists:'Эта почта уже зарегистрирована — попробуй войти', password:'Пароль должен быть от 6 до 100 символов', email:'Проверь адрес почты', consent:'Нужно согласие на обработку данных', unverified:'Почта ещё не подтверждена — открой письмо и нажми ссылку', wait:'Подожди минуту перед повторной отправкой письма', token:'Ссылка устарела или уже использована — запроси новую', network:'Нет связи с сервером. Проверь интернет', auth:'Сессия закончилась — войди снова'}[e&&e.error] || 'Что-то пошло не так. Попробуй ещё раз');
+function renderAuth(){
+  if(authState==='nocfg'){ authCard.innerHTML=`<div class="auth"><h2>Скоро <i>откроется</i></h2><p class="hint" style="margin-top:12px">Без аккаунта можно добавить до ${GUEST_LIMIT} книг. Регистрация скоро откроется — тогда полку можно будет хранить без ограничений и открывать с любого устройства.</p><button class="link danger" id="authLater" type="button">Вернуться к полке</button></div>`; return; }
+  if(authState==='err'){ authCard.innerHTML=`<div class="auth"><h2>Нет <i>связи</i></h2><p class="hint" style="margin-top:12px">Не получилось подключиться к серверу. Проверь интернет и обнови страницу.</p></div>`; return; }
+  if(authState==='loading'){ authCard.innerHTML=`<div class="auth"><p class="hint">Открываю полку…</p></div>`; return; }
+  if(authState==='recover'){ authCard.innerHTML=`<div class="auth"><h2>Новый <i>пароль</i></h2>
+    <form id="newPass"><input class="field" name="pw" type="password" minlength="6" required placeholder="Новый пароль (от 6 символов)" autocomplete="new-password"><button class="btn main" type="submit">Сохранить пароль</button></form><p class="authmsg" id="authMsg"></p></div>`; return; }
+  const reg = authMode==='up', full = !user && Object.keys(shelf).length>=GUEST_LIMIT;
+  authCard.innerHTML=`<div class="auth">
+    <h2>${reg?'Создать <i>аккаунт</i>':'Вход на <i>полку</i>'}</h2>
+    ${full?`<p class="hint" style="margin-top:12px"><b>На полке уже ${GUEST_LIMIT} книг — это максимум без регистрации.</b></p>`:''}
+    <p class="hint" style="margin-top:12px">${reg?'Регистрация по почте — книг без ограничений, полка на любом устройстве и ссылка для друзей. Всё, что ты уже добавила, сохранится.':'Войди, чтобы открыть свою полку, оценки и записи.'}</p>
+    <form id="authForm">
+     <input class="field" name="email" type="email" required placeholder="Почта" autocomplete="email">
+     <input class="field" name="pw" type="password" minlength="6" required placeholder="Пароль${reg?' (от 6 символов)':''}" autocomplete="${reg?'new-password':'current-password'}">
+     ${reg?`<label class="consent"><input type="checkbox" name="c1" required> <span>Даю <a href="#consent" target="_blank">согласие на обработку персональных данных</a></span></label>
+     <label class="consent"><input type="checkbox" name="c2" required> <span>Принимаю <a href="#terms" target="_blank">пользовательское соглашение</a> и ознакомлен(а) с <a href="#privacy" target="_blank">политикой конфиденциальности</a></span></label>`:''}
+     <button class="btn main" type="submit">${reg?'Зарегистрироваться':'Войти'}</button>
+    </form>
+    <p class="authmsg" id="authMsg"></p>
+    <div class="or">${reg?'уже есть аккаунт?':'впервые здесь?'}</div>
+    <button class="btn" id="authSwitch" type="button">${reg?'Войти':'Создать аккаунт'}</button>
+    ${reg?'':'<br><button class="link" id="forgot" type="button">Забыла пароль</button>'}
+    <br><button class="link danger" id="authLater" type="button">${full?'Вернуться к полке':'Продолжить без аккаунта'}</button>
+  </div>`;
+}
+authCard.addEventListener('click',async e=>{
+  if(e.target.id==='authLater'){ showAuth=false; route(); return; }
+  if(e.target.id==='authSwitch'){ authMode = authMode==='up'?'in':'up'; renderAuth(); }
+  if(e.target.id==='forgot'){
+    const em=authCard.querySelector('[name=email]').value.trim(), msg=$('authMsg');
+    if(!em){ msg.textContent='Впиши почту выше — пришлём ссылку для нового пароля'; return; }
+    const r=await api('forgot',{email:em});
+    msg.textContent = r.ok ? 'Если такая почта зарегистрирована, мы отправили ссылку для нового пароля. Загляни и в «Спам».' : AUTH_ERR(r);
+  }
+  if(e.target.id==='resend'){
+    const em=(authCard.querySelector('[name=email]')||{}).value||lastEmail, msg=$('authMsg');
+    const r=await api('resend',{email:em}); msg.textContent = r.ok ? 'Письмо отправлено ещё раз — проверь почту и «Спам».' : AUTH_ERR(r);
+  }
+});
+authCard.addEventListener('submit',async e=>{
+  e.preventDefault(); const f=e.target, msg=$('authMsg'), btn=f.querySelector('button[type=submit]');
+  btn.disabled=true; msg.textContent='Секунду…';
+  try{
+    if(f.id==='newPass'){
+      const r=await api('reset',{token:resetToken, password:f.pw.value});
+      if(!r.ok) throw r; resetToken=''; setSession(r.token); snack('Пароль обновлён'); await signedIn(r.user); return;
+    }
+    const email=f.email.value.trim(), password=f.pw.value; lastEmail=email;
+    if(authMode==='up'){
+      if(!f.c1.checked || !f.c2.checked){ msg.textContent='Отметь согласие и соглашение, чтобы зарегистрироваться'; return; }
+      const r=await api('signup',{email,password,consent_version:OWNER.date});
+      if(!r.ok) throw r;
+      msg.innerHTML='Почти готово! Мы отправили письмо на <b>'+esc(email)+'</b> — открой его и нажми ссылку, чтобы подтвердить почту. Нет письма? Проверь «Спам» или <button class="link" id="resend" type="button">отправь ещё раз</button>.'; return;
+    } else {
+      const r=await api('login',{email,password});
+      if(!r.ok){ if(r.error==='unverified'){ msg.innerHTML='Почта ещё не подтверждена — открой письмо и нажми ссылку. <button class="link" id="resend" type="button">Отправить письмо ещё раз</button>'; return; } throw r; }
+      setSession(r.token); await signedIn(r.user); snack('С возвращением!'); return;
+    }
+  }catch(err){ msg.textContent=AUTH_ERR(err); }
+  finally{ btn.disabled=false; }
+});
+async function loadShelf(){
+  const r=await api('getShelf');
+  if(!r.ok){ if(r.error==='auth'){ await signOutLocal(); return; } authState='err'; return; }
+  shelf = r.data || {};
+  profile = {pub:!!r.is_public, name:r.name||''};
+  // перенос полки, которую вели в браузере до регистрации
+  const local=loadGuest(); let moved=0;
+  for(const k of Object.keys(local)){ if(!shelf[k]){ shelf[k]=local[k]; moved++; if(k.startsWith('m:')) shareBook(local[k].b); } }
+  try{ localStorage.removeItem('shelf'); }catch(e){}
+  if(moved){ authState='in'; saveRead(); snack('Перенесли книги с гостевой полки в аккаунт: '+moved); }
+  authState='in';
+}
+let resetToken='', lastEmail='';
+const rerank = () => { if(step>=QS.length){ ranked=liveMode?ranked.filter(x=>!read.has(x.id)):rank(); renderRes(); } };
+async function signedIn(u){
+  user=u; shelf={}; authState='loading'; showAuth=false; route();
+  await loadShelf(); if(!user) return;
+  if(authState==='loading') authState='in';
+  syncRead(); route(); rerank();
+}
+async function signOutLocal(){
+  user=null; setSession(''); profile={pub:false,name:''}; shelf=loadGuest(); authState='out'; syncRead(); route(); rerank();
+}
+async function handleLinkHash(){
+  const h=location.hash;
+  if(/^#verify-[0-9a-f]{48}$/.test(h)){
+    history.replaceState(null,'',location.pathname+'#shelf');
+    const r=await api('verify',{token:h.slice(8)});
+    if(r.ok){ setSession(r.token); await signedIn(r.user); snack('Почта подтверждена — добро пожаловать!'); }
+    else { snack(AUTH_ERR(r)); showAuth=true; authMode='in'; route(); }
+    return true;
+  }
+  if(/^#reset-[0-9a-f]{48}$/.test(h)){
+    resetToken=h.slice(7); history.replaceState(null,'',location.pathname+'#shelf'); authState='recover'; route(); return true;
+  }
+  return false;
+}
+async function initAuth(){
+  if(!API_URL){ authState='nocfg'; shelf=loadGuest(); syncRead(); sbResolve(false); route(); return; }
+  sb=true; sbResolve(true);
+  if(await handleLinkHash()) return;
+  if(SESSION){
+    const r=await api('me');
+    if(r.ok){ await signedIn(r.user); return; }
+    if(r.error==='auth') setSession('');
+    else { authState='err'; shelf=loadGuest(); syncRead(); route(); return; }
+  }
+  authState='out'; shelf=loadGuest(); syncRead(); route();
+}
+$('userbar').addEventListener('click',async e=>{ if(e.target.id==='logout'){ await api('logout'); await signOutLocal(); snack('Ты вышла из аккаунта'); } });
+
+/* === Публичная полка === */
+const shareCard=$('shareCard'), pubGrid=$('pubGrid'), viewPublic=$('viewPublic');
+const shareLink = () => location.origin+location.pathname+'#u-'+user.id;
+function renderGuest(){
+  const g=$('guestBar'); g.hidden=!!user;
+  if(user) return; const n=Object.keys(shelf).length;
+  g.innerHTML=`<p><b>Без аккаунта: ${n} из ${GUEST_LIMIT} книг.</b> Полка хранится только в этом браузере. Зарегистрируйся, чтобы добавлять больше и открывать полку с любого устройства.<span class="pbar"><i style="width:${Math.min(100,n/GUEST_LIMIT*100)}%"></i></span></p>${authState==='nocfg'?'':'<button class="btn main" data-goauth type="button">Зарегистрироваться</button>'}`;
+}
+function renderShare(){
+  if(!user){ shareCard.innerHTML=`<h2>Поделиться <i>полкой</i></h2><p class="hint" style="margin-top:10px">Ссылка для друзей появится после регистрации.</p>${authState==='nocfg'?'':'<button class="btn" data-goauth type="button">Создать аккаунт</button>'}`; return; }
+  shareCard.innerHTML = `<h2>Поделиться <i>полкой</i></h2>
+   <p class="hint" style="margin-top:10px">По ссылке друзья увидят твои книги, оценки, цитаты и рецензии. Почта не показывается.</p>
+   ${false?'':`
+   <label class="switch"><input type="checkbox" id="pubToggle" ${profile.pub?'checked':''}> Полка видна по ссылке</label>
+   <div class="rowf"><input class="field" id="pubName" maxlength="40" placeholder="Подпись полки, например: Настя" value="${esc(profile.name)}" aria-label="Подпись полки"></div>
+   ${profile.pub?`<div class="rowf"><input class="field" readonly id="pubLink" value="${esc(shareLink())}" aria-label="Ссылка на полку"><button class="btn main" id="copyLink" type="button">Копировать ссылку</button></div>`:''}`}
+   <details class="addq" style="margin-top:26px"><summary>Удалить аккаунт</summary>
+    <form class="qform" id="delAcc"><p class="hint" style="text-align:left;margin:0">Аккаунт, полка, оценки, цитаты и рецензии удалятся навсегда. Названия книг, которые ты добавила в общую базу, останутся в ней.</p>
+     <div class="rowf"><input class="field" style="width:auto;flex:1" type="password" name="pw" placeholder="Пароль для подтверждения" autocomplete="current-password" aria-label="Пароль"><button class="btn" type="submit">Удалить навсегда</button></div></form></details>`;
+}
+shareCard.addEventListener('change',e=>{
+  if(e.target.id==='pubToggle'){ profile.pub=e.target.checked; saveRead(); renderShare(); snack(profile.pub?'Полка открыта по ссылке':'Полка снова только твоя'); }
+  if(e.target.id==='pubName'){ profile.name=e.target.value.trim().slice(0,40); saveRead(); snack('Подпись сохранена'); }
+});
+shareCard.addEventListener('submit',async e=>{
+  if(e.target.id!=='delAcc') return; e.preventDefault();
+  const pw=e.target.pw.value; if(!pw){ snack('Введи пароль'); return; }
+  const r=await api('deleteAccount',{password:pw});
+  if(!r.ok){ snack(AUTH_ERR(r)); return; }
+  try{ localStorage.removeItem('shelf'); }catch(err){}
+  await signOutLocal(); location.hash=''; snack('Аккаунт и полка удалены');
+});
+shareCard.addEventListener('click',e=>{
+  if(e.target.id==='copyLink') navigator.clipboard.writeText(shareLink()).then(()=>snack('Ссылка скопирована'),()=>{ $('pubLink').select(); snack('Скопируй ссылку вручную'); });
+});
+const staticStars = r => `<div class="stars" aria-label="Оценка ${r} из 5">${[1,2,3,4,5].map(n=>`<svg viewBox="0 0 24 24" class="${n<=r?'on':''}" style="margin:3px">${STAR}</svg>`).join('')}${r?`<small>${RATE[r]}</small>`:''}</div>`;
+function pubCard(b,e){
+  return `<article class="entry">
+   <div class="cover" data-cover="${b.id}" style="background:${coverBg(b)}"><strong>${esc(b.t)}</strong><em>${esc(b.a)}</em></div>
+   <div><h3>${esc(b.t)}<span class="fchip" style="cursor:default">${STATUS[stOf(e)]}</span></h3><p class="au" style="margin-bottom:2px">${esc(b.a)}</p>${b.p!=null?peppers(b.p):''}
+    ${e.r?staticStars(e.r):''}
+    <div class="quotes">${(e.q||[]).map(q=>`<figure class="quote"><p>${esc(q.t)}</p><div class="qmeta"><span>${q.p?'с. '+esc(q.p):''}</span></div></figure>`).join('')}</div>
+    <div class="notes">${(e.n||[]).map(n=>`<div class="note ${n.k==='review'?'review':''}"><span class="nk">${n.k==='review'?'Рецензия':'Комментарий'}</span><p>${esc(n.t)}</p></div>`).join('')}</div>
+   </div></article>`;
+}
+async function loadPublic(uid){
+  pubGrid.innerHTML='<div class="emptyshelf">Открываю полку…</div>';
+  $('heroTitle').innerHTML='Чья-то <i>полка</i>'; $('heroSub').textContent='Книги, оценки и любимые цитаты.';
+  const ok = await sbReady;
+  if(!ok){ pubGrid.innerHTML='<div class="emptyshelf">Публичные полки пока недоступны.</div>'; return; }
+  const data = await api('publicShelf',{uid});
+  if(!data.ok){ pubGrid.innerHTML='<div class="emptyshelf">Эта полка закрыта или ссылка неверная.</div>'; return; }
+  const sh=data.data||{}, books=Object.keys(sh).map(k=>/^\d+$/.test(k)?B[+k]:(sh[k].b?extBook(k,sh[k].b):null)).filter(Boolean); books.forEach(b=>{ if(b.ext) EXT[b.id]=b; }); books.sort((a,c)=>(sh[c.id].d||0)-(sh[a.id].d||0));
+  const name=(data.name||'').trim();
+  $('heroTitle').innerHTML = name ? 'Полка: <i>'+esc(name)+'</i>' : 'Чья-то <i>полка</i>';
+  document.title = name ? 'Полка '+name : 'Книжная полка';
+  const nq=books.reduce((n,b)=>n+(sh[b.id].q||[]).length,0);
+  $('heroSub').textContent = `${books.length} ${plural(books.length,'книга','книги','книг')} · ${nq} ${plural(nq,'цитата','цитаты','цитат')}`;
+  drawSpines(books.length?books:PICKS.map(i=>B[i]));
+  pubGrid.innerHTML = books.length ? books.map(b=>pubCard(b,sh[b.id])).join('') : '<div class="emptyshelf">На этой полке пока пусто.</div>';
+  loadCovers(pubGrid);
+}
+
+/* === Документы: пользовательское соглашение, политика, согласие === */
+const ph = v => /^\[.*\]$/.test(v) ? `<mark>${esc(v)}</mark>` : esc(v);
+const OPdat = () => `${ph(OWNER.nameDat||OWNER.name)}, применяющей специальный налоговый режим «Налог на профессиональный доход», ИНН ${ph(OWNER.inn)}, электронная почта для обращений: ${ph(OWNER.email)}`;
+const OP = () => `${ph(OWNER.name)}, применяющая специальный налоговый режим «Налог на профессиональный доход», ИНН ${ph(OWNER.inn)}, электронная почта для обращений: ${ph(OWNER.email)}`;
+const DOCS = {
+ '#terms': ()=>`<h2>Пользовательское <i>соглашение</i></h2><p class="meta">Редакция от ${esc(OWNER.date)}</p>
+  <h3>1. О сервисе</h3><p>Сайт «Что почитать?» (далее — Сервис) помогает подобрать книги и вести личную книжную полку. Владелец Сервиса — ${OP()} (далее — Владелец).</p>
+  <h3>2. Как пользоваться</h3><ul><li>Подборкой книг можно пользоваться без регистрации.</li><li>Без регистрации на полку можно добавить до ${GUEST_LIMIT} книг; они хранятся только в вашем браузере.</li><li>Регистрация по электронной почте даёт полку без ограничений, доступ с любого устройства и публичную ссылку на полку (по желанию).</li></ul>
+  <h3>3. Ваш контент</h3><p>Оценки, цитаты, рецензии и комментарии принадлежат вам. Если вы делаете полку публичной, её содержимое видят все, у кого есть ссылка. Книги, добавленные вручную зарегистрированными пользователями, попадают в общую базу (только название, автор и число страниц) и могут показываться другим пользователям в поиске.</p>
+  <p>Запрещено размещать материалы, нарушающие закон или права других людей, оскорбления, рекламу и спам. Владелец вправе удалять такие материалы и блокировать аккаунты нарушителей.</p>
+  <h3>4. Сведения о книгах</h3><p>Описания и обложки книг загружаются из открытых источников (Google Books, Open Library). Владелец не отвечает за их точность. Подборки — рекомендации, а не гарантия, что книга понравится. Метка 18+ и шкала откровенности носят справочный характер.</p>
+  <h3>5. Платные функции</h3><p>Сейчас Сервис бесплатный. Если появятся платные функции, условия будут опубликованы отдельной офертой до начала оплаты.</p>
+  <h3>6. Ответственность</h3><p>Сервис предоставляется «как есть». Владелец старается обеспечить его работу, но не гарантирует бесперебойность и не отвечает за потерю данных, хранящихся только в браузере пользователя.</p>
+  <h3>7. Изменения и контакты</h3><p>Владелец может менять соглашение, публикуя новую редакцию на этой странице. Вопросы — на ${ph(OWNER.email)}.</p>`,
+ '#privacy': ()=>`<h2>Политика <i>конфиденциальности</i></h2><p class="meta">Политика в отношении обработки персональных данных · редакция от ${esc(OWNER.date)}</p>
+  <h3>1. Оператор</h3><p>Оператор персональных данных — ${OP()}.</p>
+  <h3>2. Какие данные обрабатываются</h3><ul><li>Адрес электронной почты и пароль (пароль хранится только в виде необратимого хэша) — при регистрации; дата и версия данного согласия.</li><li>Содержимое полки: книги, статусы, оценки, цитаты, рецензии, комментарии; подпись полки и настройка публичности.</li><li>Названия книг, добавленных вручную, — в общей базе книг вместе с отметкой, каким аккаунтом они добавлены.</li></ul>
+  <p>Без регистрации персональные данные не собираются: гостевая полка хранится только в вашем браузере и на сервер не передаётся.</p>
+  <h3>3. Цели</h3><ul><li>Регистрация и вход в аккаунт, восстановление пароля.</li><li>Хранение вашей полки и доступ к ней с разных устройств.</li><li>Показ публичной полки по ссылке — только если вы её включили.</li></ul>
+  <h3>4. Основание и сроки</h3><p>Данные обрабатываются на основании вашего согласия. Они хранятся до удаления аккаунта или отзыва согласия, после чего удаляются в течение 30 дней.</p>
+  <h3>5. Где хранятся данные</h3><p>Данные пользователей хранятся в базе данных, расположенной на территории Российской Федерации: ${ph(OWNER.storage)}; хранение обеспечивает провайдер по поручению оператора. Письма (подтверждение почты, сброс пароля) отправляются через почтовый сервис Яндекса. Данные не продаются и не передаются третьим лицам, кроме случаев, предусмотренных законом.</p>
+  <h3>6. Файлы cookie и браузер</h3><p>Сайт не использует рекламные и аналитические cookie. Браузер сохраняет на устройстве гостевую полку, данные для входа и найденные обложки — это нужно для работы сайта.</p>
+  <h3>7. Ваши права</h3><p>Вы можете узнать, какие данные о вас обрабатываются, исправить их, отозвать согласие и удалить аккаунт — самостоятельно (раздел «Моя полка» → «Удалить аккаунт») или написав на ${ph(OWNER.email)}. Ответ — в течение 10 рабочих дней.</p>
+  <h3>8. Защита</h3><p>Доступ к данным защищён: каждый пользователь видит только свою полку (кроме полок, которые владельцы сделали публичными), соединение с сервером шифруется.</p>`,
+ '#consent': ()=>`<h2>Согласие на обработку <i>персональных данных</i></h2><p class="meta">Редакция от ${esc(OWNER.date)}</p>
+  <p>Регистрируясь на сайте «Что почитать?», я, действуя свободно, своей волей и в своём интересе, даю согласие ${OPdat()} (далее — Оператор), на обработку моих персональных данных на следующих условиях.</p>
+  <h3>Перечень данных</h3><p>Адрес электронной почты; содержимое моей книжной полки (книги, статусы, оценки, цитаты, рецензии, комментарии); подпись полки и настройка её публичности.</p>
+  <h3>Цели</h3><p>Регистрация и авторизация на сайте, восстановление доступа, хранение моей книжной полки и предоставление доступа к ней с разных устройств, показ полки по ссылке — если я сам(а) включу эту настройку.</p>
+  <h3>Действия с данными</h3><p>Сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, блокирование, удаление и уничтожение — с использованием средств автоматизации.</p>
+  <h3>Срок и отзыв</h3><p>Согласие действует до удаления аккаунта или до его отзыва. Отозвать согласие можно в любой момент, написав на ${ph(OWNER.email)}. После отзыва данные удаляются в течение 30 дней.</p>`
+};
+const viewDoc=$('viewDoc');
+
+function route(){
+  if(DOCS[location.hash]){
+    ['viewQuiz','viewShelf','viewPublic'].forEach(id=>$(id).hidden=true); viewDoc.hidden=false; $('userbar').hidden=true;
+    $('tabQuiz').classList.remove('on'); $('tabShelf').classList.remove('on'); setHero('quiz');
+    $('docBody').innerHTML=DOCS[location.hash](); const h=$('docBody').querySelector('h2');
+    $('heroTitle').innerHTML=h.innerHTML; $('heroSub').textContent='Документы сайта «Что почитать?»'; document.title=h.textContent;
+    window.scrollTo(0,0); return;
+  }
+  viewDoc.hidden=true;
+  const pubId = /^#u-[0-9a-f-]{20,}$/i.test(location.hash) ? location.hash.slice(3) : '';
+  if(pubId && authState!=='recover'){
+    $('viewQuiz').hidden=true; viewShelf.hidden=true; viewPublic.hidden=false; $('userbar').hidden=true;
+    $('tabQuiz').classList.remove('on'); $('tabShelf').classList.remove('on'); setHero('shelf');
+    if(viewPublic.dataset.uid!==pubId){ viewPublic.dataset.uid=pubId; loadPublic(pubId); }
+    return;
+  }
+  viewPublic.hidden=true; viewPublic.dataset.uid='';
+  setHero((location.hash==='#shelf'||authState==='recover')?'shelf':'quiz');
+  const sh = location.hash==='#shelf' || authState==='recover';
+  $('viewQuiz').hidden=sh; viewShelf.hidden=!sh;
+  $('tabQuiz').classList.toggle('on',!sh); $('tabShelf').classList.toggle('on',sh);
+  $('heroTitle').innerHTML = sh ? 'Моя <i>полка</i>' : 'Что <i>почитать?</i>';
+  $('heroSub').textContent = sh ? 'Твои книги, оценки, рецензии и любимые цитаты. Книги с полки не попадаются в подборках.' : 'Ромкомы, ромэнтези, дарк романс и тинлит. Шесть вопросов — и я найду книги, в которые хочется влюбиться.';
+  document.title = sh ? 'Моя полка' : 'Что почитать?';
+  const open = sh && authState!=='loading' && authState!=='recover';
+  const authVisible = sh && (authState==='loading' || authState==='recover' || (showAuth && authState!=='in'));
+  authCard.hidden = !authVisible; shelfApp.hidden = !open;
+  const ub=$('userbar'); ub.hidden = !(sh && authState!=='loading');
+  if(!ub.hidden) ub.innerHTML = user ? 'Ты вошла как <b>'+esc(user.email)+'</b> · <button class="link" id="logout">Выйти</button>'
+    : 'Без аккаунта'+(authState==='nocfg'?'':' · <button class="link" data-goauth="in" type="button">Войти</button>');
+  if(authVisible) renderAuth();
+  if(open) renderShelf(); else drawSpines(PICKS.map(i=>B[i]));
+}
+document.addEventListener('click',e=>{ const g=e.target.closest('[data-goauth]'); if(g){ showAuth=true; authMode=g.dataset.goauth==='in'?'in':'up'; route(); authCard.scrollIntoView({behavior:'smooth',block:'start'}); } });
+window.addEventListener('hashchange',async()=>{ if(sb && await handleLinkHash()) return; route(); });
+shelf=loadGuest(); syncRead();
+$('docLinks').hidden = !API_URL;
+route();
+initAuth();
+
+renderQ();
+}
+</script>
+</body>
+</html>
